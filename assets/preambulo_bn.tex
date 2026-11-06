@@ -32,6 +32,7 @@
 \usepackage{booktabs,tabularx,array,colortbl}
 \usepackage{multicol}
 \usepackage{needspace}
+\usepackage{longtable,graphicx}% plan de varias páginas; figuras de los exámenes
 \renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage{cancel}
 \usepackage{microtype}
@@ -179,3 +180,32 @@
 \begin{tabularx}{\linewidth}{|p{1.6cm}|p{1.6cm}|X|}\hline
 \leavevmode\sffamily\bfseries Extra & \leavevmode\sffamily\bfseries Día & \leavevmode\sffamily\bfseries Resultado (compara solo al terminar)\\ \hline
 #1\end{tabularx}\end{center}}
+
+% ================= MÓDULOS DE INGENIERÍA (misma firma que en color; versión de bajo tóner) =================
+\newtcolorbox{procedimiento}[2]{base,unbreakable,colback=white,colframe=black,boxrule=0.9pt,
+  title={\symb ⚙\ \sffamily PROCEDIMIENTO\enspace·\enspace #1\hfill\normalfont\scriptsize #2},colbacktitle=black!10,coltitle=black}
+\newcommand{\comprueba}[1]{\item[{\symb ✔}] {\sffamily\small\bfseries Comprueba:} #1}
+\newtcolorbox{modelo}[1]{base,colback=white,colframe=black,boxrule=0.9pt,
+  title={\symb ◈\ \sffamily MODELO FÍSICO\enspace·\enspace #1},colbacktitle=black!10,coltitle=black}
+\newcommand{\mparte}[1]{\par\smallskip{\sffamily\bfseries\small #1.}\enspace}
+\newtcolorbox{dsl}[1]{base,unbreakable,colback=white,colframe=black!60,boxrule=0.8pt,halign=center,
+  title={\symb ✥\ \sffamily DIAGRAMA\enspace·\enspace #1},colbacktitle=black!6,coltitle=black}
+\newtcolorbox{abaco}[1]{base,colback=white,borderline west={3.5pt}{0pt}{black!50},
+  title={\symb ◎ \sffamily CÓMO SE LEE\enspace\normalfont\sffamily #1},colbacktitle=white,coltitle=black}
+\newcommand{\leido}[2]{\pill{valor leído: #1}\ {\scriptsize\color{gris}(#2)}}
+\newtcolorbox{mapa}[1]{base,unbreakable,colback=white,colframe=black,boxrule=1.2pt,arc=6pt,halign=center,
+  title={\sffamily\large MAPA DE LA ASIGNATURA\enspace·\enspace #1},colbacktitle=black!10,coltitle=black,
+  before upper={\begin{tikzpicture}[node distance=8mm and 10mm]},after upper={\end{tikzpicture}}}
+\tikzset{
+  cuerpo/.style={draw=black,thick,fill=black!5},
+  apoyo/.style={draw=black!60,pattern=north east lines,pattern color=black!50},
+  fuerza/.style={-{Stealth[length=3mm]},very thick,black},
+  vec/.style={-{Stealth[length=2.6mm]},thick,black!70,dashed},
+  cota/.style={<->,thin,black!60,font=\scriptsize},
+  eje/.style={->,thin,black!60},
+  raiz/.style={rounded corners=6pt,draw=black,line width=1.4pt,fill=white,text=black,font=\sffamily\bfseries,inner sep=6pt,align=center},
+  bloque/.style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},rounded corners=5pt,draw=black,line width=1pt,fill=black!5,text=black,font=\sffamily\bfseries\small,inner sep=5pt,align=center,text width=3.2cm},
+  idea/.style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},rounded corners=3pt,draw=black!50,fill=white,font=\sffamily\scriptsize,inner sep=3pt,align=center,text width=3.2cm},
+  enlace/.style={-{Stealth},thick,black!60,font=\sffamily\tiny,auto},
+}
+\newcommand{\ejes}[1]{\draw[eje] #1 -- ++(0.8,0) node[right,font=\scriptsize]{$x$};\draw[eje] #1 -- ++(0,0.8) node[above,font=\scriptsize]{$y$};}

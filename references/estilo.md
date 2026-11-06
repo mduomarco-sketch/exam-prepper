@@ -14,10 +14,26 @@
   materiales usen convenios distintos.
 - Idioma del usuario, tono cercano y directo, sin relleno.
 
+## Contenido en asignaturas aplicadas
+- **Procedimiento antes que teoría**: en cada problema-tipo, primero «qué te piden y cómo se
+  reconoce», luego el `procedimiento` con los pasos que puntúan y, después, solo la teoría que
+  justifica cada paso.
+- **Unidades siempre**: datos y resultados con unidad (SI salvo que el profesor use otras);
+  señala las conversiones peligrosas (rpm → rad/s, °C → K, bar → kPa, mm → m) como `trampa`.
+- **Dibuja como en el examen**: DSL con todas las fuerzas y pares (también los que se anulan),
+  ejes y convenio de signos visibles; lazos vectoriales con el sentido de cada $\vec r_i$ y
+  el ángulo medido desde el eje que usa el profesor.
+- **Modelos con su validez**: cada `modelo` dice cuándo deja de valer la hipótesis.
+- **Orden de magnitud**: cierra cada ejemplo resuelto con una línea de sentido físico
+  («$\eta=0{,}38$: razonable para un ciclo Rankine simple»).
+
 ## Diseño (versión color)
 - Paleta: navy `1B2A49` (títulos), teal `0F8B8D` (acento), coral `E4572E` (errores),
   amber `E8A317` (trucos/destacados), verde `2E9E5B` (plantillas/soluciones),
-  morado `6C4AB6` (demostraciones), azul `2D6CDF` (teoremas), fondo `F4F6FA`.
+  morado `6C4AB6` (demostraciones), azul `2D6CDF` (teoremas y `procedimiento`), fondo `F4F6FA`.
+  Módulos de ingeniería: `procedimiento` azul con barra sólida, `modelo` teal con barra sólida,
+  `dsl` marco navy claro, `abaco` borde amber, `mapa` navy. En los diagramas: fuerzas coral,
+  vectores del lazo azul, cuerpos en `fondo`, apoyos rayados en gris.
 - Tipografía: cuerpo Latin Modern (aspecto LaTeX clásico), títulos Poppins, matemáticas
   Latin Modern Math. Símbolos ✔ ✘ ⚠ ★ ◆ ☐ con DejaVu Sans.
 - Secciones con número en círculo y regla teal; portadillas de parte a página completa;

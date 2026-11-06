@@ -1,23 +1,33 @@
 ---
 name: exam-prepper
-description: Crea un dossier completo de preparación de examen (PDF visual en LaTeX a color, versión imprimible B/N de bajo tóner y hojas de práctica diaria sin soluciones) a partir de los apuntes, diapositivas, ejercicios y exámenes resueltos de una carpeta o proyecto. Úsala cuando el usuario diga «ExamPrepper», «prepárame el examen/parcial», «hazme un dossier», «quiero estudiar para el examen de X» o suba material de una asignatura con un examen próximo, aunque no nombre la skill; y con un simple «empieza» solo si la carpeta o el proyecto contiene material de una asignatura (apuntes, diapositivas, exámenes). No la uses para un «empieza» en un proyecto de código u otra tarea. Entrevista al estudiante, analiza los exámenes reales, verifica cada solución y entrega un plan de estudio día a día.
+description: Prepara un examen como lo haría un alumno brillante y estratégico, en asignaturas teóricas y aplicadas de ingeniería (matemáticas, mecanismos, termodinámica, materiales, resistencia…). Hace ingeniería inversa de los exámenes reales, valida contigo un mapa de la asignatura y entrega un dossier a medida (PDF visual en LaTeX a color, versión B/N de bajo tóner, hojas de práctica diaria sin soluciones y recap final) a partir de los apuntes, diapositivas, ejercicios y exámenes resueltos de una carpeta o proyecto. Úsala cuando el usuario diga «ExamPrepper», «prepárame el examen/parcial», «hazme un dossier», «quiero estudiar para el examen de X» o suba material de una asignatura con un examen próximo, aunque no nombre la skill; y con un simple «empieza» solo si la carpeta o el proyecto contiene material de una asignatura (apuntes, diapositivas, exámenes). No la uses para un «empieza» en un proyecto de código u otra tarea. Entrevista al estudiante, analiza los exámenes reales, verifica cada solución y entrega un plan de estudio día a día.
 ---
 
 # ExamPrepper
 
 Convierte el material de una asignatura en el mejor dossier posible para **sacar buena
-o muy buena nota en un examen concreto**. El centro de todo son los **exámenes reales**:
-el temario explica, los exámenes deciden qué se estudia y cómo se escribe la respuesta.
+o muy buena nota en un examen concreto**. Trabaja con la mentalidad de un **alumno brillante y
+estratégico**: no resume a ciegas. Primero hace **ingeniería inversa de los exámenes reales**,
+entiende la **narrativa** de la asignatura (qué problema resuelve cada bloque y cómo se
+encadenan), traza un **plan de ataque** y solo entonces diseña un dossier **a medida**.
+El temario explica; los exámenes deciden qué se estudia y cómo se escribe la respuesta.
 
-**Entregables (por defecto los tres):**
-1. **Dossier visual a color** (30–45 págs., LaTeX/XeLaTeX).
+Vale igual para asignaturas teóricas (demostraciones) que aplicadas (lazos vectoriales, DSL,
+modelado físico, lectura de diagramas y catálogos, diseño iterativo): cada bloque se trata
+según **lo que de verdad pide su examen**.
+
+**Entregables (por defecto los cuatro):**
+1. **Dossier visual a color** (30–45 págs., LaTeX/XeLaTeX), con estructura a medida.
 2. **Dossier imprimible B/N** de bajo consumo de tóner (versión aparte; el original no se toca).
-3. **Hojas de práctica diaria** imprimibles, una por día del plan, **sin soluciones**.
+3. **Hojas de práctica diaria** imprimibles, una por día del plan, **sin soluciones**
+   (con la clave de los extra al final).
+4. **Recap final** (8–15 págs.): un problema-tipo por página, para la última tarde.
 
 ## Disparador
 Si el usuario solo dice **«empieza»** (o similar) en una carpeta o proyecto con material de una
-asignatura (si no lo hay, esta skill no aplica), arranca el flujo completo sin pedir más explicaciones: inventario → análisis → entrevista →
-construcción → verificación → entrega.
+asignatura (si no lo hay, esta skill no aplica), arranca el flujo completo sin pedir más
+explicaciones: exámenes → síntesis estratégica y Mapa Mental → validación en la entrevista →
+construcción a medida → verificación → entrega.
 
 ## Flujo de trabajo
 
@@ -42,39 +52,56 @@ construcción → verificación → entrega.
   `assets/preambulo_color.tex`, `assets/preambulo_bn.tex`, las plantillas y
   `scripts/build.sh`.
 
-### Fase 1 · Inventario y lectura completa
-Lee **todo** el material con atención antes de preguntar nada. Busca en la carpeta archivos
-`Formato.txt` / notas del usuario: describen cómo es cada prueba (test, problemas, prácticas)
-y mandan sobre tus suposiciones. Detecta duplicados (mismo md5) para no leerlos dos veces y
-rasteriza los PDF escaneados (exámenes resueltos a mano) para leerlos como imagen.
-Sigue `references/analisis_examenes.md`: clasifica archivos, extrae el texto, rasteriza lo que
-no se lea bien, construye la radiografía de exámenes (problema-tipo × año con puntos, frases
-literales repetidas, demostraciones pedidas, patrones, test), detecta erratas y material que no
-entra, y agrupa el temario en bloques.
+### Fase 1 · Ingeniería inversa de los exámenes → Síntesis estratégica → Mapa Mental
+Sigue `references/analisis_examenes.md`. El orden es **obligatorio**:
+1. **Empieza SIEMPRE por los exámenes reales** (y `Formato.txt`/notas del usuario, que mandan
+   sobre tus suposiciones), luego las soluciones oficiales y solo después diapositivas y
+   apuntes, que lees **para responder a lo que piden los exámenes**, no para resumirlos.
+   Detecta duplicados (md5) y rasteriza los escaneados.
+2. Construye la **radiografía** (problema-tipo × año con puntos, frases literales repetidas,
+   patrones, test) y clasifica **cada bloque** por su arquetipo: teórico-demostrativo,
+   modelado físico, lazos vectoriales/DSL, lectura de diagramas/catálogos, diseño iterativo o
+   respuesta breve.
+3. Extrae los **procedimientos paso a paso que se exigen para aprobar** (con las comprobaciones
+   que puntúan y dónde se pierde la nota), la **narrativa** que une los bloques, las trampas y
+   las erratas (verificadas).
+4. Escribe la **Síntesis estratégica** en `sintesis.md` (plantilla `assets/sintesis_template.md`)
+   en la carpeta de construcción: es la fuente de verdad de la estructura, el plan y las hojas.
+5. Enseña al usuario el **Mapa Mental** en el chat, **de tú a tú y como un experto** (≤ 25 líneas):
+   de qué va realmente la asignatura, bloques con su arquetipo y peso real, los 3–5
+   procedimientos que deciden el aprobado, lo que se puede reducir, erratas y límites del
+   material. **No escribas ni una línea de LaTeX antes de esto.**
 
-Al terminar, enseña al usuario un **resumen breve del análisis**: qué entra, cómo es el examen,
-qué se repite cada año y qué erratas has encontrado. Esto le demuestra que has leído su material
-y le sirve por sí solo.
-
-### Fase 2 · Entrevista
-Sigue `references/entrevista.md`: rondas cortas (≤ 3 preguntas, con botones si la herramienta
-existe). Confirma lo que ya has deducido en vez de preguntarlo. Datos imprescindibles: examen y
-temario, **fecha** (→ nº de días), **horas al día**, **puntos débiles**, nota objetivo y formatos.
-Cierra con un resumen de lo que vas a construir y empieza.
+### Fase 2 · Entrevista (con un único punto de validación)
+Sigue `references/entrevista.md`. La **Ronda 1** propone la **visión estructural** del dossier
+(núcleo por bloques y módulos, qué se reduce, orden según la narrativa) y pide validarla:
+es el **único** checkpoint; si hay cambios, actualiza `sintesis.md` y sigue sin volver a
+preguntar. Después, rondas cortas (≤ 3 preguntas, con botones si existen) para los datos
+imprescindibles: **fecha** (→ nº de días), **horas al día**, **puntos débiles**, nota objetivo
+y entregables. Confirma lo que ya has deducido en vez de preguntarlo.
 
 Si el usuario prefiere aprender bloque a bloque en la conversación antes del dossier, usa
 `references/modo_tutor.md`.
 
 ### Fase 3 · Construcción
-- Estructura: `references/estructura_dossier.md` (orden fijo de secciones).
+- **Estructura a medida, dictada por `sintesis.md`**, no por un molde: esqueleto fijo
+  (Radiografía · Mapa · Plan · … · Banco · Simulacro · Soluciones · Formulario) y un **núcleo
+  modular** que se compone bloque a bloque con los módulos de su arquetipo
+  (`references/estructura_dossier.md` §2). En asignaturas aplicadas las «Demostraciones» se
+  sustituyen por **Procedimientos, diagramas (DSL/lazos) y modelos**; definiciones-teoremas-
+  demostraciones quedan como *fallback* para los bloques teóricos.
+- Módulos LaTeX (en los dos preámbulos): `procedimiento` (+ `\comprueba`), `modelo` (+ `\mparte`),
+  `dsl` (estilos TikZ `cuerpo`, `apoyo`, `fuerza`, `vec`, `cota`, `\ejes`), `abaco`
+  (+ `\leido`) y `mapa` (estilos `raiz`, `bloque`, `idea`, `enlace`) para la página del Mapa.
 - Estilo de contenido y diseño: `references/estilo.md`.
 - Plantilla: `assets/main_template.tex` con `preambulo_color.tex`. Define `\asignatura` y
   `\cabecera` antes del `\input`. Divide el dossier en varios `.tex` (intro, parte1, …, parte4)
   y escríbelo **por partes, compilando cada una** con `bash scripts/build.sh main.tex`.
 - El **plan de estudio** reparte el temario en los días disponibles. Da más tiempo a los
-  puntos débiles. Cada bloque del plan cita la sección (§), las demostraciones (D#), los
+  puntos débiles y ordena los bloques según la narrativa (lo que alimenta a otro va antes).
+  Cada bloque del plan cita la sección (§), los procedimientos (PR#) o demostraciones (D#), los
   ejercicios (E#), el test (T#) y los exámenes reales concretos. El penúltimo día es el
-  simulacro; el último, solo formulario. Mantén la numeración coherente entre el plan, las
+  simulacro; el último, formulario + recap final. Mantén la numeración coherente entre el plan, las
   secciones y las hojas diarias.
 - **Ejercicios y simulacro** con el formato y los pesos de los exámenes reales. Incluye en el
   simulacro alguna variante que no haya salido aún.
@@ -94,12 +121,16 @@ Si el usuario prefiere aprender bloque a bloque en la conversación antes del do
   lo que de verdad hay (nº de ejercicios, de preguntas de test, de páginas…).
 
 ### Fase 4 · Verificación (no te la saltes)
-1. **Matemáticas:** verifica con sympy **cada** solución del dossier y de las hojas
+1. **Resultados:** verifica **cada** solución del dossier, las hojas y el recap
    (ejemplos resueltos del examen real, erratas, banco, simulacro y extras) **sustituyendo el
-   resultado escrito en la ecuación de origen**. Plantilla: `scripts/verify_template.py`
-   (función `chk`, tolerancia 1 %). Ejecuta hasta `FALLOS: 0`; si algo falla, corrige el
-   `.tex`, no el test. No uses `sympy.solve` con exponenciales (se cuelga): despeja en
-   forma cerrada y comprueba sustituyendo.
+   resultado escrito en la ecuación de origen**. Plantilla: `scripts/verify_template.py`:
+   - `chk` (sympy, tolerancia 1 %) para el valor;
+   - `chku` (pint) en asignaturas aplicadas: además del valor, comprueba **dimensiones y
+     unidades** (kPa/Pa, rpm/rad/s, kJ/J, mm/m) — pasa magnitudes con unidad;
+   - `magnitud` para el **sentido físico** (rendimientos < 1, $T>0$ K, velocidades y fuerzas en
+     rangos razonables para la asignatura).
+   Ejecuta hasta `FALLOS: 0`; si algo falla, corrige el `.tex`, no el test. No uses
+   `sympy.solve` con exponenciales (se cuelga): despeja en forma cerrada y comprueba sustituyendo.
 2. **Compilación:** 0 errores, 0 overfull y **0 «Missing character»** (`scripts/build.sh`,
    3 pasadas; termina con código ≠ 0 y «BUILD: FALLA» si queda alguno, «BUILD: OK» si no).
    Problemas típicos y su solución en `references/latex_gotchas.md`.
@@ -141,6 +172,11 @@ Si el usuario prefiere aprender bloque a bloque en la conversación antes del do
   existe en el banco: corrige la referencia (o el banco), no el script.
 
   Si no hay fechas reales, deja `\rule{2.5cm}{0.4pt}` para que el alumno las escriba.
+- **Recap final:** `recap.tex` a partir de `assets/recap_template.tex` (preámbulo de color; la
+  versión B/N sale con `make_print_version.py` si la pide). Un `\tipo{PR#}{…}{…}{pistas}` por
+  procedimiento de `sintesis.md` §4: cómo reconocerlo, procedimiento condensado, DSL/lazo o
+  modelo dibujado, caso de examen en limpio y comprobaciones; al final, tabla de trampas y
+  checklist del día. 8–15 páginas; no copies el dossier, condénsalo.
 
 ### Fase 6 · Entrega
 - Copia los PDF a la carpeta de salida: `/mnt/user-data/outputs/` en claude.ai, y la carpeta
@@ -161,4 +197,9 @@ Si el usuario prefiere aprender bloque a bloque en la conversación antes del do
 - **Honestidad sobre el material.** Señala erratas solo después de verificarlas, y di
   cuándo un resultado oficial es correcto aunque haya una errata intermedia.
 - **Respeta la notación del profesor** y avisa cuando dos fuentes usen convenios distintos.
-- **No dupliques contenido:** las demostraciones viven en su sección y la teoría las referencia.
+- **No dupliques contenido:** las demostraciones y los procedimientos viven en su sección y la
+  teoría los referencia.
+- **Cada bloque, según su arquetipo.** No metas demostraciones donde el examen pide un DSL, ni
+  un procedimiento donde pide una prueba formal.
+- **La persona del alumno brillante va en el chat y en el Mapa**; el dossier es sobrio y
+  directo, sin relleno motivacional.

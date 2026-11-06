@@ -38,6 +38,7 @@
 \usepackage{booktabs,tabularx,array,colortbl}
 \usepackage{multicol}
 \usepackage{needspace}
+\usepackage{longtable,graphicx}% plan de varias páginas; figuras de los exámenes
 \renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage{cancel}
 \usepackage{microtype}
@@ -193,3 +194,41 @@
 \begin{tabularx}{\linewidth}{|p{1.6cm}|p{1.6cm}|X|}\hline
 \leavevmode\sffamily\bfseries Extra & \leavevmode\sffamily\bfseries Día & \leavevmode\sffamily\bfseries Resultado (compara solo al terminar)\\ \hline
 #1\end{tabularx}\end{center}}
+
+% ================= MÓDULOS DE INGENIERÍA (ver references/estructura_dossier.md) =================
+% procedimiento : algoritmo de examen numerado, con comprobaciones  \begin{procedimiento}{Análisis de velocidades}{P1 · 3/3 años}
+%                 dentro: enumerate con \item pasos y \comprueba{...} para los controles que puntúan
+% modelo        : modelado físico  \begin{modelo}{Tobera adiabática} \mparte{Sistema} ... \mparte{Hipótesis} ... \end{modelo}
+% dsl           : diagrama de sólido libre / lazo vectorial en TikZ  \begin{dsl}{Biela 3}  \begin{tikzpicture}...\end{dsl}
+%                 estilos TikZ: cuerpo, apoyo, fuerza, vec (vector del lazo), cota, eje ; macro \ejes{(x,y)}
+% abaco         : cómo se lee un diagrama/catálogo/tabla  \begin{abaco}{Diagrama CCT del 4140} ... \leido{HRC 52}{fig. 3.12}
+% mapa          : Mapa de la asignatura (página tras la Radiografía)  \begin{mapa}{Título} \node[raiz]... \end{mapa}
+%                 estilos: raiz, bloque, idea, enlace (flecha con etiqueta «se apoya en»)
+\newtcolorbox{procedimiento}[2]{base,unbreakable,colback=azul!4,colframe=azul,boxrule=0.9pt,
+  title={\symb ⚙\ \sffamily PROCEDIMIENTO\enspace·\enspace #1\hfill\normalfont\scriptsize #2},colbacktitle=azul,coltitle=white}
+\newcommand{\comprueba}[1]{\item[{\color{verde}\symb ✔}] {\sffamily\small\bfseries\color{verde}Comprueba:} #1}
+\newtcolorbox{modelo}[1]{base,colback=teal!5,colframe=teal,boxrule=0.9pt,
+  title={\symb ◈\ \sffamily MODELO FÍSICO\enspace·\enspace #1},colbacktitle=teal,coltitle=white}
+\newcommand{\mparte}[1]{\par\smallskip{\sffamily\bfseries\small\color{teal}#1.}\enspace}
+\newtcolorbox{dsl}[1]{base,unbreakable,colback=white,colframe=navy!60,boxrule=0.8pt,halign=center,
+  title={\symb ✥\ \sffamily DIAGRAMA\enspace·\enspace #1},colbacktitle=navy!10,coltitle=navy}
+\newtcolorbox{abaco}[1]{base,colback=amber!6,borderline west={3.5pt}{0pt}{amber},
+  title={\color{amber!80!black}\symb ◎ \sffamily CÓMO SE LEE\enspace\normalfont\sffamily\color{navy}#1},colbacktitle=amber!6,coltitle=amber!80!black}
+\newcommand{\leido}[2]{\pill[amber]{valor leído: #1}\ {\scriptsize\color{gris}(#2)}}
+\newtcolorbox{mapa}[1]{base,unbreakable,colback=white,colframe=navy,boxrule=1.2pt,arc=6pt,halign=center,
+  title={\sffamily\large MAPA DE LA ASIGNATURA\enspace·\enspace #1},colbacktitle=navy,coltitle=white,
+  before upper={\begin{tikzpicture}[node distance=8mm and 10mm]},after upper={\end{tikzpicture}}}
+\tikzset{
+  cuerpo/.style={draw=navy,thick,fill=fondo},
+  apoyo/.style={draw=gris,pattern=north east lines,pattern color=gris},
+  fuerza/.style={-{Stealth[length=3mm]},very thick,coral},
+  vec/.style={-{Stealth[length=2.6mm]},thick,azul},
+  cota/.style={<->,thin,gris,font=\scriptsize},
+  eje/.style={->,thin,black!60},
+  raiz/.style={rounded corners=6pt,fill=navy,text=white,font=\sffamily\bfseries,inner sep=6pt,align=center},
+  bloque/.style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},rounded corners=5pt,draw=teal,line width=1pt,fill=teal!8,text=navy,font=\sffamily\bfseries\small,inner sep=5pt,align=center,text width=3.2cm},
+  idea/.style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},rounded corners=3pt,draw=gris!60,fill=white,font=\sffamily\scriptsize,inner sep=3pt,align=center,text width=3.2cm},
+  enlace/.style={-{Stealth},thick,gris,font=\sffamily\tiny,auto},
+}
+\usetikzlibrary{patterns}
+\newcommand{\ejes}[1]{\draw[eje] #1 -- ++(0.8,0) node[right,font=\scriptsize]{$x$};\draw[eje] #1 -- ++(0,0.8) node[above,font=\scriptsize]{$y$};}
