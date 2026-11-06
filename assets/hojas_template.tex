@@ -28,10 +28,8 @@ Después compáralo con el dossier y marca la casilla solo si te ha salido enter
 \begin{tabularx}{\linewidth}{|p{3.6cm}|p{1.4cm}|p{2.6cm}|X|}\hline
 \sffamily\bfseries Ejercicio & \sffamily\bfseries Tiempo & \sffamily\bfseries Bien / Regular / Mal & \sffamily\bfseries Error cometido\\ \hline
 #1\end{tabularx}\end{center}}
-% Pregunta de test de 4 opciones (MISMA macro que en el banco del dossier, para que
-% make_hojas.py copie las líneas \tq{...} tal cual). El \parbox impide que la pregunta
-% se parta entre columnas o páginas.
-\newcommand{\tq}[5]{\item \parbox[t]{\linewidth}{#1\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,a)~#2\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,b)~#3\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,c)~#4\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,d)~#5}}
+% \tq (test de 4 opciones) y \clavextra (clave de los extra) vienen del preámbulo:
+% NO los redefinas aquí.
 
 \begin{document}
 \pagestyle{fancy}
@@ -49,5 +47,18 @@ Enunciado literal del examen.
 %%T 1-8
 %%PQ 1-4
 \subsection*{E · Extra si te sobra tiempo}
+% Numera los extra de forma correlativa en todas las hojas (X1, X2, ...) para la clave final.
+\begin{ejer}{X1 · [tema] \hfill \pill{extra · 15 min}}
+Enunciado nuevo (verificado en verify.py).
+\end{ejer}
 \autoeval{[Ejercicio] & & & \\ \hline}
+
+% ---- Última página: clave de los extra (resultado final, sin desarrollo) ----
+% Obligatoria: sin ella el alumno no puede comprobar los extra. Cada resultado, con su chk() en verify.py.
+\newpage
+\subsection*{Clave de los ejercicios extra}
+\textbf{No mires esta página hasta haber terminado el ejercicio.} Si tu resultado no coincide,
+revisa el planteamiento antes de buscar el error de cálculo; la resolución completa de los
+ejercicios del dossier está en su sección de Soluciones.
+\clavextra{X1 & Día 1 & [resultado] \\ \hline}
 \end{document}

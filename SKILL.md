@@ -1,6 +1,6 @@
 ---
 name: exam-prepper
-description: Crea un dossier completo de preparación de examen (PDF visual en LaTeX a color, versión imprimible B/N de bajo tóner y hojas de práctica diaria sin soluciones) a partir de los apuntes, diapositivas, ejercicios y exámenes resueltos de una carpeta o proyecto. Úsala siempre que el usuario diga «empieza», «ExamPrepper», «prepárame el examen/parcial», «hazme un dossier», «quiero estudiar para el examen de X» o suba material de una asignatura con un examen próximo, aunque no nombre la skill. Entrevista al estudiante, analiza los exámenes reales, verifica cada solución y entrega un plan de estudio día a día.
+description: Crea un dossier completo de preparación de examen (PDF visual en LaTeX a color, versión imprimible B/N de bajo tóner y hojas de práctica diaria sin soluciones) a partir de los apuntes, diapositivas, ejercicios y exámenes resueltos de una carpeta o proyecto. Úsala cuando el usuario diga «ExamPrepper», «prepárame el examen/parcial», «hazme un dossier», «quiero estudiar para el examen de X» o suba material de una asignatura con un examen próximo, aunque no nombre la skill; y con un simple «empieza» solo si la carpeta o el proyecto contiene material de una asignatura (apuntes, diapositivas, exámenes). No la uses para un «empieza» en un proyecto de código u otra tarea. Entrevista al estudiante, analiza los exámenes reales, verifica cada solución y entrega un plan de estudio día a día.
 ---
 
 # ExamPrepper
@@ -15,8 +15,8 @@ el temario explica, los exámenes deciden qué se estudia y cómo se escribe la 
 3. **Hojas de práctica diaria** imprimibles, una por día del plan, **sin soluciones**.
 
 ## Disparador
-Si el usuario solo dice **«empieza»** (o similar) en una carpeta o proyecto con material,
-arranca el flujo completo sin pedir más explicaciones: inventario → análisis → entrevista →
+Si el usuario solo dice **«empieza»** (o similar) en una carpeta o proyecto con material de una
+asignatura (si no lo hay, esta skill no aplica), arranca el flujo completo sin pedir más explicaciones: inventario → análisis → entrevista →
 construcción → verificación → entrega.
 
 ## Flujo de trabajo
@@ -81,9 +81,12 @@ Si el usuario prefiere aprender bloque a bloque en la conversación antes del do
 - **Calcula primero, escribe después:** antes de redactar ejercicios nuevos, fija los datos y
   obtén todas las soluciones con un script `verify.py` en la carpeta de construcción. Así el
   texto se escribe ya con los números correctos.
-- **Test:** usa siempre la macro `\tq{enunciado}{a}{b}{c}{d}` de `hojas_template.tex` (también
-  en el banco del dossier) para que `make_hojas.py` copie las preguntas. Reparte las respuestas
+- **Test (4 opciones):** usa siempre la macro `\tq{enunciado}{a}{b}{c}{d}`, definida en los
+  dos preámbulos (no la redefinas), **una pregunta por línea** y en el mismo `.tex` que las
+  cajas `ejer` del banco, para que `make_hojas.py` copie las preguntas. Reparte las respuestas
   correctas entre a/b/c/d (comprueba la distribución antes de escribir la clave).
+- **Banco:** títulos de los ejercicios con la forma `\begin{ejer}{E7 · tema …}` (número, espacio,
+  `·`); es lo que busca `make_hojas.py`.
 - Si el material no permite reproducir gráficas (diagramas CCT, curvas de catálogo), da en el
   enunciado del ejercicio el valor «leído» y remite a las figuras originales para practicar
   la lectura. Dilo explícitamente en el banco y en la entrega.
@@ -98,7 +101,8 @@ Si el usuario prefiere aprender bloque a bloque en la conversación antes del do
    `.tex`, no el test. No uses `sympy.solve` con exponenciales (se cuelga): despeja en
    forma cerrada y comprueba sustituyendo.
 2. **Compilación:** 0 errores, 0 overfull y **0 «Missing character»** (`scripts/build.sh`,
-   3 pasadas). Problemas típicos y su solución en `references/latex_gotchas.md`.
+   3 pasadas; termina con código ≠ 0 y «BUILD: FALLA» si queda alguno, «BUILD: OK» si no).
+   Problemas típicos y su solución en `references/latex_gotchas.md`.
 3. **Revisión visual página a página (obligatoria, antes de entregar):**
    `python3 scripts/review_pages.py main.pdf rev` y **mira todos los pares** `rev/p01.png`,
    `p03.png`… (a 85 dpi se lee el texto; las miniaturas de `preview.py` no bastan para esto).
@@ -116,18 +120,25 @@ Si el usuario prefiere aprender bloque a bloque en la conversación antes del do
 
 ### Fase 5 · Versiones imprimibles
 - **B/N:** genéralo **al final**, cuando el color ya esté revisado (si cambias el color, borra
-  `bn/*.tex` y regenera): `python3 scripts/make_print_version.py <carpeta_color> <carpeta_bn>`,
-  copia `preambulo_bn.tex` y `build.sh`, borra de `bn/` los `.tex` de las hojas, compila y
-  comprueba con `scripts/preview.py <pdf> <dir> --ink-limit 0.12`. Ninguna página debe
-  superar el límite ni salir en blanco.
+  `bn/*.tex` y regenera): `python3 scripts/make_print_version.py <carpeta_color> <carpeta_bn>`
+  (copia ya `preambulo_bn.tex` y `build.sh`, omite los `hojas*.tex` y avisa de los colores que
+  no ha podido convertir: revísalos a mano), compila y comprueba con
+  `scripts/preview.py <pdf> <dir> --ink-limit 0.12`. Ninguna página debe superar el límite ni
+  salir en blanco.
 - **Hojas diarias:** escribe `hojas_src.tex` a partir de `assets/hojas_template.tex`
   (preámbulo B/N) y genera `hojas.tex` con
   `python3 scripts/make_hojas.py <tex_del_banco> hojas_src.tex hojas.tex`.
   Las líneas `%%E 1 2`, `%%T 1-8` y `%%PQ 1-4` copian del dossier los ejercicios, el test y las
   preguntas de prácticas, con la misma numeración y sin soluciones. Para cada día escribe tú:
   - los **enunciados literales** de los exámenes reales y del boletín, con su tiempo objetivo;
-  - 1–2 ejercicios extra nuevos, verificados en `verify.py` pero sin la solución escrita;
-  - las casillas ☐ de lo que hay que escribir de memoria y la tabla de autoevaluación.
+  - 1–2 ejercicios extra nuevos (X1, X2… correlativos en todas las hojas), verificados en
+    `verify.py`, sin desarrollo en la hoja del día;
+  - las casillas ☐ de lo que hay que escribir de memoria y la tabla de autoevaluación;
+  - al final del documento, la **clave de los extra** (`\clavextra`, solo el resultado final de
+    cada X#): sin ella el alumno no puede comprobar lo que ha hecho.
+
+  `make_hojas.py` se detiene con un mensaje claro si un `%%E`/`%%T`/`%%PQ` pide algo que no
+  existe en el banco: corrige la referencia (o el banco), no el script.
 
   Si no hay fechas reales, deja `\rule{2.5cm}{0.4pt}` para que el alumno las escriba.
 

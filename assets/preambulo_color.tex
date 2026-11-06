@@ -181,3 +181,15 @@
 \newcommand{\bloque}[2]{{\sffamily\bfseries\color{#1}#2}}
 % Error típico dentro de itemize[leftmargin=1.6em]: \err{lo que se hace mal}{lo correcto}
 \newcommand{\err}[2]{\item[\no] #1\newline\hspace*{-1.4em}{\ok}\ \ #2}
+
+% ---------------- Test ----------------
+% Pregunta de test de 4 opciones, UNA por línea (make_hojas.py copia las líneas \tq{...} tal cual):
+%   \tq{enunciado}{a}{b}{c}{d}
+% Úsala dentro de enumerate + multicols{2} con \raggedcolumns. El \parbox impide que la
+% pregunta se separe de sus opciones entre columnas o páginas.
+\newcommand{\tq}[5]{\item \parbox[t]{\linewidth}{#1\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,a)~#2\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,b)~#3\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,c)~#4\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,d)~#5}}
+% Clave de los ejercicios extra (hojas diarias): \clavextra{X1 & Día 1 & $x=3$ \\ \hline ...}
+\newcommand{\clavextra}[1]{\begin{center}\renewcommand{\arraystretch}{1.5}\small
+\begin{tabularx}{\linewidth}{|p{1.6cm}|p{1.6cm}|X|}\hline
+\leavevmode\sffamily\bfseries Extra & \leavevmode\sffamily\bfseries Día & \leavevmode\sffamily\bfseries Resultado (compara solo al terminar)\\ \hline
+#1\end{tabularx}\end{center}}

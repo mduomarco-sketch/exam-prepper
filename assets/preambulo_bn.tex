@@ -172,3 +172,10 @@
 \newcommand{\dia}[3]{\tikz[baseline={([yshift=-1.1em]n.north)}]\node(n)[draw=black,line width=0.8pt,fill=white,text=black,rounded corners=4pt,minimum width=2.1cm,minimum height=1.25cm,align=center,font=\sffamily\bfseries]{#2\\[2pt]\normalfont\footnotesize #3};}
 \newcommand{\bloque}[2]{{\sffamily\bfseries\color{#1}#2}}
 \newcommand{\err}[2]{\item[\no] #1\newline\hspace*{-1.4em}{\ok}\ \ #2}
+
+% ---------------- Test (idéntico al preámbulo de color) ----------------
+\newcommand{\tq}[5]{\item \parbox[t]{\linewidth}{#1\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,a)~#2\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,b)~#3\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,c)~#4\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,d)~#5}}
+\newcommand{\clavextra}[1]{\begin{center}\renewcommand{\arraystretch}{1.5}\small
+\begin{tabularx}{\linewidth}{|p{1.6cm}|p{1.6cm}|X|}\hline
+\leavevmode\sffamily\bfseries Extra & \leavevmode\sffamily\bfseries Día & \leavevmode\sffamily\bfseries Resultado (compara solo al terminar)\\ \hline
+#1\end{tabularx}\end{center}}

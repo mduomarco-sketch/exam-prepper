@@ -13,7 +13,7 @@ justifica por los exámenes: si algo no se pregunta nunca, va reducido y marcado
 | III | **Demostraciones** | Tabla índice D1…Dn con etiqueta de dónde cayó. Cada una en `demo`, numerada, con el enunciado literal si salió en examen, pasos numerados y resultado en caja. «Cómo estudiarlas: tapa y reescribe». |
 | | **Errores comunes** | Por bloque, en cajas: `\err{lo que se hace mal}{lo correcto}` (✘/✔). Al final, **tabla en blanco** «Tu tabla de errores» para rellenar. |
 | | **Erratas** | `\clearpage` antes. Tabla Dónde · Qué pone · Qué es correcto. |
-| IV | **Banco de ejercicios** | ~12 problemas con formato de examen (`ejer` con pastilla «formato P2 · 3 pt») + ~20 preguntas de test de 3 opciones en 2 columnas con casillas ☐. Indica también qué exámenes reales rehacer. |
+| IV | **Banco de ejercicios** | ~12 problemas con formato de examen (`ejer` con pastilla «formato P2 · 3 pt») + ~20 preguntas de test de **4 opciones** (`\tq`, una por línea) en 2 columnas con casillas ☐. Indica también qué exámenes reales rehacer. |
 | | **Simulacro** | `\clearpage`. Caja de cabecera tipo examen (duración, instrucciones literales). 3–4 problemas nuevos con el mismo formato y pesos; incluye alguna variación que no haya salido (p. ej. el otro factor integrante) para que no pille por sorpresa. |
 | | **Soluciones** | `\clearpage`. Soluciones completas con justificaciones (`sol`), respuestas del test con una línea de por qué, solución del simulacro y caja de autocorrección («resta la mitad si falta la justificación…»). |
 | | **Formulario de última hora** | 2 columnas de `resumen` + **checklist final** de ✔ para el día del examen. Cierre con frase de ánimo. |
@@ -25,4 +25,6 @@ justifica por los exámenes: si algo no se pregunta nunca, va reducido y marcado
    portadilla «cómo usar» + tabla de días; una hoja por día con cabecera (día, fecha, tema, horas,
    objetivo), A · de memoria (demos con ☐), B · exámenes reales con **enunciado literal** y tiempo
    objetivo, C · ejercicios del dossier, D · test del día, E · extra opcional (ejercicios nuevos
-   verificados), tabla de autoevaluación. El día del simulacro incluye hora de inicio/fin y nota estimada.
+   verificados, numerados X1, X2…), tabla de autoevaluación. El día del simulacro incluye hora de
+   inicio/fin y nota estimada. **Última página: clave de los extra** (`\clavextra`, resultado final de
+   cada X#), para que el alumno pueda comprobarlos.

@@ -9,6 +9,7 @@
 | Celdas de tabla `p{}` con el texto bajado una línea | `\color` al inicio de una celda de párrafo | Usa `\leavevmode\color{…}` en **todas** las celdas de cabecera (también la 2.ª, 3.ª…) |
 | Muchos `Overfull \hbox` en español | Faltan patrones de guionización | `apt-get install texlive-lang-spanish` (lo intenta `check_env.sh`); MiKTeX los instala solo |
 | `\parte{…}` con «File ended while scanning» | `%` sin escapar en un argumento | Escribe `\%` |
+| `\portada` con decenas de «Extra }, or forgotten $» y «Undefined control sequence \node» | `\\[2pt]` dentro del título (nodo TikZ) | Usa `\\` simple (o `\par`) en los argumentos de `\portada` y `\parte` |
 | Tabla larga salta entera a la página siguiente y deja hueco | `tabularx` no se parte | `\clearpage` antes de la sección, reducir `\arraystretch`/`\small`, o partir la tabla |
 | Huecos grandes entre palabras en columnas `X` | Justificación en columnas estrechas | El preámbulo redefine `\tabularxcolumn` con `\raggedright` |
 | Diagramas TikZ con palabras partidas y `=` estirados | Nodos estrechos con justificación | `text width` mayor y `execute at begin node={\thickmuskip=5mu\medmuskip=4mu\hyphenpenalty=10000}`; fórmulas del pie del diagrama en `\mbox{}` |

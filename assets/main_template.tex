@@ -1,21 +1,24 @@
 % ============================================================
 % ExamPrepper · esqueleto del DOSSIER (versión color)
 % Compilar: bash scripts/build.sh main.tex   (XeLaTeX)
-% Rellena los [CORCHETES]. Cada parte puede ir en su propio .tex con \input.
+% Rellena los «marcadores» y [CORCHETES]. Compila tal cual (sirve de autotest del entorno).
+% Cada parte puede ir en su propio .tex con \input.
 % ============================================================
 \newcommand{\asignatura}{[Asignatura]}
 \newcommand{\cabecera}{Dossier [examen]}
 \input{preambulo_color}
 \begin{document}
 
-\portada{[ASIGNATURA] \,·\, [GRADO] \,·\, [UNIVERSIDAD]}
-        {Dossier del\\[2pt] [examen]}
-        {[Temario que entra, en una frase]}
-        {\pill{[Bloque 1]}\ \pill[amber]{[Bloque 2]}\ \pill[coral]{[Bloque 3]}\ \pill[verde]{Simulacro}}
-        {[Materiales en los que se basa: exámenes de tal y tal año, temas, diapositivas…]}
-        {Plan de [N] días · teoría por bloques · [N] demostraciones · errores típicos · erratas · ejercicios + test · simulacro · formulario}
-        {1/[día 1],2/[día 2],3/[día 3]}% lista n/fecha; vacío {} = sin cuenta atrás
-        {[fecha examen]}
+% OJO: en los argumentos de \portada NO uses corchetes [ ] (rompen los nodos TikZ y el
+% \foreach) ni \\[2pt] (un «[» tras \\ se lee como espaciado). Usa \\ simple.
+\portada{«ASIGNATURA» \,·\, «GRADO» \,·\, «UNIVERSIDAD»}
+        {Dossier del\\ «examen»}
+        {«Temario que entra, en una frase»}
+        {\pill{«Bloque 1»}\ \pill[amber]{«Bloque 2»}\ \pill[coral]{«Bloque 3»}\ \pill[verde]{Simulacro}}
+        {«Materiales en los que se basa: exámenes de tal y tal año, temas, diapositivas…»}
+        {Plan de «N» días · teoría por bloques · «N» demostraciones · errores típicos · erratas · ejercicios + test · simulacro · formulario}
+        {1/lun 9,2/mar 10,3/mié 11}% lista n/fecha; vacío {} = sin cuenta atrás
+        {«fecha examen»}
 
 \pagestyle{fancy}
 {\renewcommand{\contentsname}{Contenido}% sin \color aquí (se pasa a mayúsculas)
