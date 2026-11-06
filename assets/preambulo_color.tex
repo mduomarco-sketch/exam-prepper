@@ -1,0 +1,181 @@
+% ============================================================
+% ExamPrepper · preámbulo VISUAL (color). Compilar con XeLaTeX.
+% Antes de \input{preambulo_color} define en el main:
+%   \newcommand{\asignatura}{Nombre de la asignatura}
+%   \newcommand{\cabecera}{Dossier 1.\textsuperscript{er} parcial}
+% Entornos: defi, teo, demo, trampa, truco, examen, plantilla,
+%           ejemplo, ejer, sol, resumen. Macros: \pill, \examtag,
+%           \destaca, \parte, \clave, \ojo, \ok, \no, \dd, \pd.
+% ============================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=2.4cm,bottom=2.3cm,left=2.2cm,right=2.2cm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{spanish} % cambia el idioma si hace falta (requiere patrones de guionización instalados)
+\usepackage{amsmath,mathtools}
+\usepackage[math-style=TeX]{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+% Títulos en Poppins si existe; si no, Latin Modern Sans (fallback automático)
+\IfFontExistsTF{Poppins}{%
+  \setsansfont{Poppins}[BoldFont={Poppins Medium},BoldFeatures={FakeBold=1.2}]
+  \newfontfamily\poplight{Poppins Light}
+  \newfontfamily\popmed{Poppins Medium}}{%
+  \setsansfont{Latin Modern Sans}
+  \newfontfamily\poplight{Latin Modern Sans}
+  \newfontfamily\popmed{Latin Modern Sans}}
+% Fuente con símbolos (✔ ✘ ⚠ ★ ◆ ☐)
+\IfFontExistsTF{DejaVu Sans}{\newfontfamily\symb{DejaVu Sans}}{\newfontfamily\symb{Latin Modern Roman}}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,calc,shadows,fit,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{booktabs,tabularx,array,colortbl}
+\usepackage{multicol}
+\usepackage{cancel}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------- Colores ----------------
+\definecolor{navy}{HTML}{1B2A49}
+\definecolor{teal}{HTML}{0F8B8D}
+\definecolor{coral}{HTML}{E4572E}
+\definecolor{amber}{HTML}{E8A317}
+\definecolor{verde}{HTML}{2E9E5B}
+\definecolor{morado}{HTML}{6C4AB6}
+\definecolor{gris}{HTML}{5B6476}
+\definecolor{fondo}{HTML}{F4F6FA}
+\definecolor{azul}{HTML}{2D6CDF}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.08}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=*}
+\setlist[itemize]{label={\color{teal}\small$\blacktriangleright$}}
+\setlist[enumerate]{label={\color{teal}\sffamily\bfseries\arabic*.}}
+
+\newcommand{\sym}[1]{{\symb #1}}
+\newcommand{\ok}{{\color{verde}\symb ✔}}
+\newcommand{\no}{{\color{coral}\symb ✘}}
+\newcommand{\warn}{{\symb ⚠}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\pd}[2]{\dfrac{\partial #1}{\partial #2}}
+\newcommand{\clave}[1]{{\color{teal}\bfseries #1}}
+\newcommand{\ojo}[1]{{\color{coral}\bfseries #1}}
+
+% Etiqueta tipo "pastilla"
+\newcommand{\pill}[2][teal]{\tikz[baseline=(t.base)]\node[fill=#1,text=white,rounded corners=6pt,inner xsep=5pt,inner ysep=2pt,font=\sffamily\scriptsize\bfseries](t){#2};}
+\newcommand{\examtag}[1]{\pill[coral]{#1}}
+
+% ---------------- Títulos ----------------
+\titleformat{\section}[block]
+  {\sffamily\bfseries\LARGE\color{navy}}
+  {\tikz[baseline=(n.base)]\node[circle,fill=teal,text=white,minimum size=1.15cm,font=\sffamily\bfseries\Large](n){\thesection};}
+  {0.6em}{}[\vspace{-4pt}{\color{teal}\rule{\linewidth}{1.4pt}}]
+\titlespacing*{\section}{0pt}{6pt}{12pt}
+\titleformat{\subsection}
+  {\sffamily\bfseries\Large\color{teal}}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{14pt}{6pt}
+\titleformat{\subsubsection}
+  {\sffamily\bfseries\large\color{navy}}{}{0em}{\color{amber}\symb ■\ }
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+
+% ---------------- Cabeceras ----------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\sffamily\footnotesize\color{gris}\asignatura \,·\, \cabecera}
+\fancyhead[R]{\sffamily\footnotesize\color{gris}\leftmark}
+\fancyfoot[C]{\tikz\node[circle,fill=navy,text=white,minimum size=0.7cm,font=\sffamily\footnotesize\bfseries]{\thepage};}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\tikz\node[circle,fill=navy,text=white,minimum size=0.7cm,font=\sffamily\footnotesize\bfseries]{\thepage};}}
+
+% ---------------- Cajas ----------------
+\tcbset{
+  base/.style={enhanced,breakable,arc=3pt,boxrule=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,
+    fonttitle=\sffamily\bfseries\small,before skip=8pt,after skip=8pt},
+}
+\newtcolorbox{defi}[1]{base,colback=teal!6,borderline west={3.5pt}{0pt}{teal},
+  title={\color{teal}\symb ◆ \sffamily DEFINICIÓN\enspace\normalfont\sffamily\color{navy}#1},colbacktitle=teal!6,coltitle=teal}
+\newtcolorbox{teo}[1]{base,colback=azul!6,borderline west={3.5pt}{0pt}{azul},
+  title={\color{azul}\symb ★ \sffamily TEOREMA\enspace\normalfont\sffamily\color{navy}#1},colbacktitle=azul!6,coltitle=azul}
+\newtcolorbox{demo}[2]{base,colback=morado!5,colframe=morado,boxrule=1pt,
+  title={\symb ✎\ \sffamily DEMOSTRACIÓN\enspace·\enspace #1\hfill\normalfont\scriptsize #2},colbacktitle=morado,coltitle=white}
+\newtcolorbox{trampa}[1][Trampa]{base,colback=coral!6,borderline west={3.5pt}{0pt}{coral},
+  title={\color{coral}\symb ⚠ \sffamily #1},colbacktitle=coral!6,coltitle=coral}
+\newtcolorbox{truco}[1][Truco de examen]{base,colback=amber!8,borderline west={3.5pt}{0pt}{amber},
+  title={\color{amber!80!black}\symb ✦ \sffamily #1},colbacktitle=amber!8,coltitle=amber!80!black}
+\newtcolorbox{examen}[1]{base,colback=navy!4,colframe=navy,boxrule=0.8pt,
+  title={\symb ◉\ \sffamily ASÍ CAYÓ EN EL EXAMEN\hfill #1},colbacktitle=navy,coltitle=white}
+\newtcolorbox{plantilla}[1]{base,colback=verde!6,colframe=verde,boxrule=0.8pt,
+  title={\symb ✔\ \sffamily PLANTILLA DE RESPUESTA\enspace·\enspace #1},colbacktitle=verde,coltitle=white}
+\newtcolorbox{ejemplo}[1]{base,colback=fondo,borderline west={3.5pt}{0pt}{gris},
+  title={\color{gris}\sffamily EJEMPLO\enspace\normalfont\color{navy}#1},colbacktitle=fondo,coltitle=gris}
+\newtcolorbox{ejer}[1]{base,colback=white,colframe=teal!70,boxrule=0.8pt,
+  title={\sffamily #1},colbacktitle=teal!12,coltitle=navy}
+\newtcolorbox{sol}[1]{base,colback=verde!3,colframe=verde!60,boxrule=0.6pt,
+  title={\sffamily Solución\enspace·\enspace #1},colbacktitle=verde!12,coltitle=navy}
+\newtcolorbox{resumen}[1]{base,colback=white,colframe=navy,boxrule=1.2pt,arc=6pt,
+  title={\sffamily\large #1},colbacktitle=navy,coltitle=white,halign title=center}
+
+% Ecuación destacada
+\newcommand{\destaca}[1]{\tcbox[enhanced,colback=amber!10,colframe=amber,boxrule=0.8pt,arc=4pt,on line,left=6pt,right=6pt,top=3pt,bottom=3pt]{$\displaystyle #1$}}
+
+% Portadilla de parte
+\newcommand{\parte}[3]{%
+  \clearpage\thispagestyle{empty}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[navy] (current page.south west) rectangle (current page.north east);
+    \fill[teal] ([yshift=-9cm]current page.north west) rectangle ([yshift=-9.25cm]current page.north east);
+    \node[anchor=north east,text=white,font=\sffamily\bfseries\fontsize{230}{230}\selectfont,opacity=0.13] at ([xshift=-1.2cm,yshift=-0.5cm]current page.north east) {#1};
+    \node[anchor=west,text=amber,font=\sffamily\bfseries\Large] at ([xshift=2.2cm,yshift=-8cm]current page.north west) {PARTE #1};
+    \node[anchor=north west,text=white,font=\sffamily\bfseries\fontsize{34}{40}\selectfont,text width=16cm] at ([xshift=2.2cm,yshift=-10cm]current page.north west) {#2};
+    \node[anchor=north west,text=white!80,font=\poplight\large,text width=15.5cm] at ([xshift=2.2cm,yshift=-14.5cm]current page.north west) {#3};
+  \end{tikzpicture}%
+  \clearpage}
+
+% ---------------- Portada ----------------
+% \portada{supra}{título}{subtítulo}{pills}{basado en}{incluye}{días (lista "1/vie 23,2/sáb 24,...")}{fecha examen}
+% Deja #7 vacío ({}) si no quieres la cuenta atrás.
+\newcommand{\portada}[8]{%
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-17.5cm]current page.north east);
+  \fill[teal] ([yshift=-17.5cm]current page.north west) rectangle ([yshift=-17.85cm]current page.north east);
+  \begin{scope}[shift={([xshift=12.6cm,yshift=-6.8cm]current page.north west)},opacity=0.3]
+    \foreach \c in {-1.5,-1,...,1.5}{\draw[white,line width=0.6pt,domain=0.6:7.2,samples=60,smooth] plot (\x,{\c*exp(-0.35*\x)+0.25*\x});}
+    \draw[amber,line width=1.6pt,domain=0.6:7.2,samples=60,smooth] plot (\x,{1.2*exp(-0.35*\x)+0.25*\x});
+  \end{scope}
+  \node[anchor=north west,text=amber,font=\sffamily\bfseries\large] at ([xshift=2.2cm,yshift=-2.6cm]current page.north west) {#1};
+  \node[anchor=north west,text=white,font=\sffamily\bfseries\fontsize{46}{50}\selectfont,text width=17cm] at ([xshift=2.1cm,yshift=-5.2cm]current page.north west) {#2};
+  \node[anchor=north west,text=white!85,font=\poplight\fontsize{17}{22}\selectfont,text width=16cm] at ([xshift=2.2cm,yshift=-10.6cm]current page.north west) {#3};
+  \node[anchor=north west] at ([xshift=2.2cm,yshift=-13.6cm]current page.north west) {#4};
+  \node[anchor=north west,text width=16.5cm,font=\large] at ([xshift=2.2cm,yshift=-19.2cm]current page.north west) {%
+    \sffamily\color{navy}\begin{tabular}{@{}p{7.6cm}p{8cm}@{}}
+      {\color{teal}\symb ◉}\ \bfseries Basado en & {\color{teal}\symb ◉}\ \bfseries Incluye\\[2pt]
+      \normalfont\poplight\small #5 & \normalfont\poplight\small #6\end{tabular}};
+  \if\relax\detokenize{#7}\relax\else
+  \begin{scope}[shift={([xshift=2.6cm,yshift=5.2cm]current page.south west)}]
+    \draw[gris!40,line width=2pt] (0,0) -- (15.6,0);
+    \foreach \i/\d [count=\k from 0] in {#7}{
+      \node[circle,fill=teal,text=white,minimum size=1.1cm,font=\sffamily\bfseries] at (\k*2.6,0) {\i};
+      \node[font=\sffamily\scriptsize,text=gris] at (\k*2.6,-0.95) {\d};}
+    \node[circle,fill=verde,text=white,minimum size=1.35cm,font=\sffamily\bfseries\small] at (15.6,0) {¡Ex!};
+    \node[font=\sffamily\scriptsize\bfseries,text=verde] at (15.6,-1.05) {#8};
+    \node[anchor=west,font=\sffamily\small\bfseries,text=navy] at (-0.55,1.15) {Cuenta atrás hasta el examen};
+  \end{scope}\fi
+\end{tikzpicture}
+\clearpage}
+
+% ---------------- Macros de plan y errores ----------------
+% Celda de día del plan: \dia{color}{Día 1}{vie 23} ; bloque horario: \bloque{color}{Mañana (2 h)}
+\newcommand{\dia}[3]{\tikz\node[fill=#1,text=white,rounded corners=4pt,minimum width=2.1cm,minimum height=1.25cm,align=center,font=\sffamily\bfseries]{#2\\[-1pt]\normalfont\footnotesize #3};}
+\newcommand{\bloque}[2]{{\sffamily\bfseries\color{#1}#2}}
+% Error típico dentro de itemize[leftmargin=1.6em]: \err{lo que se hace mal}{lo correcto}
+\newcommand{\err}[2]{\item[\no] #1\newline\hspace*{-1.4em}{\ok}\ \ #2}

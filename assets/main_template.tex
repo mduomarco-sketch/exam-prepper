@@ -1,0 +1,56 @@
+% ============================================================
+% ExamPrepper · esqueleto del DOSSIER (versión color)
+% Compilar: bash scripts/build.sh main.tex   (XeLaTeX)
+% Rellena los [CORCHETES]. Cada parte puede ir en su propio .tex con \input.
+% ============================================================
+\newcommand{\asignatura}{[Asignatura]}
+\newcommand{\cabecera}{Dossier [examen]}
+\input{preambulo_color}
+\begin{document}
+
+\portada{[ASIGNATURA] \,·\, [GRADO] \,·\, [UNIVERSIDAD]}
+        {Dossier del\\[2pt] [examen]}
+        {[Temario que entra, en una frase]}
+        {\pill{[Bloque 1]}\ \pill[amber]{[Bloque 2]}\ \pill[coral]{[Bloque 3]}\ \pill[verde]{Simulacro}}
+        {[Materiales en los que se basa: exámenes de tal y tal año, temas, diapositivas…]}
+        {Plan de [N] días · teoría por bloques · [N] demostraciones · errores típicos · erratas · ejercicios + test · simulacro · formulario}
+        {1/[día 1],2/[día 2],3/[día 3]}% lista n/fecha; vacío {} = sin cuenta atrás
+        {[fecha examen]}
+
+\pagestyle{fancy}
+{\renewcommand{\contentsname}{Contenido}% sin \color aquí (se pasa a mayúsculas)
+\setcounter{tocdepth}{2}\begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup}
+\clearpage
+
+\section{Radiografía del examen}   % formato, gráfico de puntos por tema, tabla P1..Pn, ranking, reparto del tiempo
+\clearpage
+\section{Plan de estudio}           % tabla día a día (mañana/tarde/noche) con referencias a § y ejercicios
+
+\parte{I}{[Bloque 1]}{[Qué contiene y qué \% de la nota pesa]}
+\section{[Bloque 1]}                % teoría + plantillas + "así cayó en el examen" + trampas
+
+% ---- Ejemplos de uso de los entornos ----
+\begin{defi}{Título}Texto con $y'=f(x,y)$.\end{defi}
+\begin{teo}{Nombre}Enunciado.\end{teo}
+\begin{plantilla}{Problema tipo P1}\begin{enumerate}\item Paso 1\item Paso 2\end{enumerate}\end{plantilla}
+\begin{examen}{1.\textsuperscript{er} parcial · [fecha] · P1 (3 pt)}Resolución modelo.\end{examen}
+\begin{trampa}[Trampa de test]Lo que se hace mal y lo correcto.\end{trampa}
+\begin{truco}Atajo o comprobación.\end{truco}
+\begin{ejemplo}{Título}Ejemplo resuelto.\end{ejemplo}
+\begin{demo}{D1 · Nombre}{examen [fecha]}Demostración paso a paso.\end{demo}
+Resultado destacado: \destaca{y=y_h+y_p}. Etiquetas: \pill{3/3 parciales} \examtag{dic-24}.
+
+\parte{III}{Para clavar el examen}{Demostraciones, errores típicos y erratas del material.}
+\section{Las demostraciones que tienes que saber}
+\section{Los errores más comunes}   % por bloque: ✘ lo que se hace mal / ✔ lo correcto + tabla en blanco
+\clearpage
+\section{Erratas en el material oficial}
+
+\parte{IV}{Práctica}{Ejercicios, test, simulacro y soluciones.}
+\section{Banco de ejercicios}       % \begin{ejer}{E1 · tema \hfill \pill{formato P1 · 3 pt}} ... \end{ejer}
+\clearpage
+\section{Simulacro de examen}
+\clearpage
+\section{Soluciones}                % \begin{sol}{E1} ... \end{sol}
+\section{Formulario de última hora} % 2 columnas con \begin{resumen}{Bloque}...\end{resumen} + checklist
+\end{document}
