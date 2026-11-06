@@ -1,18 +1,53 @@
 # Problemas técnicos conocidos (y su solución)
 
+## Compilación y LaTeX
+
 | Síntoma | Causa | Solución |
 |---|---|---|
 | `Undefined color 'NAVY'` | `\tableofcontents` pasa `\contentsname` a mayúsculas | No pongas `\color{…}` en `\contentsname` |
 | Choque con `\tag` | amsmath ya define `\tag` | Las pastillas se llaman `\pill` |
-| Celdas de tabla `p{}` con el texto bajado una línea | `\color` al inicio de una celda de párrafo | Usa `\leavevmode\color{…}` en la especificación de columna y en celdas de cabecera |
-| Muchos `Overfull \hbox` en español | Faltan patrones de guionización | `apt-get install texlive-lang-spanish` (lo intenta `check_env.sh`) |
+| Celdas de tabla `p{}` con el texto bajado una línea | `\color` al inicio de una celda de párrafo | Usa `\leavevmode\color{…}` en **todas** las celdas de cabecera (también la 2.ª, 3.ª…) |
+| Muchos `Overfull \hbox` en español | Faltan patrones de guionización | `apt-get install texlive-lang-spanish` (lo intenta `check_env.sh`); MiKTeX los instala solo |
 | `\parte{…}` con «File ended while scanning» | `%` sin escapar en un argumento | Escribe `\%` |
 | Tabla larga salta entera a la página siguiente y deja hueco | `tabularx` no se parte | `\clearpage` antes de la sección, reducir `\arraystretch`/`\small`, o partir la tabla |
-| Diagramas TikZ con palabras partidas y `=` estirados | Nodos estrechos con justificación | `text width` mayor y `execute at begin node={\thickmuskip=5mu\medmuskip=4mu\hyphenpenalty=10000}` |
+| Huecos grandes entre palabras en columnas `X` | Justificación en columnas estrechas | El preámbulo redefine `\tabularxcolumn` con `\raggedright` |
+| Diagramas TikZ con palabras partidas y `=` estirados | Nodos estrechos con justificación | `text width` mayor y `execute at begin node={\thickmuskip=5mu\medmuskip=4mu\hyphenpenalty=10000}`; fórmulas del pie del diagrama en `\mbox{}` |
+| Leyenda de pgfplots tapando barras | Leyenda dentro del área | `legend style={at={(0.5,1.04)},anchor=south,legend columns=2}` |
 | Etiquetas de barras solapadas en pgfplots | Números anchos | `font=\tiny`, `/pgf/number format/use comma`, `bar width` 10pt |
-| Falta Poppins o DejaVu | Fuente no instalada | El preámbulo usa `\IfFontExistsTF` y cae a Latin Modern |
+| **Portadillas/portada en blanco** en el PDF | `remember picture` necesita una pasada más | `build.sh` hace **3** pasadas; `preview.py` avisa de páginas en blanco |
+| `Missing character: There is no ↔ / ★ / ≈ / ☐` | Latin Modern no tiene esos glifos (desaparecen sin error) | `$\leftrightarrow$`, `$\approx$`; ★ ☐ ✔ siempre dentro de `{\symb …}` |
+| `There is no 𝜇 in font … Bold` | `\mathbf{… \mu m}` o `µ` en `\textbf` | Saca la unidad: `\mathbf{32{,}4}\ \mu\text{m}` |
+| `Font "Latin Modern Math" not loadable` (MiKTeX) | Fuentes OTF no están en la caché de fontconfig | `fc-cache -f` (lo intenta `check_env.sh`) y recompila |
+| Falta Poppins o DejaVu | Fuente no instalada | El preámbulo usa `\IfFontExistsTF`; en Windows los símbolos caen a **Segoe UI Symbol** |
 | Fuente matemática distinta del texto | No hay Pagella Math | Mantén Latin Modern en texto y matemáticas (coherente) |
-| Sección al final de página con el contenido en la siguiente | Bloque grande no divisible | `\clearpage` antes de Plan, Erratas, Simulacro y Soluciones |
+| Símbolos químicos en cursiva (Mn, Cr, Ni…) en fórmulas | Modo matemático | `\mathrm{Mn}`, `\mathrm{Cr+Mo+V}` |
 
-Compila siempre con `bash scripts/build.sh archivo.tex` (dos pasadas para el índice) y deja
-0 errores y 0 overfull antes de entregar.
+## Maquetación (lo que se ve solo mirando las páginas)
+
+| Síntoma | Solución |
+|---|---|
+| Título de sección solo al pie y su contenido en la página siguiente | El preámbulo mete `\Needspace{14\baselineskip}` en `\section`; en las hojas, `make_hojas.py` añade `\Needspace` antes de cada `\subsection*` |
+| Ejercicio o solución partidos entre dos páginas | `ejer` y `sol` son `unbreakable` en el preámbulo |
+| Pregunta de test separada de sus opciones, columnas con huecos | Macro `\tq` con `\parbox[t]` (ver `hojas_template.tex`) y `multicols` con `\raggedcolumns` |
+| Fracciones en línea partidas o pegadas en cajas `demo` | Ecuación principal en `$$…$$` en su propia línea, no `\destaca` en medio del texto |
+| Título de `demo` montado sobre la etiqueta de la derecha | Acorta el título (o la etiqueta) a ≈ 45 caracteres |
+| Palabra partida en el título de una portadilla («unio-nes») | Corta tú la línea con `\\` en el argumento de `\parte` |
+| Número romano gigante de portadilla que parece una barra | El preámbulo lo pone en `\rmfamily` (con serifas) |
+| Etiqueta de día del plan desalineada con su texto | `\dia` con `baseline={([yshift=-1.1em]n.north)}` (ya en el preámbulo) |
+| Formulario: fracciones de líneas consecutivas se tocan | Separa con `\\[2pt]`–`\\[4pt]`; usa `\begin{resumen}[before skip=4pt,top=3pt,bottom=3pt]{…}` para que quepa en 1 página |
+| Checklist o última caja sola en una página | Compacta (`\footnotesize`, `itemsep=0pt`) o mueve contenido; nunca dejes una página con 3 líneas |
+| Índice que ocupa 2 páginas | `\footnotesize` en vez de `\small` alrededor de `\tableofcontents` |
+
+## Entorno y shell
+
+| Síntoma | Solución |
+|---|---|
+| `pdftotext` saca `�` en vez de tildes | `pdftotext -enc UTF-8 -layout` |
+| No hay `pdftoppm`/`pdfinfo` (Windows) | Usa PyMuPDF (`import pymupdf`); `preview.py`, `review_pages.py` y `build.sh` ya lo hacen |
+| `python -I` no encuentra pymupdf/sympy | `-I` ignora el site-packages del usuario: quita `-I` para scripts tuyos sobre archivos del usuario |
+| `sympy.solve` se cuelga (timeout) con exponenciales | Despeja en forma cerrada con `math` y **comprueba sustituyendo** con sympy (`verify` en `estilo.md`) |
+| Sustituciones con `\` (LaTeX) destrozadas: `\t` → tabulador, `\e`, `\s`… | **Nunca** metas código LaTeX en `python - <<EOF`, `sed` o cadenas sin `r""`. Escribe el script con la herramienta de archivos (Write) usando `r"..."` y ejecútalo |
+| `sed -i` con barras invertidas no aplica el cambio | Igual que arriba: Python con cadenas `r""` y `assert old in s` antes de reemplazar |
+
+Compila siempre con `bash scripts/build.sh archivo.tex` (tres pasadas) y deja
+**0 errores, 0 overfull y 0 «Missing character»** antes de entregar.

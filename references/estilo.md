@@ -30,7 +30,23 @@
   gris ≤ 12 %; texto negro; barras de gráficos en grises y tramas.
 - Comprueba con `scripts/preview.py pdf --ink-limit 0.12`: ninguna página por encima.
 
+## Reglas de maquetación aprendidas (aplícalas al escribir, no al corregir)
+- Ecuaciones importantes de las cajas `demo` en línea propia (`$$…$$`); `\destaca` solo para
+  1–2 resultados finales, nunca varias fracciones en línea seguidas.
+- Títulos de `demo`/`examen` ≤ 45 caracteres para que no choquen con la etiqueta derecha.
+- Símbolos químicos en fórmulas con `\mathrm{}`; unidades fuera de `\mathbf{}`.
+- ✔ ✘ ★ ☐ siempre en `{\symb …}`; ↔ y ≈ como `$\leftrightarrow$` y `$\approx$`.
+- Portadillas: corta el título con `\\` si pasa de ~22 caracteres.
+- Formulario final en **una** página con su checklist: cajas `resumen` compactas
+  (`\begin{resumen}[before skip=4pt,top=3pt,bottom=3pt]{…}`), `\footnotesize`, `\\[2pt]`.
+- Test en `multicols` con `\raggedcolumns` y la macro `\tq` (pregunta en `\parbox`).
+- Si no hay fechas, plan en días relativos (T−5 … T−1, Día T) y cuenta atrás con esos rótulos.
+- Recuentos de portada/portadillas (nº de ejercicios, preguntas…) = los reales.
+
 ## Revisión visual (obligatoria)
-Genera hojas de miniaturas con `scripts/preview.py` y míralas: portadas, tablas, diagramas,
-páginas medio vacías (añade `\clearpage` o compacta), títulos huérfanos al final de página,
-cabeceras de tabla desalineadas. Amplía a 80 dpi las páginas dudosas.
+1. Miniaturas con `scripts/preview.py`: forma general, tinta, páginas en blanco.
+2. **Cada página a 85 dpi** con `scripts/review_pages.py main.pdf rev` y mira **todos** los
+   pares: contenido y números, títulos huérfanos al pie, fórmulas partidas o que se tocan,
+   cajas solapadas, tablas con huecos, leyendas que tapan datos, páginas medio vacías o con
+   una sola caja suelta, portadillas en blanco. Corrige, recompila y revisa de nuevo las
+   páginas afectadas. Igual con las hojas diarias.

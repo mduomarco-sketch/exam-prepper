@@ -19,7 +19,7 @@
   \setsansfont{Latin Modern Sans}
   \newfontfamily\poplight{Latin Modern Sans}
   \newfontfamily\popmed{Latin Modern Sans}}
-\IfFontExistsTF{DejaVu Sans}{\newfontfamily\symb{DejaVu Sans}}{\newfontfamily\symb{Latin Modern Roman}}
+\IfFontExistsTF{DejaVu Sans}{\newfontfamily\symb{DejaVu Sans}}{\IfFontExistsTF{Segoe UI Symbol}{\newfontfamily\symb{Segoe UI Symbol}}{\newfontfamily\symb{Latin Modern Roman}}}
 \usepackage{xcolor}
 \usepackage[most]{tcolorbox}
 \usepackage{tikz}
@@ -31,6 +31,8 @@
 \usepackage{enumitem}
 \usepackage{booktabs,tabularx,array,colortbl}
 \usepackage{multicol}
+\usepackage{needspace}
+\renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage{cancel}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
@@ -69,7 +71,7 @@
 
 % ---------------- Títulos ----------------
 \titleformat{\section}[block]
-  {\sffamily\bfseries\LARGE\color{navy}}
+  {\Needspace{14\baselineskip}\sffamily\bfseries\LARGE\color{navy}}
   {\tikz[baseline=(n.base)]\node[circle,fill=black!7,draw=black!75,text=black,minimum size=1.15cm,font=\sffamily\bfseries\Large](n){\thesection};}
   {0.6em}{}[\vspace{-4pt}{\color{teal}\rule{\linewidth}{1.4pt}}]
 \titlespacing*{\section}{0pt}{6pt}{12pt}
@@ -111,12 +113,12 @@
   title={\symb ✔\ \sffamily PLANTILLA DE RESPUESTA\enspace·\enspace #1},colbacktitle=black!10,coltitle=black}
 \newtcolorbox{ejemplo}[1]{base,colback=fondo,borderline west={3.5pt}{0pt}{gris},
   title={\color{gris}\sffamily EJEMPLO\enspace\normalfont\color{navy}#1},colbacktitle=fondo,coltitle=gris}
-\newtcolorbox{ejer}[1]{base,colback=white,colframe=teal!70,boxrule=0.8pt,
+\newtcolorbox{ejer}[1]{base,unbreakable,colback=white,colframe=teal!70,boxrule=0.8pt,
   title={\sffamily #1},colbacktitle=teal!12,coltitle=navy}
-\newtcolorbox{sol}[1]{base,colback=verde!3,colframe=verde!60,boxrule=0.6pt,
+\newtcolorbox{sol}[1]{base,unbreakable,colback=verde!3,colframe=verde!60,boxrule=0.6pt,
   title={\sffamily Solución\enspace·\enspace #1},colbacktitle=verde!12,coltitle=navy}
-\newtcolorbox{resumen}[1]{base,colback=white,colframe=navy,boxrule=1.2pt,arc=6pt,
-  title={\sffamily\large #1},colbacktitle=black!10,coltitle=black,halign title=center}
+\newtcolorbox{resumen}[2][]{base,colback=white,colframe=navy,boxrule=1.2pt,arc=6pt,
+  title={\sffamily\large #2},colbacktitle=black!10,coltitle=black,halign title=center,#1}
 
 % Ecuación destacada
 \newcommand{\destaca}[1]{\tcbox[enhanced,colback=amber!10,colframe=amber,boxrule=0.8pt,arc=4pt,on line,left=6pt,right=6pt,top=3pt,bottom=3pt]{$\displaystyle #1$}}
@@ -126,7 +128,7 @@
   \clearpage\thispagestyle{empty}%
   \begin{tikzpicture}[remember picture,overlay]
     \draw[black,line width=1pt] ([xshift=2cm,yshift=-9.2cm]current page.north west) -- ([xshift=-2cm,yshift=-9.2cm]current page.north east);
-    \node[anchor=north east,text=black!10,font=\sffamily\bfseries\fontsize{200}{200}\selectfont] at ([xshift=-1.5cm,yshift=-1cm]current page.north east) {#1};
+    \node[anchor=north east,text=black!10,font=\rmfamily\bfseries\fontsize{200}{200}\selectfont] at ([xshift=-1.5cm,yshift=-1cm]current page.north east) {#1};
     \node[anchor=west,text=black,font=\sffamily\bfseries\Large] at ([xshift=2.2cm,yshift=-8.3cm]current page.north west) {PARTE #1};
     \node[anchor=north west,text=black,font=\sffamily\bfseries\fontsize{34}{40}\selectfont,text width=16cm] at ([xshift=2.2cm,yshift=-10cm]current page.north west) {#2};
     \node[anchor=north west,text=black!75,font=\poplight\large,text width=15.5cm] at ([xshift=2.2cm,yshift=-14.5cm]current page.north west) {#3};
@@ -167,6 +169,6 @@
 \clearpage}
 
 % ---------------- Macros de plan y errores ----------------
-\newcommand{\dia}[3]{\tikz\node[draw=black,line width=0.8pt,fill=white,text=black,rounded corners=4pt,minimum width=2.1cm,minimum height=1.25cm,align=center,font=\sffamily\bfseries]{#2\\[-1pt]\normalfont\footnotesize #3};}
+\newcommand{\dia}[3]{\tikz[baseline={([yshift=-1.1em]n.north)}]\node(n)[draw=black,line width=0.8pt,fill=white,text=black,rounded corners=4pt,minimum width=2.1cm,minimum height=1.25cm,align=center,font=\sffamily\bfseries]{#2\\[2pt]\normalfont\footnotesize #3};}
 \newcommand{\bloque}[2]{{\sffamily\bfseries\color{#1}#2}}
 \newcommand{\err}[2]{\item[\no] #1\newline\hspace*{-1.4em}{\ok}\ \ #2}
