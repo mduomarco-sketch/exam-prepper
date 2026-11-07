@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+*.toc
+*.pdf
+rev/
+prev/
+.DS_Store

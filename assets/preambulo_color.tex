@@ -83,7 +83,7 @@
   {0.6em}{}[\vspace{-4pt}{\color{teal}\rule{\linewidth}{1.4pt}}]
 \titlespacing*{\section}{0pt}{6pt}{12pt}
 \titleformat{\subsection}
-  {\sffamily\bfseries\Large\color{teal}}{\thesubsection}{0.6em}{}
+  {\Needspace{10\baselineskip}\sffamily\bfseries\Large\color{teal}}{\thesubsection}{0.6em}{}
 \titlespacing*{\subsection}{0pt}{14pt}{6pt}
 \titleformat{\subsubsection}
   {\sffamily\bfseries\large\color{navy}}{}{0em}{\color{amber}\symb ■\ }
@@ -101,7 +101,7 @@
 
 % ---------------- Cajas ----------------
 \tcbset{
-  base/.style={enhanced,breakable,arc=3pt,boxrule=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,
+  base/.style={enhanced,unbreakable,arc=3pt,boxrule=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,
     fonttitle=\sffamily\bfseries\small,before skip=8pt,after skip=8pt},
 }
 \newtcolorbox{defi}[1]{base,colback=teal!6,borderline west={3.5pt}{0pt}{teal},

@@ -46,6 +46,21 @@
   gris ≤ 12 %; texto negro; barras de gráficos en grises y tramas.
 - Comprueba con `scripts/preview.py pdf --ink-limit 0.12`: ninguna página por encima.
 
+## Nada partido entre páginas (regla del alumno, obligatoria)
+- **Ninguna caja, tabla, figura ni fórmula se divide entre dos páginas.** Las cajas son
+  `unbreakable` por defecto en los dos preámbulos (estilo `base`); no añadas `breakable`.
+- Si una caja no cabe en una página (p. ej. «así cayó» con la imagen del enunciado y la
+  resolución), **divídela en dos cajas lógicas** (enunciado / resolución), nunca la cortes.
+- **Nunca cajas dentro de `multicols`** (las columnas no pueden equilibrar cajas rígidas y
+  la caja acaba partida o desbordada). Dos cajas lado a lado van en dos
+  `minipage[t]{0.485\linewidth}` seguidas (`\hfill` entre ellas): forman una unidad que no se
+  parte. `multicols` solo para texto, listas y preguntas de test.
+- Las listas largas (test) pueden continuar en la página siguiente, pero **solo entre
+  preguntas completas** (cada `\tq` es una unidad).
+- Ningún título al pie: `\section` y `\subsection` reservan espacio con `\Needspace`.
+- Compruébalo con `python3 scripts/check_breaks.py main.pdf` («CORTES: OK») además de la
+  revisión visual.
+
 ## Reglas de maquetación aprendidas (aplícalas al escribir, no al corregir)
 - Ecuaciones importantes de las cajas `demo` en línea propia (`$$…$$`); `\destaca` solo para
   1–2 resultados finales, nunca varias fracciones en línea seguidas.

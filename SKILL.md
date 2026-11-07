@@ -134,6 +134,9 @@ Si el usuario prefiere aprender bloque a bloque en la conversación antes del do
 2. **Compilación:** 0 errores, 0 overfull y **0 «Missing character»** (`scripts/build.sh`,
    3 pasadas; termina con código ≠ 0 y «BUILD: FALLA» si queda alguno, «BUILD: OK» si no).
    Problemas típicos y su solución en `references/latex_gotchas.md`.
+   **Nada partido entre páginas** (`references/estilo.md`): cajas `unbreakable`, cajas largas
+   divididas en dos; `python3 scripts/check_breaks.py <pdf>` debe dar «CORTES: OK» en el
+   dossier, las hojas y el recap.
 3. **Revisión visual página a página (obligatoria, antes de entregar):**
    `python3 scripts/review_pages.py main.pdf rev` y **mira todos los pares** `rev/p01.png`,
    `p03.png`… (a 85 dpi se lee el texto; las miniaturas de `preview.py` no bastan para esto).
@@ -141,8 +144,8 @@ Si el usuario prefiere aprender bloque a bloque en la conversación antes del do
    - **Contenido:** números y recuentos correctos y coherentes con el resto del dossier.
    - **Títulos:** que ninguno quede huérfano al pie de página.
    - **Fórmulas:** que no estén partidas ni se toquen entre líneas.
-   - **Cajas y tablas:** cajas que no se monten entre sí, tablas sin huecos entre palabras,
-     leyendas que no tapen datos.
+   - **Cajas y tablas:** ninguna partida entre páginas, cajas que no se monten entre sí,
+     tablas sin huecos entre palabras, leyendas que no tapen datos.
    - **Página y portadillas:** que no haya páginas medio vacías ni con una sola caja suelta,
      y que las portadillas no salgan en blanco.
 
