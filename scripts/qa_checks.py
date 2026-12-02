@@ -47,6 +47,16 @@ for name in (MAIN, HOJAS):
     for pat, label in ((r"^!", "errores"), (r"Overfull", "overfull"), (r"Missing character", "caracteres que faltan")):
         n = len(re.findall(pat, log, re.M))
         if n: fails.append(f"T2 {name}: {n} {label}")
+    # nada partido entre páginas: check_breaks.py (junto a este script o en la carpeta de construcción)
+    pdfp = os.path.join(d, name + ".pdf")
+    cb = next((c for c in (os.path.join(os.path.dirname(os.path.abspath(__file__)), "check_breaks.py"),
+                           os.path.join(d, "check_breaks.py")) if os.path.exists(c)), None)
+    if os.path.exists(pdfp) and cb:
+        r = subprocess.run([sys.executable, cb, pdfp], capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if "CORTES: OK" not in (r.stdout or ""):
+            fails.append(f"T2 {name}: check_breaks no da «CORTES: OK» (títulos huérfanos; ejecútalo para ver dónde)")
+    elif os.path.exists(pdfp):
+        warns.append("T2 no encuentro check_breaks.py: cópialo a la carpeta de construcción")
 
 # ---------- archivos
 main_tex = os.path.join(d, MAIN + ".tex")
@@ -63,7 +73,7 @@ hojas = rd(hojas_tex) if os.path.exists(hojas_tex) else ""
 if not hojas: fails.append(f"T3 falta {HOJAS}.tex")
 
 # ---------- T3a cada hoja con sus respuestas
-dias = re.split(r"(?=\\hojadia\{)", hojas)[1:]
+dias = re.split(r"(?=\\hojadia\{)", re.sub(r"(?<!\\)%.*", "", hojas))[1:]  # sin comentarios: la plantilla cita \hojadia{n}… en uno
 for i, blk in enumerate(dias, 1):
     if "\\respuestas{" not in blk:
         fails.append(f"T3a hoja del día {i}: sin bloque \\respuestas")
@@ -76,7 +86,7 @@ for m in re.finditer(DEP, strip(hojas), re.I):
     fails.append(f"T3b posible ejercicio encadenado: «…{ctx}…»")
 
 # ---------- T3c/d/f/g sobre la teoría
-NO_TEORIA = r"(banco|soluci|simulacro|formulario|errat|demostraci|errores|radiograf|plan de estudio|c[oó]mo usar|antes de empezar)"
+NO_TEORIA = r"(banco|soluci|simulacro|formulario|errat|demostraci|errores|radiograf|plan de estudio|c[oó]mo usar|antes de empezar|mapa de la asignatura|procedimientos que tienes)"
 fig_n, words_n = 0, 0
 for p in teoria:
     s = strip(rd(p)); base = os.path.basename(p)

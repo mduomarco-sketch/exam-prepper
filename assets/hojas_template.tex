@@ -1,9 +1,10 @@
 % ============================================================
-% ExamPrepper · HOJAS DE PRÁCTICA DIARIA (imprimibles, sin soluciones)
+% ExamPrepper · HOJAS DE PRÁCTICA DIARIA (imprimibles en B/N, con respuestas al final de cada hoja)
 % Usa el preámbulo B/N para gastar poco tóner.
 % Escribe ESTE archivo como hojas_src.tex y genera hojas.tex con
-%   python3 scripts/make_hojas.py <tex_del_banco> hojas_src.tex hojas.tex
-% Las líneas %%E / %%T / %%PQ se rellenan con los enunciados del dossier.
+%   python3 scripts/make_hojas.py <tex_del_banco>[,<tex_de_lecturas>] hojas_src.tex hojas.tex
+% Las líneas %%E / %%T / %%PQ / %%L se rellenan con los enunciados del dossier.
+% Cada hoja es autónoma (ningún ejercicio usa resultados de otro día) y acaba en \respuestas.
 % ============================================================
 \newcommand{\asignatura}{[Asignatura]}
 \newcommand{\cabecera}{Hojas de práctica diaria}
@@ -11,43 +12,36 @@
 
 % Cabecera de cada día: \hojadia{n}{fecha}{tema}{horas}{objetivo}
 % (si no hay fechas reales usa {\rule{2.5cm}{0.4pt}} para que la escriba el alumno)
+% Los tiempos de las tareas del día deben SUMAR las horas de la cabecera (± 10 %).
 \newcommand{\hojadia}[5]{\newpage
 \begin{tcolorbox}[base,colback=white,colframe=black,boxrule=1.2pt,arc=4pt]
 {\sffamily\bfseries\LARGE HOJA DEL DÍA #1}\hfill{\sffamily\large Fecha: #2}\\[2pt]
 {\sffamily\large #3}\hfill\pill{#4}\\[4pt]
 \small\textbf{Objetivo:} #5
 \end{tcolorbox}}
-% Respuestas del día (criterio C2): SIEMPRE al final de cada hoja, en página aparte.
-% Resultado final + valores intermedios clave + «si te sale X, es que…».
-\newcommand{\respuestas}[2]{\newpage\begin{tcolorbox}[base,colback=white,colframe=black!60,boxrule=0.8pt]
-{\sffamily\bfseries\large Respuestas de la hoja del día #1}\hfill{\small corrige solo al terminar}\end{tcolorbox}
-{\small #2}}
 % Lista de cosas para escribir de memoria: \memoria{\cb D1 ... \cb D2 ...}
 \newcommand{\memoria}[1]{\begin{tcolorbox}[base,colback=white,colframe=black!50,boxrule=0.6pt]
 \textbf{Sin mirar el dossier}, escribe en un folio:\begin{itemize}#1\end{itemize}
 Después compáralo con el dossier y marca la casilla solo si te ha salido entero.\end{tcolorbox}}
 \newcommand{\cb}{\item[{\symb ☐}]}
-% Tarjeta de lectura de gráfica (misma macro que en el atlas del dossier; make_hojas.py copia
-% las líneas \lect{L#...} con %%L). Figura ≤ 6 cm de alto para que quepan 2 por página.
-\newcommand{\lect}[4]{\begin{ejer}{#1 \hfill \pill{#2}}\begin{minipage}[c]{0.66\linewidth}\centering\includegraphics[width=\linewidth,height=5.9cm,keepaspectratio]{#3}\end{minipage}\hfill\begin{minipage}[c]{0.31\linewidth}\small #4\par\vspace{6pt}{\footnotesize Entro con: \rule{2.2cm}{0.3pt}\\[4pt]Salgo con: \rule{2.2cm}{0.3pt}\\[4pt]Lectura: \rule{2.4cm}{0.3pt}}\end{minipage}\end{ejer}}
 % Tabla de autoevaluación: \autoeval{Ejercicio A & & & \\ \hline Ejercicio B & & & \\ \hline}
 \newcommand{\autoeval}[1]{\subsection*{Autoevaluación del día}
 \begin{center}\renewcommand{\arraystretch}{1.9}\small
 \begin{tabularx}{\linewidth}{|p{3.6cm}|p{1.4cm}|p{2.6cm}|X|}\hline
 \sffamily\bfseries Ejercicio & \sffamily\bfseries Tiempo & \sffamily\bfseries Bien / Regular / Mal & \sffamily\bfseries Error cometido\\ \hline
 #1\end{tabularx}\end{center}}
-% Pregunta de test de 4 opciones (MISMA macro que en el banco del dossier, para que
-% make_hojas.py copie las líneas \tq{...} tal cual). El \parbox impide que la pregunta
-% se parta entre columnas o páginas.
-\newcommand{\tq}[5]{\item \parbox[t]{\linewidth}{#1\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,a)~#2\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,b)~#3\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,c)~#4\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,d)~#5}}
+% \tq (test de 4 opciones), \lect (lectura de gráfica) y \respuestas vienen del preámbulo:
+% NO los redefinas aquí.
 
 \begin{document}
 \pagestyle{fancy}
 % Portadilla: título + caja «Cómo usar estas hojas» + tabla resumen de días
 \hojadia{1}{\rule{2.5cm}{0.4pt}}{[tema del día]}{$\approx$ 5 h}{[objetivo concreto]}
+% Orden: con la teoría delante → de memoria → sin teoría. ★ = mínimo viable del día.
 \subsection*{A · De memoria \hfill\pill{$\star$ mínimo · 30 min}}
-\memoria{\cb [Demostración / método M1]}
+\memoria{\cb [Procedimiento PR1 completo / DSL de la barra 3 / demostración D2 / «dibuja tú»]}
 \subsection*{B · Exámenes reales \hfill\pill{$\star$ mínimo}}
+% Solo exámenes RESERVADOS (no aparecen en el dossier), con enunciado literal.
 \begin{ejer}{[Examen fecha] · Problema 1 \hfill \pill{3 pt · 25 min}}
 Enunciado literal del examen.
 \end{ejer}
@@ -59,7 +53,13 @@ Enunciado literal del examen.
 %%T 1-8
 %%PQ 1-4
 \subsection*{E · Extra si te sobra tiempo}
-\subsection*{R · Repaso corto de otra asignatura (drill de test, 20--30 min)}
+% Numera los extra de forma correlativa en todas las hojas (X1, X2, ...); cada uno con su chk() en verify.py.
+\begin{ejer}{X1 · [tema] \hfill \pill{extra · 15 min}}
+Enunciado nuevo (verificado en verify.py).
+\end{ejer}
+\subsection*{R · Repaso corto (drill de test, 20--30 min)}
+% De esta asignatura o de otra si hay plan maestro.
 \autoeval{[Ejercicio] & & & \\ \hline}
-\respuestas{1}{[E1: resultado · intermedios · «si te sale X, es que…»]}
+\respuestas{1}{[Examen B: resultado de cada apartado · E1, E2 · T1–T8 · L1, L2 · X1: resultado,
+intermedios clave, una línea de camino y «si te sale X, es que…»]}
 \end{document}

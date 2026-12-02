@@ -2,17 +2,19 @@
 
 Skill de Claude para preparar exámenes de asignaturas de ingeniería como lo haría un alumno
 brillante y estratégico: hace ingeniería inversa de los exámenes reales, valida un mapa de la
-asignatura con el alumno y genera un dossier a medida en LaTeX (color y B/N), hojas de práctica
-diaria y un recap final, con todas las soluciones verificadas.
+asignatura con el alumno y genera, por bloques y con control de calidad, un dossier en LaTeX
+que sustituye a la clase y hojas de práctica diaria con sus respuestas, con todas las
+soluciones verificadas. Si se pide, también un recap final y una versión B/N del dossier.
 
 ## Contenido
 
 | Carpeta | Qué hay |
 |---|---|
 | `SKILL.md` | Flujo completo (fases 0–6) y principios |
-| `references/` | Análisis de exámenes, entrevista, estructura del dossier, estilo, gotchas de LaTeX, modo tutor |
+| `references/` | Análisis de exámenes, entrevista, criterios pedagógicos (C0–C5), workflow por bloques (D1–D11), control de calidad, estructura del dossier, gráficas, estilo, gotchas de LaTeX, modo tutor |
 | `assets/` | Preámbulos color/B/N, plantillas del dossier, hojas diarias, recap y síntesis |
-| `scripts/` | Compilación, verificación (sympy + pint), hojas diarias, versión B/N, revisión de páginas y `check_breaks.py` |
+| `scripts/` | Compilación, verificación (sympy + pint), hojas diarias, QA por bloque (`qa_bloque.py`) y global (`qa_checks.py`), `check_breaks.py`, figuras (`extract_figs.py`, `calib_grid.py`), versión B/N, revisión de páginas |
+| `examples/` | Fichas de gráficas reales (Ciencia de Materiales II) como modelo de formato |
 
 ## Instalación
 
@@ -32,24 +34,12 @@ Requisitos: XeLaTeX (MiKTeX o TeX Live), Python 3 con `sympy`, `pint` y `PyMuPDF
 | `v3` | Correcciones de la v2 |
 | `v4` | «Alumno estratégico»: exámenes primero, síntesis y Mapa Mental, núcleo modular por arquetipo, recap final, verificación con unidades |
 | `v4.1` | Nada partido entre páginas: cajas `unbreakable`, títulos protegidos y `check_breaks.py` |
+| `v5` | Fusión con la rama de Artemiy: criterios C0–C5 (el dossier sustituye a la clase), diseño → contratos → construcción por bloques con definición de terminado D1–D11, control de calidad con revisores independientes en dos niveles (estándar / completo, elegido en la entrevista), fichas de gráficas en su tema, respuestas al final de cada hoja diaria. Recap y dossier B/N pasan a ser opcionales (se preguntan en la entrevista). Conserva todo lo de v4.1 |
 
-## Rama `Artemiy-las-mejoras-aplicadas`
+## Cómo trabajamos en este repo
 
-Versión de la skill tal como la usa Artemiy (dic 2026). **No es una fusión con `v4.1`**: parte de
-una copia local anterior a la v4, así que no incluye el recap, la síntesis ni `check_breaks.py`.
-Lo que añade:
-
-- Salidas: solo dossier a color + hojas diarias en B/N con respuestas al final de cada hoja.
-- `references/criterios_pedagogicos.md`: contenido completo desde cero (C0) y criterios C1–C5
-  (método propio de la asignatura, comprobar fácil, visual, teoría con acciones, plan honesto).
-- `references/workflow_bloques.md` + `scripts/qa_bloque.py`: construcción por bloques con
-  contrato previo y definición de «terminado» comprobable (D1–D11), revisión con lista cerrada,
-  topes de tokens y barra de progreso objetiva.
-- `references/control_calidad.md` + `scripts/qa_checks.py`: puerta de calidad con revisores
-  independientes.
-- Reparto de trabajo: un agente cada vez; el modelo principal planifica y controla, lo
-  repetitivo se delega.
-- Plantillas: `ahoratu`, `\pistas`, `\respuestas`, `\termino`, `\ejid`, `pasos`/`solucion`.
-- `references/graficas.md`, `scripts/extract_figs.py`, `scripts/calib_grid.py`, `examples/`.
-
-Sin probar todavía en un bloque real: `qa_bloque.py` y las macros `pasos`/`solucion`.
+- `main` solo cambia mediante **pull request** revisado por el otro.
+- Las ramas personales se crean **desde `main` actualizado** (`git fetch && git switch -c mi-rama origin/main`);
+  nunca a partir de una copia local antigua de la skill.
+- Commits con el correo **no-reply** de GitHub (nunca la dirección personal).
+- Cada versión que entra en `main` lleva su **tag** y su fila en la tabla de arriba.

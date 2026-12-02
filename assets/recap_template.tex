@@ -1,0 +1,53 @@
+% ============================================================
+% ExamPrepper · RECAP FINAL (8–15 págs., para la última tarde)
+% ENTREGABLE OPCIONAL: solo si se pidió en la entrevista (Ronda 3) o después (Fase 5c).
+% No repite el dossier: un problema-tipo por página, para repasar en ~2 h.
+% Usa el mismo preámbulo que el dossier (color); la versión B/N sale con make_print_version.py.
+% ============================================================
+\newcommand{\asignatura}{«Asignatura»}
+\newcommand{\cabecera}{Recap final}
+\input{preambulo_color}
+
+% Cabecera de cada problema-tipo: \tipo{PR1}{Nombre}{cae · tiempo}{pistas del enunciado que lo delatan}
+\newcommand{\tipo}[4]{\clearpage
+\begin{tcolorbox}[base,colback=navy,colframe=navy,coltext=white,arc=5pt]
+{\sffamily\bfseries\Large #1 · #2}\hfill{\sffamily\small #3}\\[3pt]
+{\small\sffamily Cómo reconocerlo: #4}
+\end{tcolorbox}}
+
+\begin{document}
+\pagestyle{fancy}
+\section*{Recap final · «asignatura» · «examen»}
+\begin{resumen}{Cómo usar este recap (2 horas)}
+\begin{enumerate}
+\item Lee la pista de reconocimiento y, \textbf{sin mirar}, escribe los pasos del procedimiento.
+\item Compara con la caja; rehaz el dibujo (DSL, lazo o modelo) en un folio.
+\item Repasa el caso resuelto y las comprobaciones. Si fallas un paso, márcalo {\symb ☐} y vuelve al §\,del dossier.
+\end{enumerate}
+\end{resumen}
+
+% ---- Un bloque como este por cada procedimiento PR# de sintesis.md ----
+\tipo{PR1}{«Análisis de velocidades por lazo»}{«P1 · 3/3 años · 25 min»}{«mecanismo dibujado con $\omega_2$ dada; piden $\omega_3$, $\omega_4$, $v_B$»}
+\begin{procedimiento}{«nombre»}{«dónde cayó»}
+\begin{enumerate}
+\item «paso»
+\comprueba{«lo que puntúa»}
+\end{enumerate}
+\end{procedimiento}
+\begin{dsl}{«lazo o DSL»}
+\begin{tikzpicture}\draw[vec] (0,0) -- (2,1);\end{tikzpicture}
+\end{dsl}
+\begin{examen}{«examen real · apartado (puntos)»}«Resolución en limpio, como se escribe en el examen.»\end{examen}
+
+% ---- Cierre ----
+\clearpage
+\section*{Trampas en una tabla}
+\begin{center}\small\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{|p{4cm}|X|X|}\hline
+\rowcolor{navy}\leavevmode\color{white}\sffamily\bfseries Dónde & \leavevmode\color{white}\sffamily\bfseries Lo que se hace mal & \leavevmode\color{white}\sffamily\bfseries Lo correcto\\ \hline
+«PR1 · paso 3» & «…» & «…»\\ \hline
+\end{tabularx}\end{center}
+\begin{resumen}{Checklist del día del examen}
+\begin{itemize}\item[{\symb ☐}] «Calculadora, formulario permitido…»\end{itemize}
+\end{resumen}
+\end{document}

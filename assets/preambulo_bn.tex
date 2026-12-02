@@ -32,6 +32,7 @@
 \usepackage{booktabs,tabularx,array,colortbl}
 \usepackage{multicol}
 \usepackage{needspace}
+\usepackage{longtable,graphicx}% plan de varias páginas; figuras de los exámenes
 \renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage{cancel}
 \usepackage{microtype}
@@ -76,7 +77,7 @@
   {0.6em}{}[\vspace{-4pt}{\color{teal}\rule{\linewidth}{1.4pt}}]
 \titlespacing*{\section}{0pt}{6pt}{12pt}
 \titleformat{\subsection}
-  {\sffamily\bfseries\Large\color{teal}}{\thesubsection}{0.6em}{}
+  {\Needspace{10\baselineskip}\sffamily\bfseries\Large\color{teal}}{\thesubsection}{0.6em}{}
 \titlespacing*{\subsection}{0pt}{14pt}{6pt}
 \titleformat{\subsubsection}
   {\sffamily\bfseries\large\color{navy}}{}{0em}{\color{amber}\symb ■\ }
@@ -94,7 +95,7 @@
 
 % ---------------- Cajas ----------------
 \tcbset{
-  base/.style={enhanced,breakable,arc=3pt,boxrule=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,
+  base/.style={enhanced,unbreakable,arc=3pt,boxrule=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,
     fonttitle=\sffamily\bfseries\small,before skip=8pt,after skip=8pt},
 }
 \newtcolorbox{defi}[1]{base,colback=teal!6,borderline west={3.5pt}{0pt}{teal},
@@ -107,9 +108,9 @@
   title={\color{coral}\symb ⚠ \sffamily #1},colbacktitle=coral!6,coltitle=coral}
 \newtcolorbox{truco}[1][Truco de examen]{base,colback=amber!8,borderline west={3.5pt}{0pt}{amber},
   title={\color{amber!80!black}\symb ✦ \sffamily #1},colbacktitle=amber!8,coltitle=amber!80!black}
-% «Ahora tú»: ejercicio corto al final de cada bloque de teoría (criterio C4).
-\newtcolorbox{ahoratu}[1][Ahora tú]{base,colback=teal!6,colframe=teal,boxrule=0.9pt,
-  title={\sffamily\bfseries #1},coltitle=white,colbacktitle=teal}
+% «Ahora tú»: ejercicio corto al final de cada tramo de teoría de 1–2 páginas (criterio C4).
+\newtcolorbox{ahoratu}[1][Ahora tú]{base,colback=white,colframe=black,boxrule=0.9pt,
+  title={\sffamily\bfseries #1},coltitle=black,colbacktitle=black!10}
 % Pistas en tres niveles: \pistas{qué modelo}{qué ecuación}{primer valor}
 \newcommand{\pistas}[3]{\par\smallskip{\footnotesize\textbf{Pista 1:} #1\quad\textbf{Pista 2:} #2\quad\textbf{Pista 3:} #3}}
 \newtcolorbox{examen}[1]{base,colback=navy!4,colframe=navy,boxrule=0.8pt,
@@ -125,10 +126,10 @@
 \newtcolorbox{resumen}[2][]{base,colback=white,colframe=navy,boxrule=1.2pt,arc=6pt,
   title={\sffamily\large #2},colbacktitle=black!10,coltitle=black,halign title=center,#1}
 
-% ---------------- Atlas de gráficas ----------------
-% Ficha de un tipo de gráfica: \begin{ficha}{G1}{Viscosidad frente a velocidad de corte} ... \end{ficha}
-\newtcolorbox{ficha}[2]{base,colback=azul!3,colframe=azul,boxrule=0.8pt,
-  title={\symb ◆\ \sffamily GRÁFICA #1\enspace·\enspace #2},colbacktitle=azul,coltitle=white}
+% ---------------- Gráficas de examen (references/graficas.md) ----------------
+% Ficha de un tipo de gráfica, dentro del tema que la usa: \begin{ficha}{G1}{Viscosidad frente a velocidad de corte} ... \end{ficha}
+\newtcolorbox{ficha}[2]{base,colback=white,colframe=black,boxrule=0.8pt,
+  title={\symb ◆\ \sffamily GRÁFICA #1\enspace·\enspace #2},colbacktitle=black!10,coltitle=black}
 % Imagen con anotaciones encima en coordenadas relativas (0..1 en x e y, origen abajo-izquierda):
 % \anotada{ancho}{archivo}{\draw[lect] (0.2,0.3) -- (0.5,0.3); \node[nmk] at (0.1,0.9) {1};}
 \newcommand{\anotada}[3]{\begin{tikzpicture}\node[anchor=south west,inner sep=0](img){\includegraphics[width=#1]{#2}};%
@@ -202,9 +203,54 @@
 \newcommand{\bloque}[2]{{\sffamily\bfseries\color{#1}#2}}
 \newcommand{\err}[2]{\item[\no] #1\newline\hspace*{-1.4em}{\ok}\ \ #2}
 
-% --- Workflow por bloques (qa_bloque.py) ---
-\providecommand{\termino}[1]{\textbf{#1}}          % primera definicion de un termino
-\providecommand{\ejid}[1]{}                        % identificador de ejercicio (invisible)
+% ---------------- Test (idéntico al preámbulo de color) ----------------
+\newcommand{\tq}[5]{\item \parbox[t]{\linewidth}{#1\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,a)~#2\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,b)~#3\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,c)~#4\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,d)~#5}}
+% Respuestas de la hoja del día (criterio C2): SIEMPRE al final de cada hoja, en página aparte.
+% Resultado de cada apartado + valores intermedios clave + «si te sale X, es que…».
+%   \respuestas{1}{\textbf{E3.} $x=2$ (intermedio: $\lambda=-1$). Si te sale $x=-2$, es que… }
+\newcommand{\respuestas}[2]{\newpage\begin{tcolorbox}[base,colback=white,colframe=black!60,boxrule=0.8pt]
+{\sffamily\bfseries\large Respuestas de la hoja del día #1}\hfill{\small corrige solo al terminar}\end{tcolorbox}
+{\small #2}}
+% Tarjeta de lectura de gráfica, UNA por línea (make_hojas.py copia las líneas \lect{L#...} con %%L):
+%   \lect{L3 · CCT del 4140}{G2}{figs/b_cct.png}{¿Dureza tras enfriar a 10 °C/s?}
+% Figura ≤ 6 cm de alto para que quepan 2 por página.
+\newcommand{\lect}[4]{\begin{ejer}{#1 \hfill \pill{#2}}\begin{minipage}[c]{0.66\linewidth}\centering\includegraphics[width=\linewidth,height=5.9cm,keepaspectratio]{#3}\end{minipage}\hfill\begin{minipage}[c]{0.31\linewidth}\small #4\par\vspace{6pt}{\footnotesize Entro con: \rule{2.2cm}{0.3pt}\\[4pt]Salgo con: \rule{2.2cm}{0.3pt}\\[4pt]Lectura: \rule{2.4cm}{0.3pt}}\end{minipage}\end{ejer}}
+
+% ---------------- Workflow por bloques (scripts/qa_bloque.py) ----------------
+% \termino{x}: primera definición de un término (D2) · \ejid{E3}: identificador invisible (D3/D4)
+% Soluciones (D5): \begin{solucion}\begin{pasos}\paso … \paso … \end{pasos}\end{solucion}
+\providecommand{\termino}[1]{\textbf{#1}}
+\providecommand{\ejid}[1]{}
 \newenvironment{solucion}{\par\smallskip\noindent\textbf{Solución.}\par}{\par\smallskip}
 \newenvironment{pasos}{\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=3pt]}{\end{enumerate}}
 \providecommand{\paso}{\item}
+
+
+% ================= MÓDULOS DE INGENIERÍA (misma firma que en color; versión de bajo tóner) =================
+\newtcolorbox{procedimiento}[2]{base,unbreakable,colback=white,colframe=black,boxrule=0.9pt,
+  title={\symb ⚙\ \sffamily PROCEDIMIENTO\enspace·\enspace #1\hfill\normalfont\scriptsize #2},colbacktitle=black!10,coltitle=black}
+\newcommand{\comprueba}[1]{\item[{\symb ✔}] {\sffamily\small\bfseries Comprueba:} #1}
+\newtcolorbox{modelo}[1]{base,colback=white,colframe=black,boxrule=0.9pt,
+  title={\symb ◈\ \sffamily MODELO FÍSICO\enspace·\enspace #1},colbacktitle=black!10,coltitle=black}
+\newcommand{\mparte}[1]{\par\smallskip{\sffamily\bfseries\small #1.}\enspace}
+\newtcolorbox{dsl}[1]{base,unbreakable,colback=white,colframe=black!60,boxrule=0.8pt,halign=center,
+  title={\symb ✥\ \sffamily DIAGRAMA\enspace·\enspace #1},colbacktitle=black!6,coltitle=black}
+\newtcolorbox{abaco}[1]{base,colback=white,borderline west={3.5pt}{0pt}{black!50},
+  title={\symb ◎ \sffamily CÓMO SE LEE\enspace\normalfont\sffamily #1},colbacktitle=white,coltitle=black}
+\newcommand{\leido}[2]{\pill{valor leído: #1}\ {\scriptsize\color{gris}(#2)}}
+\newtcolorbox{mapa}[1]{base,unbreakable,colback=white,colframe=black,boxrule=1.2pt,arc=6pt,halign=center,
+  title={\sffamily\large MAPA DE LA ASIGNATURA\enspace·\enspace #1},colbacktitle=black!10,coltitle=black,
+  before upper={\begin{tikzpicture}[node distance=8mm and 10mm]},after upper={\end{tikzpicture}}}
+\tikzset{
+  cuerpo/.style={draw=black,thick,fill=black!5},
+  apoyo/.style={draw=black!60,pattern=north east lines,pattern color=black!50},
+  fuerza/.style={-{Stealth[length=3mm]},very thick,black},
+  vec/.style={-{Stealth[length=2.6mm]},thick,black!70,dashed},
+  cota/.style={<->,thin,black!60,font=\scriptsize},
+  eje/.style={->,thin,black!60},
+  raiz/.style={rounded corners=6pt,draw=black,line width=1.4pt,fill=white,text=black,font=\sffamily\bfseries,inner sep=6pt,align=center},
+  bloque/.style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},rounded corners=5pt,draw=black,line width=1pt,fill=black!5,text=black,font=\sffamily\bfseries\small,inner sep=5pt,align=center,text width=3.2cm},
+  idea/.style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},rounded corners=3pt,draw=black!50,fill=white,font=\sffamily\scriptsize,inner sep=3pt,align=center,text width=3.2cm},
+  enlace/.style={-{Stealth},thick,black!60,font=\sffamily\tiny,auto},
+}
+\newcommand{\ejes}[1]{\draw[eje] #1 -- ++(0.8,0) node[right,font=\scriptsize]{$x$};\draw[eje] #1 -- ++(0,0.8) node[above,font=\scriptsize]{$y$};}

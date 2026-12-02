@@ -1,11 +1,22 @@
 # Control de calidad (puerta obligatoria antes de entregar)
 
-> **Desde el 2 dic 2026 el control de calidad se pasa por bloques**, con la definición de
-> terminado D1–D11 de `workflow_bloques.md` y `scripts/qa_bloque.py`. Las pruebas T1–T8 de abajo
-> siguen describiendo *qué* se mira (D3 = T1, D9 = T2, D1–D8 = T3 ampliada, D11 = T4, D10 = T5
-> con lista cerrada, T6 una vez al final, T8 al final). T7 (rúbrica) ya no es puerta: lo que
-> medía está en D4–D8. Donde este archivo diga «3 vueltas» o «≤ 2 dudas por capítulo», manda
-> `workflow_bloques.md` (2 vueltas; 0 bloqueantes).
+El control de calidad se pasa **por bloques**, con la definición de terminado D1–D11 de
+`workflow_bloques.md` y `scripts/qa_bloque.py`. Las pruebas T1–T8 de abajo describen *qué* se
+mira (D3 = T1, D9 = T2, D1–D8 = T3 ampliada, D11 = T4, D10 = T5 con lista cerrada, T6 una vez
+al final, T8 al final). T7 (rúbrica) no es puerta: lo que medía está en D4–D8; úsala solo si
+sobra presupuesto. Máximo **2 vueltas** de corrección y **0 bloqueantes** (`workflow_bloques.md` §4).
+
+## 0. Nivel de control de calidad (se elige en la Ronda 1 de la entrevista)
+
+| | **Estándar** (por defecto si no contesta) | **Completo** |
+|---|---|---|
+| Por bloque | D1–D9 con `qa_bloque.py` (script) | D1–D9 + **revisor por bloque** (D10 novato + D11 a ciegas) antes de pasar al siguiente |
+| Al final | **Un** revisor independiente para todo el dossier: D10 + D11 con la misma lista cerrada, por bloques, y T6 fidelidad. Deja `qa/Bn_D10.md` y `qa/Bn_D11.md` de **cada** bloque (así `qa_bloque.py` los cierra igual) | T6 fidelidad con el dossier completo |
+| Siempre | `qa_checks.py`, `check_breaks.py`, T8 visual, `QA_INFORME.md` | igual |
+| Tope orientativo | ≈ 300 k por bloque + 200 k final (≈ 1,5 M con 5 bloques) | ≈ 400 k por bloque (≈ 2 M con 5 bloques) |
+
+El tope es el presupuesto acordado: si se alcanza sin cerrar, **se para y se informa** (no se
+sigue gastando). En la entrevista da la cifra para el nº de bloques de esta asignatura.
 
 Ningún dossier se entrega por «verse bien». Pasa **todas** las pruebas de abajo; lo que falla se
 corrige o se rehace, y se vuelve a pasar la prueba fallida **y** las que dependan de ella.
@@ -17,12 +28,12 @@ independiente (subagente nuevo, sin el contexto de la construcción), al que se 
 PDF, la carpeta de material y este archivo, nunca tu opinión sobre el resultado.
 
 ## Pruebas automáticas (script)
-`python scripts/qa_checks.py <carpeta_construcción>` → debe acabar en `QA AUTOMÁTICO: OK`.
+`python scripts/qa_checks.py <carpeta_construcción> [--visual]` → debe acabar en `QA AUTOMÁTICO: OK`.
 
 | # | Prueba | Pasa si |
 |---|---|---|
 | T1 | Números | `verify.py` → `FALLOS: 0`, y cubre todos los E#, extras, simulacro y cada valor de las claves. |
-| T2 | Compilación | 0 errores, 0 overfull, 0 «Missing character» en dossier y hojas. |
+| T2 | Compilación y cortes | 0 errores, 0 overfull, 0 «Missing character» en dossier y hojas; `check_breaks.py` → «CORTES: OK» en los dos PDF (nada partido entre páginas). |
 | T3 | Estructura (qa_checks) | a) cada hoja diaria tiene su bloque de respuestas; b) ninguna referencia a resultados de otro día/hoja; c) ningún párrafo > 110 palabras en teoría; d) ninguna cadena de > 3 igualdades en línea dentro de un párrafo; e) densidad visual: en asignaturas visuales ≥ 1 figura por cada 1,5 páginas de teoría; f) cada sección de teoría tiene su «Ahora tú»; g) no hay franjas «mañana/tarde/noche» en el plan ni en las hojas; h) dossier de 30–45 páginas (justifica por escrito si se sale). |
 
 ## Pruebas con revisor independiente
@@ -41,8 +52,8 @@ cada pregunta que tendría que hacerle a un profesor o a una IA: término sin de
 origen, «¿para qué sirve esto?», figura que no se entiende, salto de dificultad, frase
 telegráfica. Usa como guía la tabla «Lo que el dossier debe responder» de
 `criterios_pedagogicos.md`.
-**Pasa si:** quedan ≤ 2 preguntas abiertas por capítulo y ninguna bloquea un ejercicio. Cada
-pregunta se resuelve **en el dossier** (no en el chat) y el capítulo se vuelve a pasar.
+**Pasa si:** 0 bloqueantes según la lista cerrada de `workflow_bloques.md` §4. Cada duda se
+resuelve **en el dossier** (no en el chat).
 
 ### T6 · Fidelidad al examen
 El revisor compara con los exámenes reales y el README de la carpeta: formato de respuesta
@@ -75,12 +86,13 @@ huérfanos, fórmulas partidas, cajas solapadas, figuras ilegibles o sin anotar,
 vacías. En las hojas: que se lean impresas en B/N (figuras con contraste, sin fondos oscuros).
 
 ## Ciclo de corrección
-1. Pasa T1–T3. Corrige hasta OK.
-2. Lanza T4, T5, T6 y T7 **en paralelo** con revisores independientes.
-3. Agrupa los fallos, corrige en los `.tex`, recompila, repite T1–T3.
-4. Relanza solo las pruebas que fallaron, **con un revisor nuevo** (no el que ya vio la versión
-   anterior). Máximo 3 vueltas; si a la tercera sigue sin pasar, el problema es de diseño:
-   rehaz el capítulo o el dossier, o dile al usuario exactamente qué no se ha conseguido.
+1. Por bloque: D1–D9 (`qa_bloque.py`) hasta OK; en nivel completo, revisor D10 + D11 del bloque.
+2. Dossier y hojas completos: T1–T3 (`qa_checks.py`) hasta OK.
+3. Revisores independientes **de uno en uno** (no en paralelo): en nivel estándar, el revisor
+   final D10 + D11; en los dos niveles, T6 fidelidad.
+4. Agrupa los fallos, corrige en los `.tex`, recompila, repite T1–T3. La vuelta 2 solo comprueba
+   que los bloqueantes listados están resueltos (no busca nuevos). No hay vuelta 3: si queda un
+   bloqueante, dile al usuario exactamente qué no se ha conseguido.
 5. T8 al final, sobre los PDF que se van a entregar.
 
 ## Formato de `QA_INFORME.md`

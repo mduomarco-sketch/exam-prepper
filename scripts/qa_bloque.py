@@ -19,6 +19,10 @@ Sale con codigo 0 solo si D1-D9 pasan. D10 y D11 los cierra un revisor (qa/Bn_D1
 con una primera linea «VEREDICTO: PASA»).
 """
 import json, os, re, subprocess, sys
+try:
+    sys.stdout.reconfigure(encoding="utf-8")  # consolas Windows (cp1252)
+except Exception:
+    pass
 
 def strip_comments(t):
     return re.sub(r"(?<!\\)%.*", "", t)
@@ -68,7 +72,8 @@ def main():
             det.append("verify.py no acaba en «FALLOS: 0»")
         vsrc = open(vp, encoding="utf-8").read()
         for e in C.get("ejercicios", []):
-            if not re.search(r"['\"]%s['\"]" % re.escape(e), vsrc):
+            # el ID es el nombre del chk o su comienzo: chk("E3", …) o chk("E3 tobera: c2", …)
+            if not re.search(r"['\"]%s(?=['\"\s:·.,])" % re.escape(e), vsrc):
                 det.append("ID %s no esta en verify.py" % e)
             if ("\\ejid{%s}" % e) not in tex:
                 det.append("ID %s no esta marcado con \\ejid en el .tex" % e)
@@ -117,7 +122,9 @@ def main():
         if ("\\label{%s}" % f) not in tex:
             det.append("falta la figura " + f)
     plain = re.sub(r"\\begin\{(tikzpicture|tabular|align\*?|equation\*?|pasos)\}.*?\\end\{\1\}", " ", tex, flags=re.S)
-    for par in re.split(r"\n\s*\n", plain):
+    # las listas (pasos, test, enumerados) no son «paredes de texto»: fuera del recuento de párrafos
+    sin_listas = re.sub(r"\\begin\{(enumerate|itemize|multicols)\}.*?\\end\{\1\}", " ", plain, flags=re.S)
+    for par in re.split(r"\n\s*\n", sin_listas):
         w = len(re.findall(r"[A-Za-zÁÉÍÓÚÑáéíóúñü]{2,}", re.sub(r"\\[a-zA-Z]+|\$[^$]*\$", " ", par)))
         if w > 110:
             det.append("parrafo de %d palabras: %s" % (w, par.strip()[:50].replace("\n", " ")))

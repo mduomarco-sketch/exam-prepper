@@ -35,4 +35,5 @@ elif $PY -c "import pymupdf" 2>/dev/null; then ok "PyMuPDF (previsualización y 
 else ko "ni pdftoppm ni PyMuPDF: instalando PyMuPDF"; $PY -m pip install pymupdf -q 2>/dev/null; fi
 command -v pdftotext >/dev/null && ok "pdftotext (usa siempre -enc UTF-8)" || ko "pdftotext no está (usa PyMuPDF: page.get_text())"
 $PY -c "import sympy" 2>/dev/null && ok "sympy (verificación de soluciones)" || { ko "sympy: instalando"; $PY -m pip install sympy --break-system-packages -q 2>/dev/null || $PY -m pip install sympy -q; }
+$PY -c "import pint" 2>/dev/null && ok "pint (unidades en verify.py)" || { ko "pint: instalando"; $PY -m pip install pint --break-system-packages -q 2>/dev/null || $PY -m pip install pint -q; }
 $PY -c "import PIL, numpy" 2>/dev/null && ok "Pillow + numpy" || { ko "Pillow/numpy: instalando"; $PY -m pip install pillow numpy --break-system-packages -q 2>/dev/null || $PY -m pip install pillow numpy -q; }

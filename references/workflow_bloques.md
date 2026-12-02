@@ -1,7 +1,9 @@
 # Workflow por bloques · qué se hace, en qué orden y qué significa «terminado»
 
 Es el proceso obligatorio de la skill (desde el 2 dic 2026). Los criterios de contenido están
-en `criterios_pedagogicos.md`; aquí está el **cómo** y la definición de terminado.
+en `criterios_pedagogicos.md`; aquí está el **cómo** y la definición de terminado. El nivel de
+control de calidad (estándar o completo, `control_calidad.md` §0) solo cambia **cuándo** se
+cierran D10 y D11; el resto es igual.
 
 ## 1. Por qué existe (primer intento: un dossier entero, ≈1,7 M de tokens, sin aprobar)
 
@@ -21,7 +23,9 @@ la fidelidad de las preguntas reales (60/60 claves), y la radiografía del exame
 
 ## 2. Unidad de trabajo: el bloque y su contrato
 
-Cada dossier se divide en 4–6 bloques, cada uno = una posición de examen o un tema.
+Cada dossier se divide en 4–6 bloques, cada uno = una posición de examen o un tema: son los
+bloques de `sintesis.md` §3, concretados en `DISEÑO.md` (Fase 2b). El contrato copia del diseño
+la cobertura, las figuras, la escalera y los «Ahora tú»; no se inventa aparte.
 Antes de redactar, el agente principal escribe `exam-prepper-build/contratos/Bn.json` (formato en
 la cabecera de `scripts/qa_bloque.py` de la skill) con:
 
@@ -61,7 +65,8 @@ cabecera (± 10 %); lo «real» es literal respecto al original (muestreo de 10 
 
 **Dossier terminado** = todos sus bloques terminados + una pasada de fidelidad al examen
 (formato, pesos, penalización, material: cada afirmación con su fuente o «no consta») +
-PDF final entre 40 y 65 páginas mirado entero una vez.
+PDF final mirado entero una vez. Extensión orientativa 30–45 páginas; si C0 (completo desde
+cero) obliga a más, crece y se justifica en `QA_INFORME.md`.
 
 ## 4. Revisión que converge
 
@@ -74,6 +79,10 @@ PDF final entre 40 y 65 páginas mirado entero una vez.
   6. ¿Se dice cuándo se usa cada procedimiento y cuándo no?
 - Un «sí» en 3 o 4 es **bloqueante**: hay que arreglarlo. Los demás son **menores**: se arreglan
   en la misma vuelta si cuestan una línea; si no, se anotan en `QA_INFORME.md` y no se persiguen.
+- **Nivel estándar:** D10 y D11 no se revisan bloque a bloque; un único revisor, al final,
+  pasa la misma lista cerrada **bloque por bloque** y deja `qa/Bn_D10.md` y `qa/Bn_D11.md` de
+  cada uno. Un bloque se da por terminado para empezar el siguiente con D1–D9.
+- **Nivel completo:** D10 y D11 se cierran en cada bloque antes de empezar el siguiente.
 - **Vuelta 2:** el revisor solo comprueba que los bloqueantes listados están resueltos; no
   busca nuevos. Si tras la vuelta 2 queda algún bloqueante, el bloque se para y se avisa al
   estudiante con el motivo. No hay vuelta 3.
@@ -91,8 +100,11 @@ PDF final entre 40 y 65 páginas mirado entero una vez.
 | D10 + D11 | 1 revisor (Opus 5.5 medio) | 80 k |
 | Vuelta 2 | Opus 5.5 medio | 60 k |
 
-≈ 400 k por bloque como máximo; un dossier de 5 bloques ≈ 2 M. Si un paso llega a su tope sin
-cerrar, **se para y se informa**; no se sigue gastando. Un solo agente activo cada vez.
+Nivel completo: ≈ 400 k por bloque como máximo; un dossier de 5 bloques ≈ 2 M.
+Nivel estándar: sin las dos últimas filas por bloque (≈ 300 k por bloque) + ≈ 200 k para el
+revisor final y su vuelta 2; 5 bloques ≈ 1,5 M.
+Si un paso llega a su tope sin cerrar, **se para y se informa**; no se sigue gastando. Un solo
+agente activo cada vez.
 
 ## 6. Progreso (objetivo, no estimado)
 
