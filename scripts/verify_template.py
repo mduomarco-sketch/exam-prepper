@@ -1,8 +1,11 @@
 """Fase 4 · plantilla de verificación (copiar a la carpeta de construcción como verify.py).
 
 Regla: por cada resultado que aparece ESCRITO en el dossier, las hojas o el recap (ejemplos del
-examen real, erratas, banco, simulacro, extras), añade una comprobación que lo SUSTITUYA en la
-ecuación de origen y lo compare con el dato. Ejecuta hasta «FALLOS: 0».
+examen real, erratas, banco, simulacro, extras, claves de \\respuestas), añade una comprobación
+que lo SUSTITUYA en la ecuación de origen y lo compare con el dato. Ejecuta hasta «FALLOS: 0».
+Empieza el nombre de cada comprobación por el ID del ejercicio entre comillas ("E3 …", "X2 …",
+"2021-P1 …"): qa_bloque.py (D3) busca cada ID del contrato aquí. Calcula también el resultado
+equivocado más probable para el «si te sale X, es que…» de las claves.
 Si una comprobación falla: el error está en el .tex (corrígelo allí), no en el test.
 
   chk(nombre, lhs, rhs)        valor (sympy), tolerancia relativa 1 %
@@ -86,6 +89,9 @@ def magnitud(name, q, rango):
 # ---- Ejemplos (bórralos y escribe los tuyos) -------------------------------
 # Resultado escrito: P = 90 N/cm² ⇒ Poiseuille devuelve el caudal del enunciado
 # chk("2P P1a: Q con P=90", pi * 1**4 * 90 / (8 * 0.012 * 10), 294.5)
+# Resultado escrito: t = 1380 h ⇒ mismo parámetro de Hollomon-Jaffe (Materiales)
+# hj = lambda T, t, C: T * (C + log(t, 10)) / 1000
+# chk("E4 Hp igual", hj(648, 1380, 20), hj(813, Rational(100, 3600), 20))
 # Resultado escrito: ω3 = 12,4 rad/s ⇒ la ecuación de velocidades del lazo se cumple (dato: rpm)
 # chku("MyM P1: ω3 del lazo", Q(118.4, "rpm"), Q(12.4, "rad/s"))
 # Resultado escrito: tobera, c2 = 450 m/s ⇒ balance h1 + c1²/2 = h2 + c2²/2 con h en kJ/kg

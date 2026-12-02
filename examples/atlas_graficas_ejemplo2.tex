@@ -1,0 +1,172 @@
+% ------------------------------------------------------------
+\section{Gráficas de deformación plástica}\label{sec:graf-def}
+
+\begin{ficha}{G10}{Propiedades mecánicas frente a acritud (método de la ventana)}
+\textbf{Ejes:} X acritud o deformación en frío (\%). Y izquierda: $\sigma_R$ y $\sigma_Y$ (MPa). Y derecha: alargamiento $A$ (\%).
+\textbf{Forma:} las resistencias \emph{suben} y el alargamiento \emph{baja} con la acritud (más dislocaciones: más duro y menos dúctil).
+\end{ficha}
+\begin{center}
+\anotada{0.6\linewidth}{figs/ex_acritud}{
+  \draw[lectl] (0.192,0.680) -- (0.508,0.680); \draw[lect] (0.508,0.680) -- (0.508,0.138);
+  \draw[lectl,dashed] (0.192,0.816) -- (0.466,0.816); \draw[lect,dashed] (0.466,0.816) -- (0.466,0.138);
+  \draw[lectl,teal] (0.771,0.278) -- (0.487,0.278); \draw[lect,teal] (0.487,0.278) -- (0.487,0.138);
+  \node[etq] at (0.36,0.73) {$\sigma_Y$ 600};
+  \node[etq] at (0.33,0.87) {$\sigma_R$ 700};
+  \node[etq,draw=teal,text=teal] at (0.68,0.34) {$A$ 10\,\% (eje dcho.)};}\\[6pt]
+\begin{tikzpicture}[x=0.2cm,font=\sffamily\scriptsize]
+\draw[thick,-{Stealth}] (0,0) -- (58,0) node[right]{CW (\%)};
+\foreach \c in {0,10,...,50}{\draw (\c,0) -- (\c,-0.15) node[below]{\c};}
+\fill[navy!70] (30,0.6) rectangle (55,0.95); \node[anchor=east] at (29.5,0.78) {$\sigma_Y\geq600$: CW $\geq30$};
+\fill[azul!70] (26,1.35) rectangle (55,1.7); \node[anchor=east] at (25.5,1.52) {$\sigma_R\geq700$: CW $\geq26$};
+\fill[teal!70] (0,2.1) rectangle (28,2.45); \node[anchor=west] at (28.5,2.28) {$A\geq10$: CW $\leq28$};
+\draw[coral,very thick,dashed] (28,0) -- (28,2.9); \draw[coral,very thick,dashed] (30,0) -- (30,2.9);
+\node[coral,align=left,anchor=west,font=\sffamily\small\bfseries] at (57,1.5) {intersección\\vacía $\Rightarrow$\\IMPOSIBLE};
+\end{tikzpicture}
+\\[2pt]{\footnotesize Examen 2P 23/24 (P5a). Cada requisito se convierte en un intervalo del eje de acritud. Si los intervalos no se solapan, no hay solución.
+Con los datos del E9 (latón) sí hay ventana: del 30 al 35\,\%.}
+\end{center}
+\dosfig{figs/b_acritud}{Sin anotar (boletín 3.2 P2): practica aquí.}%
+       {figs/b_acritud_leida}{Lectura oficial: 613 MPa $\to$ CW $\geq27{,}6\,\%$; $A\geq10\,\%\to$ CW $\leq31{,}6\,\%$. Ventana: 27,6–31,6\,\%.}
+\begin{trampa}[Trampas de G10]
+\begin{itemize}[leftmargin=1.2em]
+\item El alargamiento se lee en el eje \textbf{derecho}. En el examen ese eje va de 0 a 40 y el izquierdo de 200 a 800: si los confundes, el resultado es absurdo.
+\item «Mayor que 600» significa \emph{a la derecha} del corte en $\sigma_Y$, pero «$A$ mayor que 10» significa \emph{a la izquierda}: el sentido cambia porque $A$ baja.
+\item La reducción máxima por pasada es la acritud en la que el alargamiento llega a $\approx0$ (o la que dé el enunciado).
+\end{itemize}
+\end{trampa}
+
+\begin{ficha}{G11}{Temperatura de recristalización y grano recristalizado frente a acritud}
+\textbf{$T_\text{recris}$–CW:} X acritud previa (\%), Y temperatura para recristalizar en \textbf{1 h}. \textbf{Grano–CW:} X acritud, Y diámetro de grano tras
+recristalizar, una curva por grano inicial.
+\textbf{Forma:} las dos curvas \textbf{bajan}. Más acritud = más energía almacenada en dislocaciones = recristaliza antes (menos $T$) y con más núcleos,
+así que el grano sale más \textbf{fino}. A la izquierda la curva se dispara: por debajo de una \textbf{acritud mínima} no recristaliza.
+\end{ficha}
+\begin{center}
+\anotada{0.46\linewidth}{figs/ex_trecris}{
+  \draw[lectl] (0.759,0.139) -- (0.759,0.455); \draw[lect] (0.759,0.455) -- (0.194,0.455);
+  \node[etq] at (0.62,0.62) {52\,\% $\to\approx495$\,°C};}\hfill
+\begin{minipage}[c]{0.5\linewidth}\footnotesize
+Examen 2P 23/24 (P5b): la chapa se lamina un 52,4\,\% antes del recocido intermedio. La curva termina en el 52\,\%: se toma su último valor,
+$\approx495$\,°C, \emph{diciéndolo}. Recuerda que la gráfica vale para 1 hora: a otra temperatura u otro tiempo, Hollomon-Jaffe o $t^m=C_t\frac{1}{A^n}e^{Q/RT}$.
+\end{minipage}
+\end{center}
+\dosfig{figs/b_trecris_leida}{Boletín 3.2 P9: 40\,\% de acritud $\to$ recristaliza en 1 h a $\approx493$\,°C.}%
+       {figs/b_grano_recris_leida}{Boletín 3.2 P9: grano inicial 300\,µm y 40\,\% $\to$ $\approx159$\,µm.}
+
+\begin{ficha}{G12}{Crecimiento de grano frente al tiempo, y las tres fases del recocido}
+\textbf{Ejes:} X tiempo de recocido (h), Y tamaño de grano. Una curva por temperatura. \textbf{Forma:} $d^2-d_0^2=Kte^{-Q/RT}$, así que $d$ crece como una
+raíz cuadrada del tiempo: deprisa al principio y cada vez más despacio. Las curvas de $T$ alta están muy por encima (la temperatura está en una exponencial).
+\end{ficha}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.52\linewidth,height=5.6cm,xmin=0,xmax=6,ymin=0,ymax=90,xlabel={$t$ de crecimiento (h)},ylabel={$d$ (µm)},
+  grid=major,grid style={gris!20},tick label style={font=\scriptsize},label style={font=\small},
+  legend style={font=\scriptsize,at={(0.03,0.97)},anchor=north west}]
+\addplot[coral,very thick,domain=0:6,samples=60] {sqrt(225+1.24e14*x*exp(-180000/(8.314*853)))};
+\addplot[navy,very thick,domain=0:6,samples=60] {sqrt(225+1.24e14*x*exp(-180000/(8.314*813)))};
+\addplot[teal,very thick,domain=0:6,samples=60] {sqrt(225+1.24e14*x*exp(-180000/(8.314*773)))};
+\legend{580\,°C,540\,°C,500\,°C}
+\addplot[only marks,mark=*,navy] coordinates {(2,30)};
+\node[font=\sffamily\scriptsize,anchor=north west,text=navy] at (axis cs:2,28) {P6: 2 h $\to$ 30\,µm};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.48\linewidth,height=5.6cm,xmin=0,xmax=10,ymin=0,ymax=1.1,xlabel={$T$ de recocido $\to$},ytick=\empty,xtick=\empty,
+  label style={font=\small},legend style={font=\scriptsize,at={(0.5,1.02)},anchor=south,legend columns=3}]
+\fill[gris!10] (axis cs:0,0) rectangle (axis cs:3.5,1.1);
+\fill[teal!10] (axis cs:3.5,0) rectangle (axis cs:5.5,1.1);
+\fill[coral!10] (axis cs:5.5,0) rectangle (axis cs:10,1.1);
+\addplot[navy,very thick,domain=0:10,samples=80] {0.95-0.35*(1+tanh(2*(x-4.5)))/2-0.02*x};
+\addplot[teal,very thick,domain=0:10,samples=80] {0.2+0.4*(1+tanh(2*(x-4.5)))/2+0.015*x};
+\addplot[coral,very thick,domain=0:10,samples=80] {0.5-0.2*(1+tanh(3*(x-4.5)))/2+0.35*(1+tanh(1.2*(x-7.5)))/2};
+\legend{resistencia,ductilidad,tamaño de grano}
+\node[font=\sffamily\tiny,align=center] at (axis cs:1.75,0.08) {1 · recuperación};
+\node[font=\sffamily\tiny,align=center] at (axis cs:4.5,0.08) {2 · recristal.};
+\node[font=\sffamily\tiny,align=center] at (axis cs:7.75,0.08) {3 · crecimiento};
+\end{axis}
+\end{tikzpicture}
+\\[2pt]{\footnotesize Izquierda: curvas calculadas con los datos del examen P6 ($K=1{,}24\cdot10^{14}$ µm\textsuperscript{2}/h, $Q=180$ kJ/mol, $d_0=15$\,µm).
+Derecha (esquema): en la recuperación no cambian las propiedades; en la recristalización caen la resistencia y el grano (nuevos granos finos);
+en el crecimiento el grano engorda y la resistencia sigue bajando poco a poco (Hall-Petch).}
+\end{center}
+\dosfig{figs/b_grano_t}{Sin anotar (boletín 3.2 P4): latón, de 0,15 a 0,5 mm.}%
+       {figs/b_grano_t_leida}{Lectura oficial: 0,5 mm a 750\,°C en $\approx0{,}9$ h y a 700\,°C en $\approx9{,}8$ h. Con esos dos puntos, M5 da $Q$ y $K_0$.}
+
+\begin{ficha}{G13}{Hall-Petch: límite elástico frente al tamaño de grano (para entender)}
+$\sigma_Y=\sigma_0+K_Y/\sqrt d$. Dibujado frente a $d$ es una curva que \textbf{cae muy deprisa para granos pequeños}: pasar de 15 a 30\,µm
+cuesta más de 100 MPa. Por eso el «despiste» del P6 sale tan caro.
+\end{ficha}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.7\linewidth,height=5cm,xmin=5,xmax=100,ymin=200,ymax=800,xlabel={$d$ (µm)},ylabel={$\sigma_Y$ (MPa)},
+  grid=major,grid style={gris!20},tick label style={font=\scriptsize},label style={font=\small}]
+\addplot[navy,very thick,domain=5:100,samples=80] {120+46.54/sqrt(x/1000)};
+\addplot[only marks,mark=*,coral] coordinates {(15,500) (30,388.7)};
+\node[font=\sffamily\scriptsize,anchor=west] at (axis cs:16,510) {15\,µm: 500 MPa (objetivo)};
+\node[font=\sffamily\scriptsize,anchor=west] at (axis cs:31,400) {30\,µm: 388,7 MPa (tras 3 h)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{ficha}{G14}{Tensión de fluencia en caliente frente a temperatura, para varias $\dot\varepsilon$}
+\textbf{Ejes:} X temperatura (°C). Y tensión, \textbf{en kg/mm\textsuperscript{2}} ($\times9{,}81$ = MPa). \textbf{Curvas:} una por velocidad de deformación,
+de $10^{-3}$ a $10^{3}$ s$^{-1}$ (familia logarítmica). \textbf{Forma:} más caliente $\Rightarrow$ más blando (baja); más rápido $\Rightarrow$ más duro
+(curvas más altas), según $\sigma=K\dot\varepsilon^me^{Q/RT}$.
+\end{ficha}
+\begin{center}
+\anotada{0.5\linewidth}{figs/ex_forja}{
+  \draw[lectl] (0.180,0.405) -- (0.575,0.405); \draw[lect] (0.575,0.405) -- (0.575,0.113);
+  \node[etq] at (0.40,0.48) {13,5 kg/mm\textsuperscript{2}};
+  \node[etq] at (0.70,0.20) {$\approx810$\,°C};}\hfill
+\begin{minipage}[c]{0.46\linewidth}\footnotesize\textbf{Lectura analítica (la «otra forma» de la solución):} con dos puntos de una misma curva se obtiene $Q=28\,891$ J/mol; con dos puntos a la misma $T$, $m=0{,}121$ y $K=5{,}08$. Sustituyendo $\sigma=132{,}2$ MPa y $\dot\varepsilon=1{,}28$ s$^{-1}$ en $\sigma=K\dot\varepsilon^me^{Q/RT}$ sale $T=803$\,°C: coincide con la lectura gráfica ($\approx810$\,°C). Si las dos vías coinciden, la lectura es buena.\end{minipage}
+\vspace{6pt}
+\\[2pt]{\footnotesize Izquierda: examen P7, $\dot\varepsilon=1{,}28$ s$^{-1}$ (casi la curva $10^0$) y $\sigma=132{,}2$ MPa $=13{,}5$ kg/mm\textsuperscript{2} $\to T\approx810$\,°C.
+Se busca dónde la horizontal de 13,5 corta la curva de $\dot\varepsilon\approx1$.}
+\end{center}
+\dosfig{figs/b_forja_leida}{Boletín 3.2 P8: a 1000\,°C, $\dot\varepsilon=0{,}1\to5{,}5$ y $10\to11$ kg/mm\textsuperscript{2}; con los dos, $m=0{,}151$.}%
+       {figs/b_R}{Boletín 3.2 P7: valor retenido $R=\sigma_Y(T)/\sigma_Y(20\,°\mathrm{C})$; $R(650)\approx0{,}33$ y $R(950)\approx0{,}09$ (para $10^{-4}$ s$^{-1}$).}
+\begin{trampa}[Trampas de G14]
+\begin{itemize}[leftmargin=1.2em]
+\item El eje Y está en kg/mm\textsuperscript{2}: convierte la tensión calculada antes de entrar ($\div9{,}81$).
+\item La tensión es con la \textbf{sección final} ($V$ cte), que es la mayor.
+\item Entre curvas de $10^0$ y $10^1$ interpola en log: 1,28 está al 11\,\% del camino, prácticamente sobre la de $10^0$.
+\end{itemize}
+\end{trampa}
+
+% ------------------------------------------------------------
+\section{Ejercicios de lectura de gráficas}\label{sec:lecturas}
+\newcommand{\lect}[4]{\begin{ejer}{#1 \hfill \pill{#2}}\begin{minipage}[c]{0.66\linewidth}\centering\includegraphics[width=\linewidth,height=7.2cm,keepaspectratio]{#3}\end{minipage}\hfill\begin{minipage}[c]{0.31\linewidth}\small #4\par\vspace{6pt}{\footnotesize\color{gris}Entro con: \rule{2.2cm}{0.3pt}\\[4pt]Salgo con: \rule{2.2cm}{0.3pt}\\[4pt]Lectura: \rule{2.4cm}{0.3pt}}\end{minipage}\end{ejer}}
+Trece lecturas sobre las gráficas originales del boletín, \textbf{sin anotar}. Imprime esta sección (o usa las hojas diarias, donde salen en grande),
+traza con regla y escribe la frase de lectura. Las soluciones son las lecturas de las soluciones oficiales (§\ref{sec:sol-lecturas}): acepta $\pm$5\,\% de diferencia.
+
+\begin{truco}[Cómo practicar con estas gráficas]
+\begin{enumerate}[leftmargin=1.4em]
+\item Imprime la página y usa regla y lápiz fino.
+\item Escribe primero «entro con… salgo con…».
+\item Traza, lee y escribe la frase con $\approx$.
+\item Compara con §\ref{sec:sol-lecturas}. Si te separas más de un 5\,\%, mira si confundiste eje, curva o escala.
+\end{enumerate}
+\end{truco}
+
+
+
+\lect{L1 · $\eta$–$\dot\gamma$}{G1}{figs/b_visc}{¿Viscosidad del PP a $\dot\gamma=1000$ y a $10\,000$ s$^{-1}$?}
+\lect{L2 · $T$ de un ensayo}{G2}{figs/b_viscT}{Un ensayo da $\dot\gamma=13{,}8$ s$^{-1}$ y $\eta=1360$ Pa·s. ¿A qué temperatura se hizo?}
+
+\lect{L3 · Grossmann}{G7}{figs/b_grossmann}{$D_I=10$ mm. ¿$D_c$ en agua con agitación moderada ($H=1{,}25$) y en aceite con agitación moderada ($H=0{,}375$)? ¿Se templa entera una barra de 8 mm en cada caso?}
+\lect{L4 · Lamont SAE}{G5}{figs/b_lamont_sae}{Eje de 50 mm templado en aceite. ¿Velocidad a 700\,°C en la superficie y en el centro?}
+
+\lect{L5 · CCT}{G4}{figs/b_cct6150_rec}{AISI 6150. Con $\bar v=50{,}8$\,°C/s en la superficie y 11,2\,°C/s en el centro, ¿microestructura y dureza?}
+\lect{L6 · Curva de revenido}{G8}{figs/b_revenido_curva}{AISI-O2 templado (64 HRC). ¿A qué temperatura hay que revenir 1 h para dejarlo en 50 HRC?}
+
+\lect{L7 · Varios ejes}{G9}{figs/b_revenido_prop}{34CrNiMo6. ¿Qué intervalo de dureza y de temperatura de revenido da $A\geq9\,\%$ y $\sigma_R\geq1400$ MPa?}
+\lect{L8 · Banda Jominy}{G6}{figs/b_jominy42}{42Mn6+HH. La superficie de una barra de 80 mm equivale a 2,2–4,3 mm Jominy y el centro a 18,3–22,1 mm. ¿Rango de dureza en cada punto?}
+
+\lect{L9 · Ventana de acritud}{G10}{figs/b_acritud}{Barra de 20$\times$8 mm\textsuperscript{2} con 10 t (613 MPa) sin bajar del 10\,\% de alargamiento. ¿Intervalo de acritud?}
+\lect{L10 · $T_\text{recris}$}{G11}{figs/b_trecris}{Acero dulce laminado un 40\,\%. ¿Temperatura para recristalizar en 1 h?}
+
+\lect{L11 · Grano recristalizado}{G11}{figs/b_grano_recris}{Grano inicial de 300\,µm y 40\,\% de acritud. ¿Tamaño de grano tras recristalizar?}
+\lect{L12 · Crecimiento de grano}{G12}{figs/b_grano_t}{Latón de 0,15 mm. ¿Cuánto tarda en llegar a 0,5 mm a 750\,°C y a 700\,°C?}
+
+\lect{L13 · Forja en caliente}{G14}{figs/b_forja}{A 1000\,°C, ¿tensión para $\dot\varepsilon=0{,}1$ y para $\dot\varepsilon=10$ s$^{-1}$? (en kg/mm\textsuperscript{2} y en MPa)}
+

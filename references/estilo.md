@@ -1,6 +1,15 @@
 # Estilo: contenido y diseño
 
 ## Contenido
+- **Habla al estudiante, no del proceso**: nada de «como avisa tu Formato.txt» ni de cómo se
+  hizo el dossier. Sin alusiones personales: el dossier se comparte con compañeros.
+- **Una idea por párrafo, párrafos cortos** (≤ 6 líneas; `qa_checks` corta en 110 palabras). Si
+  hace falta más, es una figura, una tabla o una lista de pasos.
+- **Cada término nuevo** (`\termino{}`): definición llana + un ejemplo que lo es + uno que no lo es.
+- **Cada ecuación nueva dice de dónde sale**; cada deducción acaba en «qué significa».
+- **Anclas reales**: órdenes de magnitud y ejemplos cotidianos o de taller (un neumático, un
+  compresor, una soldadura mal hecha) que hagan creíble el resultado.
+- **Nunca fórmulas encadenadas en línea** (más de 3 «=» seguidos): una ecuación por línea.
 - **Orientado al examen**: cada explicación termina en «cómo se escribe en el examen».
   Lo que se puntúa es la justificación: hazla explícita en plantillas.
 - **Razonamiento visible**: deducciones paso a paso, con el «por qué» de cada paso
@@ -41,10 +50,11 @@
 - Visuales con propósito: gráfico de puntos por tema, diagramas de decisión TikZ,
   tablas con cabecera de color, pastillas de frecuencia (`\pill`), ecuación clave en `\destaca`.
 
-## Diseño (versión impresión B/N)
+## Diseño B/N (hojas diarias, y dossier B/N si se pide)
 - Sin páginas ni bloques oscuros: portada y portadillas blancas; cabeceras y títulos de caja en
   gris ≤ 12 %; texto negro; barras de gráficos en grises y tramas.
 - Comprueba con `scripts/preview.py pdf --ink-limit 0.12`: ninguna página por encima.
+- Las figuras de las hojas tienen que leerse impresas en gris (contraste, sin fondos oscuros).
 
 ## Nada partido entre páginas (regla del alumno, obligatoria)
 - **Ninguna caja, tabla, figura ni fórmula se divide entre dos páginas.** Las cajas son

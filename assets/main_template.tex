@@ -40,15 +40,24 @@
 \draw[enlace] (b1) -- (i1); \draw[enlace] (b2) -- (i2);
 \end{mapa}
 \clearpage
-\section{Plan de estudio}           % tabla día a día (mañana/tarde/noche) con § · PR#/D# · E# · T#
+\section{Cómo usar este dossier y plan de estudio}
+% Media página: método de estudio de ESTA asignatura (criterio C1).
+% Plan (C5): por día, lista ordenada de tareas con su tiempo (SIN franjas mañana/tarde/noche),
+% ★ mínimo viable, días libres y colchón; referencias a § · PR#/D# · E# · T# · G#/L# y exámenes reales.
 
-% ===== NÚCLEO MODULAR: una \parte por bloque de sintesis.md, con los módulos de su arquetipo =====
+% ===== NÚCLEO MODULAR: una \parte por bloque (sintesis.md §3 → DISEÑO.md → contratos/Bn.json) =====
 \parte{I}{[Bloque 1]}{[Qué contiene y qué \% de la nota pesa]}
-\section{[Bloque 1]}                % «así cayó» + módulos del arquetipo + trampas
+\section{[Bloque 1]}\label{sec:b1}  % «así cayó» + módulos del arquetipo + «Ahora tú» cada 1–2 págs.
+% Cada término nuevo con \termino (D2); cada ejercicio con \ejid (D3/D4); \label de cada sección del contrato (D1).
+Un \termino{lazo vectorial} es [definición llana + un ejemplo que lo es + uno que no].
+
+% ---- Teoría con acciones (en todos los bloques) ----
+\begin{ahoratu}\ejid{A1}[Ejercicio corto del tipo de examen, resoluble con lo recién leído.]
+\pistas{[qué modelo]}{[qué ecuación]}{[primer valor]}\end{ahoratu}
 
 % ---- Módulos de ingeniería (lazos/DSL · modelado · diagramas · diseño) ----
 \begin{procedimiento}{[Problema-tipo]}{[P1 · 3/3 años]}
-\begin{enumerate}\item [Paso que puntúa]\comprueba{[comprobación que puntúa]}\end{enumerate}
+\begin{enumerate}\item «Paso que puntúa»\comprueba{«comprobación que puntúa»}\end{enumerate}
 \end{procedimiento}
 \begin{dsl}{[Mecanismo: lazo y DSL]}
 \begin{tikzpicture}
@@ -61,6 +70,11 @@
 \end{dsl}
 \begin{modelo}{[Dispositivo]}\mparte{Sistema}[…]\mparte{Hipótesis}[…]\mparte{Ecuación}$[\dots]$\mparte{Validez}[…]\end{modelo}
 \begin{abaco}{[Diagrama]}[Cómo se entra y se sale.] \leido{[valor]}{[figura]}\end{abaco}
+% Gráficas de examen (references/graficas.md), dentro del tema que las usa:
+\begin{ficha}{G1}{[Tipo de gráfica]}[Ejes, qué distingue las curvas, entro con / salgo con.]
+% \anotada{0.8\linewidth}{figs/ex_cct.png}{\draw[lect] (0.2,0.3) -- (0.5,0.3); \node[etq] at (0.6,0.3) {$\approx 430$};}
+\end{ficha}
+% Lecturas para hacer (banco y hojas, %%L): \lect{L1 · [título]}{G1}{figs/b_limpia.png}{[pregunta]}
 
 % ---- Módulos teóricos (fallback: bloques teórico-demostrativos) ----
 \begin{defi}{Título}Texto con $y'=f(x,y)$.\end{defi}
@@ -83,10 +97,18 @@ Resultado destacado: \destaca{y=y_h+y_p}. Etiquetas: \pill{3/3 parciales} \examt
 \section{Erratas en el material oficial}
 
 \parte{IV}{Práctica}{Ejercicios, test, simulacro y soluciones.}
-\section{Banco de ejercicios}       % \begin{ejer}{E1 · tema \hfill \pill{formato P1 · 3 pt}} ... \end{ejer}
+\section{Banco de ejercicios}       % \begin{ejer}{E1 · tema \hfill \pill{formato P1 · 3 pt}}\ejid{E1} ... \end{ejer}
+% Test: \tq{enunciado}{a}{b}{c}{d}, UNA por línea, dentro de enumerate + multicols{2}.
 \clearpage
 \section{Simulacro de examen}
 \clearpage
-\section{Soluciones}                % \begin{sol}{E1} ... \end{sol}
-\section{Formulario de última hora} % 2 columnas con \begin{resumen}{Bloque}...\end{resumen} + checklist
+\section{Soluciones}                % por pasos numerados (D5): una ecuación por paso, intermedios, «si te sale X…»
+\begin{sol}{E1}
+\begin{solucion}\begin{pasos}
+% OJO: tras \paso o \item no pongas [ ] (se leen como etiqueta y salen al margen): usa «…».
+\paso «Qué se plantea y por qué.» \[ \text{«ecuación»} \]
+\paso «Siguiente paso.» Resultado: \destaca{x = \dots}. Si te sale «X», es que «error típico».
+\end{pasos}\end{solucion}
+\end{sol}
+\section{Formulario de última hora} % 2 columnas de resumen («de memoria» / «se deduce») + «No hagas / Recuerda» + checklist
 \end{document}

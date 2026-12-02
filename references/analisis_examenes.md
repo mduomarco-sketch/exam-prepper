@@ -59,6 +59,12 @@ le pasa al siguiente (p. ej. «la cinemática da $\alpha_i$ y $a_G$ → el anál
 los necesita para D'Alembert → el equilibrado usa esas fuerzas»). Esta cadena ordena los
 bloques del dossier y del plan: **lo que alimenta a otro bloque va antes**.
 
+## 5b. Gráficas que se leen en el examen
+Anota **qué gráficas** se usan en cada problema del examen y del boletín (tipo de figura, qué
+se entra y qué se lee) y **cuántos puntos** dependen de leerlas. Si pasan del ~30 % de algún
+examen, el dossier lleva fichas G# integradas en sus temas (`graficas.md`). Contrasta las
+lecturas oficiales con la figura: a veces la solución lee mal o el escaneo está deformado.
+
 ## 6. Trampas y erratas
 - Trampas: dónde fallaron los exámenes resueltos, cambios de convenio entre fuentes,
   datos que sobran o faltan a propósito.
@@ -75,4 +81,5 @@ bloques del dossier y del plan: **lo que alimenta a otro bloque va antes**.
    - los 3–5 procedimientos que deciden el aprobado y dónde se pierde nota;
    - lo que puede reducir o dejar para el test;
    - erratas y límites del material.
+   Esto también le demuestra que has leído su material y le sirve por sí solo.
    Todavía **no escribas LaTeX**: el Mapa se valida en la Ronda 1 de la entrevista.

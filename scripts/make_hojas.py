@@ -10,6 +10,9 @@ En hojas_src.tex, estas líneas se sustituyen:
   %%E 1 2 3      -> cajas E1, E2, E3 copiadas literalmente
   %%T 1-8        -> preguntas de test T1–T8 en 2 columnas (numeración conservada)
   %%PQ 1-4       -> preguntas de prácticas PQ1–PQ4 con línea para responder
+  %%L 3 4        -> tarjetas de lectura de gráficas \\lect{L3 · ...} (una por línea; si están en
+                    otro .tex, pásalo también en el primer argumento, separado por comas)
+Las respuestas NO se copian: cada día acaba en \\respuestas{n}{…}, escrito a mano desde verify.py.
 Además añade \\Needspace antes de cada \\subsection* para que ningún título de
 apartado («D · Test del día») quede huérfano al pie de página.
 Si una referencia no existe en el banco, se detiene con un mensaje claro (código 1).
@@ -70,7 +73,15 @@ for i, t in enumerate(tests, 1):
 
 m = re.search(r"PQ\\arabic\*\.?\}.*?\n(.*?)\\end\{enumerate\}", p5, re.S)
 pqs = re.findall(r"^[ \t]*\\item .*$", m.group(1), re.M) if m else []
-print(f"Encontrados: {len(ejer)} ejercicios, {len(tests)} test, {len(pqs)} PQ")
+lects = {}
+for m in re.finditer(r"^[ \t]*\\lect\{\s*L(\d+)\b.*$", p5, re.M):
+    n = int(m.group(1))
+    if n in lects:
+        die(f"L{n} aparece dos veces en el banco")
+    if not balanced(m.group(0)):
+        die(f"L{n} no cierra sus llaves en la misma línea; escribe cada \\lect{{…}}{{G#}}{{figura}}{{pregunta}} en UNA línea")
+    lects[n] = m.group(0).strip()
+print(f"Encontrados: {len(ejer)} ejercicios, {len(tests)} test, {len(pqs)} PQ, {len(lects)} lecturas")
 
 out = []
 for ln, line in enumerate(src_lines, 1):
@@ -98,6 +109,14 @@ for ln, line in enumerate(src_lines, 1):
         out.append(r"\begin{enumerate}[label={\sffamily\bfseries PQ\arabic*.},start=%d,leftmargin=2.8em,itemsep=6pt]\small" % a)
         out += [q.strip() + r"\par\vspace{2pt}\rule{\linewidth}{0.3pt}" for q in pqs[a - 1:b]]
         out.append(r"\end{enumerate}")
+    elif line.startswith("%%L "):
+        for tok in line.split()[1:]:
+            a, b = rango(tok, where)
+            for n in range(a, b + 1):
+                if n not in lects:
+                    die(f"{where} pide L{n}, pero el banco solo tiene L{sorted(lects)} "
+                        "(¿pasaste el .tex de las lecturas en el primer argumento?)")
+                out.append(lects[n])
     else:
         out.append(line)
 out = [r"\Needspace{12\baselineskip}" + l if l.startswith(r"\subsection*{") else l for l in out]

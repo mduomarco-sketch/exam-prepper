@@ -114,6 +114,11 @@
   title={\color{coral}\symb ⚠ \sffamily #1},colbacktitle=coral!6,coltitle=coral}
 \newtcolorbox{truco}[1][Truco de examen]{base,colback=amber!8,borderline west={3.5pt}{0pt}{amber},
   title={\color{amber!80!black}\symb ✦ \sffamily #1},colbacktitle=amber!8,coltitle=amber!80!black}
+% «Ahora tú»: ejercicio corto al final de cada tramo de teoría de 1–2 páginas (criterio C4).
+\newtcolorbox{ahoratu}[1][Ahora tú]{base,colback=teal!6,colframe=teal,boxrule=0.9pt,
+  title={\sffamily\bfseries #1},coltitle=white,colbacktitle=teal}
+% Pistas en tres niveles: \pistas{qué modelo}{qué ecuación}{primer valor}
+\newcommand{\pistas}[3]{\par\smallskip{\footnotesize\textbf{Pista 1:} #1\quad\textbf{Pista 2:} #2\quad\textbf{Pista 3:} #3}}
 \newtcolorbox{examen}[1]{base,colback=navy!4,colframe=navy,boxrule=0.8pt,
   title={\symb ◉\ \sffamily ASÍ CAYÓ EN EL EXAMEN\hfill #1},colbacktitle=navy,coltitle=white}
 \newtcolorbox{plantilla}[1]{base,colback=verde!6,colframe=verde,boxrule=0.8pt,
@@ -126,6 +131,30 @@
   title={\sffamily Solución\enspace·\enspace #1},colbacktitle=verde!12,coltitle=navy}
 \newtcolorbox{resumen}[2][]{base,colback=white,colframe=navy,boxrule=1.2pt,arc=6pt,
   title={\sffamily\large #2},colbacktitle=navy,coltitle=white,halign title=center,#1}
+
+% ---------------- Gráficas de examen (references/graficas.md) ----------------
+% Ficha de un tipo de gráfica, dentro del tema que la usa: \begin{ficha}{G1}{Viscosidad frente a velocidad de corte} ... \end{ficha}
+\newtcolorbox{ficha}[2]{base,colback=azul!3,colframe=azul,boxrule=0.8pt,
+  title={\symb ◆\ \sffamily GRÁFICA #1\enspace·\enspace #2},colbacktitle=azul,coltitle=white}
+% Imagen con anotaciones encima en coordenadas relativas (0..1 en x e y, origen abajo-izquierda):
+% \anotada{ancho}{archivo}{\draw[lect] (0.2,0.3) -- (0.5,0.3); \node[nmk] at (0.1,0.9) {1};}
+\newcommand{\anotada}[3]{\begin{tikzpicture}\node[anchor=south west,inner sep=0](img){\includegraphics[width=#1]{#2}};%
+  \begin{scope}[x={(img.south east)},y={(img.north west)}]#3\end{scope}\end{tikzpicture}}
+\tikzset{lect/.style={draw=red!75!black,line width=1.2pt,-{Stealth[length=2.4mm]}},
+  lectl/.style={draw=red!75!black,line width=1.2pt},
+  nmk/.style={circle,fill=coral,text=white,font=\sffamily\bfseries\scriptsize,inner sep=1.2pt},
+  etq/.style={fill=white,draw=red!75!black,rounded corners=2pt,font=\sffamily\scriptsize\bfseries,
+    text=red!75!black,inner sep=2pt,align=center},
+  zona/.style={fill=amber,fill opacity=0.28,draw=amber!80!black}}
+% Número de anotación dentro del texto: \nm{1}
+\newcommand{\nm}[1]{\tikz[baseline=(c.base)]\node[circle,fill=coral,text=white,font=\sffamily\bfseries\tiny,inner sep=1pt](c){#1};}
+% Dos figuras lado a lado con pie: \dosfig{a}{pie a}{b}{pie b}
+\newcommand{\dosfig}[4]{\begin{center}\begin{minipage}[t]{0.485\linewidth}\centering
+  \includegraphics[width=\linewidth,height=6.2cm,keepaspectratio]{#1}\\[1pt]{\footnotesize #2}\end{minipage}\hfill
+  \begin{minipage}[t]{0.485\linewidth}\centering
+  \includegraphics[width=\linewidth,height=6.2cm,keepaspectratio]{#3}\\[1pt]{\footnotesize #4}\end{minipage}\end{center}}
+% Gráfica intermedia de una cadena: \gr{Lamont}
+\newcommand{\gr}[1]{\pill[azul]{#1}}
 
 % Ecuación destacada
 \newcommand{\destaca}[1]{\tcbox[enhanced,colback=amber!10,colframe=amber,boxrule=0.8pt,arc=4pt,on line,left=6pt,right=6pt,top=3pt,bottom=3pt]{$\displaystyle #1$}}
@@ -189,11 +218,26 @@
 % Úsala dentro de enumerate + multicols{2} con \raggedcolumns. El \parbox impide que la
 % pregunta se separe de sus opciones entre columnas o páginas.
 \newcommand{\tq}[5]{\item \parbox[t]{\linewidth}{#1\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,a)~#2\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,b)~#3\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,c)~#4\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,d)~#5}}
-% Clave de los ejercicios extra (hojas diarias): \clavextra{X1 & Día 1 & $x=3$ \\ \hline ...}
-\newcommand{\clavextra}[1]{\begin{center}\renewcommand{\arraystretch}{1.5}\small
-\begin{tabularx}{\linewidth}{|p{1.6cm}|p{1.6cm}|X|}\hline
-\leavevmode\sffamily\bfseries Extra & \leavevmode\sffamily\bfseries Día & \leavevmode\sffamily\bfseries Resultado (compara solo al terminar)\\ \hline
-#1\end{tabularx}\end{center}}
+% Respuestas de la hoja del día (criterio C2): SIEMPRE al final de cada hoja, en página aparte.
+% Resultado de cada apartado + valores intermedios clave + «si te sale X, es que…».
+%   \respuestas{1}{\textbf{E3.} $x=2$ (intermedio: $\lambda=-1$). Si te sale $x=-2$, es que… }
+\newcommand{\respuestas}[2]{\newpage\begin{tcolorbox}[base,colback=white,colframe=black!60,boxrule=0.8pt]
+{\sffamily\bfseries\large Respuestas de la hoja del día #1}\hfill{\small corrige solo al terminar}\end{tcolorbox}
+{\small #2}}
+% Tarjeta de lectura de gráfica, UNA por línea (make_hojas.py copia las líneas \lect{L#...} con %%L):
+%   \lect{L3 · CCT del 4140}{G2}{figs/b_cct.png}{¿Dureza tras enfriar a 10 °C/s?}
+% Figura ≤ 6 cm de alto para que quepan 2 por página.
+\newcommand{\lect}[4]{\begin{ejer}{#1 \hfill \pill{#2}}\begin{minipage}[c]{0.66\linewidth}\centering\includegraphics[width=\linewidth,height=5.9cm,keepaspectratio]{#3}\end{minipage}\hfill\begin{minipage}[c]{0.31\linewidth}\small #4\par\vspace{6pt}{\footnotesize Entro con: \rule{2.2cm}{0.3pt}\\[4pt]Salgo con: \rule{2.2cm}{0.3pt}\\[4pt]Lectura: \rule{2.4cm}{0.3pt}}\end{minipage}\end{ejer}}
+
+% ---------------- Workflow por bloques (scripts/qa_bloque.py) ----------------
+% \termino{x}: primera definición de un término (D2) · \ejid{E3}: identificador invisible (D3/D4)
+% Soluciones (D5): \begin{solucion}\begin{pasos}\paso … \paso … \end{pasos}\end{solucion}
+\providecommand{\termino}[1]{\textbf{#1}}
+\providecommand{\ejid}[1]{}
+\newenvironment{solucion}{\par\smallskip\noindent\textbf{Solución.}\par}{\par\smallskip}
+\newenvironment{pasos}{\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=3pt]}{\end{enumerate}}
+\providecommand{\paso}{\item}
+
 
 % ================= MÓDULOS DE INGENIERÍA (ver references/estructura_dossier.md) =================
 % procedimiento : algoritmo de examen numerado, con comprobaciones  \begin{procedimiento}{Análisis de velocidades}{P1 · 3/3 años}

@@ -1,9 +1,10 @@
 % ============================================================
-% ExamPrepper · HOJAS DE PRÁCTICA DIARIA (imprimibles, sin soluciones)
+% ExamPrepper · HOJAS DE PRÁCTICA DIARIA (imprimibles en B/N, con respuestas al final de cada hoja)
 % Usa el preámbulo B/N para gastar poco tóner.
 % Escribe ESTE archivo como hojas_src.tex y genera hojas.tex con
-%   python3 scripts/make_hojas.py <tex_del_banco> hojas_src.tex hojas.tex
-% Las líneas %%E / %%T / %%PQ se rellenan con los enunciados del dossier.
+%   python3 scripts/make_hojas.py <tex_del_banco>[,<tex_de_lecturas>] hojas_src.tex hojas.tex
+% Las líneas %%E / %%T / %%PQ / %%L se rellenan con los enunciados del dossier.
+% Cada hoja es autónoma (ningún ejercicio usa resultados de otro día) y acaba en \respuestas.
 % ============================================================
 \newcommand{\asignatura}{[Asignatura]}
 \newcommand{\cabecera}{Hojas de práctica diaria}
@@ -11,6 +12,7 @@
 
 % Cabecera de cada día: \hojadia{n}{fecha}{tema}{horas}{objetivo}
 % (si no hay fechas reales usa {\rule{2.5cm}{0.4pt}} para que la escriba el alumno)
+% Los tiempos de las tareas del día deben SUMAR las horas de la cabecera (± 10 %).
 \newcommand{\hojadia}[5]{\newpage
 \begin{tcolorbox}[base,colback=white,colframe=black,boxrule=1.2pt,arc=4pt]
 {\sffamily\bfseries\LARGE HOJA DEL DÍA #1}\hfill{\sffamily\large Fecha: #2}\\[2pt]
@@ -28,37 +30,36 @@ Después compáralo con el dossier y marca la casilla solo si te ha salido enter
 \begin{tabularx}{\linewidth}{|p{3.6cm}|p{1.4cm}|p{2.6cm}|X|}\hline
 \sffamily\bfseries Ejercicio & \sffamily\bfseries Tiempo & \sffamily\bfseries Bien / Regular / Mal & \sffamily\bfseries Error cometido\\ \hline
 #1\end{tabularx}\end{center}}
-% \tq (test de 4 opciones) y \clavextra (clave de los extra) vienen del preámbulo:
+% \tq (test de 4 opciones), \lect (lectura de gráfica) y \respuestas vienen del preámbulo:
 % NO los redefinas aquí.
 
 \begin{document}
 \pagestyle{fancy}
 % Portadilla: título + caja «Cómo usar estas hojas» + tabla resumen de días
 \hojadia{1}{\rule{2.5cm}{0.4pt}}{[tema del día]}{$\approx$ 5 h}{[objetivo concreto]}
-\subsection*{A · De memoria (mañana)}
-\memoria{\cb [Procedimiento PR1 completo / DSL de la barra 3 / demostración D2]}
-\subsection*{B · Exámenes reales (tarde)}
+% Orden: con la teoría delante → de memoria → sin teoría. ★ = mínimo viable del día.
+\subsection*{A · De memoria \hfill\pill{$\star$ mínimo · 30 min}}
+\memoria{\cb [Procedimiento PR1 completo / DSL de la barra 3 / demostración D2 / «dibuja tú»]}
+\subsection*{B · Exámenes reales \hfill\pill{$\star$ mínimo}}
+% Solo exámenes RESERVADOS (no aparecen en el dossier), con enunciado literal.
 \begin{ejer}{[Examen fecha] · Problema 1 \hfill \pill{3 pt · 25 min}}
 Enunciado literal del examen.
 \end{ejer}
+\newpage\subsection*{B2 · Lectura de gráficas (con regla)}
+%%L 1 2
 \subsection*{C · Ejercicios del dossier}
 %%E 1 2
 \subsection*{D · Test del día}
 %%T 1-8
 %%PQ 1-4
 \subsection*{E · Extra si te sobra tiempo}
-% Numera los extra de forma correlativa en todas las hojas (X1, X2, ...) para la clave final.
+% Numera los extra de forma correlativa en todas las hojas (X1, X2, ...); cada uno con su chk() en verify.py.
 \begin{ejer}{X1 · [tema] \hfill \pill{extra · 15 min}}
 Enunciado nuevo (verificado en verify.py).
 \end{ejer}
+\subsection*{R · Repaso corto (drill de test, 20--30 min)}
+% De esta asignatura o de otra si hay plan maestro.
 \autoeval{[Ejercicio] & & & \\ \hline}
-
-% ---- Última página: clave de los extra (resultado final, sin desarrollo) ----
-% Obligatoria: sin ella el alumno no puede comprobar los extra. Cada resultado, con su chk() en verify.py.
-\newpage
-\subsection*{Clave de los ejercicios extra}
-\textbf{No mires esta página hasta haber terminado el ejercicio.} Si tu resultado no coincide,
-revisa el planteamiento antes de buscar el error de cálculo; la resolución completa de los
-ejercicios del dossier está en su sección de Soluciones.
-\clavextra{X1 & Día 1 & [resultado] \\ \hline}
+\respuestas{1}{[Examen B: resultado de cada apartado · E1, E2 · T1–T8 · L1, L2 · X1: resultado,
+intermedios clave, una línea de camino y «si te sale X, es que…»]}
 \end{document}
