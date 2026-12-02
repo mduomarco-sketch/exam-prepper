@@ -1,68 +1,35 @@
 % ============================================================
 % ExamPrepper · esqueleto del DOSSIER (versión color)
 % Compilar: bash scripts/build.sh main.tex   (XeLaTeX)
-% Rellena los «marcadores» y [CORCHETES]. Compila tal cual (sirve de autotest del entorno).
-% Cada parte puede ir en su propio .tex con \input.
+% Rellena los [CORCHETES]. Cada parte puede ir en su propio .tex con \input.
 % ============================================================
 \newcommand{\asignatura}{[Asignatura]}
 \newcommand{\cabecera}{Dossier [examen]}
 \input{preambulo_color}
 \begin{document}
 
-% OJO: en los argumentos de \portada NO uses corchetes [ ] (rompen los nodos TikZ y el
-% \foreach) ni \\[2pt] (un «[» tras \\ se lee como espaciado). Usa \\ simple.
-\portada{«ASIGNATURA» \,·\, «GRADO» \,·\, «UNIVERSIDAD»}
-        {Dossier del\\ «examen»}
-        {«Temario que entra, en una frase»}
-        {\pill{«Bloque 1»}\ \pill[amber]{«Bloque 2»}\ \pill[coral]{«Bloque 3»}\ \pill[verde]{Simulacro}}
-        {«Materiales en los que se basa: exámenes de tal y tal año, temas, diapositivas…»}
-        {Plan de «N» días · teoría por bloques · «N» demostraciones · errores típicos · erratas · ejercicios + test · simulacro · formulario}
-        {1/lun 9,2/mar 10,3/mié 11}% lista n/fecha; vacío {} = sin cuenta atrás
-        {«fecha examen»}
+\portada{[ASIGNATURA] \,·\, [GRADO] \,·\, [UNIVERSIDAD]}
+        {Dossier del\\[2pt] [examen]}
+        {[Temario que entra, en una frase]}
+        {\pill{[Bloque 1]}\ \pill[amber]{[Bloque 2]}\ \pill[coral]{[Bloque 3]}\ \pill[verde]{Simulacro}}
+        {[Materiales en los que se basa: exámenes de tal y tal año, temas, diapositivas…]}
+        {Plan de [N] días · teoría por bloques · [N] demostraciones · errores típicos · erratas · ejercicios + test · simulacro · formulario}
+        {1/[día 1],2/[día 2],3/[día 3]}% lista n/fecha; vacío {} = sin cuenta atrás
+        {[fecha examen]}
 
 \pagestyle{fancy}
 {\renewcommand{\contentsname}{Contenido}% sin \color aquí (se pasa a mayúsculas)
 \setcounter{tocdepth}{2}\begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup}
 \clearpage
 
-% ===== ESQUELETO FIJO (ver references/estructura_dossier.md §1) =====
 \section{Radiografía del examen}   % formato, gráfico de puntos por tema, tabla P1..Pn, ranking, reparto del tiempo
 \clearpage
-\section{Mapa de la asignatura}    % el Mapa Mental validado en la entrevista (sintesis.md §1 y §3)
-\begin{mapa}{[asignatura] en una página}
-\node[raiz] (r) {[La narrativa\\en 4 palabras]};
-\node[bloque, below left=10mm and 6mm of r] (b1) {[Bloque 1]\\(P1 · 4 pt)};
-\node[bloque, below right=10mm and 6mm of r] (b2) {[Bloque 2]\\(P2 · 4 pt)};
-\node[idea, below=5mm of b1] (i1) {[Procedimiento que decide el aprobado]};
-\node[idea, below=5mm of b2] (i2) {[Idea clave]};
-\draw[enlace] (r) -- (b1); \draw[enlace] (r) -- (b2);
-\draw[enlace] (b1) -- node {alimenta a} (b2);
-\draw[enlace] (b1) -- (i1); \draw[enlace] (b2) -- (i2);
-\end{mapa}
-\clearpage
-\section{Plan de estudio}           % tabla día a día (mañana/tarde/noche) con § · PR#/D# · E# · T#
+\section{Plan de estudio}           % tabla día a día (mañana/tarde/noche) con referencias a § y ejercicios
 
-% ===== NÚCLEO MODULAR: una \parte por bloque de sintesis.md, con los módulos de su arquetipo =====
 \parte{I}{[Bloque 1]}{[Qué contiene y qué \% de la nota pesa]}
-\section{[Bloque 1]}                % «así cayó» + módulos del arquetipo + trampas
+\section{[Bloque 1]}                % teoría + plantillas + "así cayó en el examen" + trampas
 
-% ---- Módulos de ingeniería (lazos/DSL · modelado · diagramas · diseño) ----
-\begin{procedimiento}{[Problema-tipo]}{[P1 · 3/3 años]}
-\begin{enumerate}\item [Paso que puntúa]\comprueba{[comprobación que puntúa]}\end{enumerate}
-\end{procedimiento}
-\begin{dsl}{[Mecanismo: lazo y DSL]}
-\begin{tikzpicture}
-\fill[apoyo] (-0.3,-0.25) rectangle (0.3,0);
-\draw[vec] (0,0) -- node[left,font=\scriptsize]{$\vec r_2$} (0.8,1.4);
-\draw[cuerpo] (2,0) rectangle (3.4,0.5);
-\draw[fuerza] (2.7,0.25) -- ++(0,-0.9) node[below,font=\scriptsize]{$m g$};
-\ejes{(-1.2,0)}
-\end{tikzpicture}
-\end{dsl}
-\begin{modelo}{[Dispositivo]}\mparte{Sistema}[…]\mparte{Hipótesis}[…]\mparte{Ecuación}$[\dots]$\mparte{Validez}[…]\end{modelo}
-\begin{abaco}{[Diagrama]}[Cómo se entra y se sale.] \leido{[valor]}{[figura]}\end{abaco}
-
-% ---- Módulos teóricos (fallback: bloques teórico-demostrativos) ----
+% ---- Ejemplos de uso de los entornos ----
 \begin{defi}{Título}Texto con $y'=f(x,y)$.\end{defi}
 \begin{teo}{Nombre}Enunciado.\end{teo}
 \begin{plantilla}{Problema tipo P1}\begin{enumerate}\item Paso 1\item Paso 2\end{enumerate}\end{plantilla}
@@ -73,11 +40,8 @@
 \begin{demo}{D1 · Nombre}{examen [fecha]}Demostración paso a paso.\end{demo}
 Resultado destacado: \destaca{y=y_h+y_p}. Etiquetas: \pill{3/3 parciales} \examtag{dic-24}.
 
-\parte{III}{Para clavar el examen}{Procedimientos (o demostraciones), errores típicos y erratas.}
-% Aplicadas: «Procedimientos, diagramas y modelos» (PR1…PRn). Teóricas: «Demostraciones» (D1…Dn).
-% Mixtas: las dos secciones. Ver references/estructura_dossier.md §2.
-\section{Los procedimientos que tienes que dominar}
-% \section{Las demostraciones que tienes que saber}
+\parte{III}{Para clavar el examen}{Demostraciones, errores típicos y erratas del material.}
+\section{Las demostraciones que tienes que saber}
 \section{Los errores más comunes}   % por bloque: ✘ lo que se hace mal / ✔ lo correcto + tabla en blanco
 \clearpage
 \section{Erratas en el material oficial}

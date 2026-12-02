@@ -1,6 +1,14 @@
 # Estilo: contenido y diseño
 
 ## Contenido
+- **Habla al estudiante, no del proceso**: nada de «como avisa tu Formato.txt» ni de cómo se
+  hizo el dossier.
+- **Una idea por párrafo, párrafos cortos** (≤ 6 líneas). Si hace falta más, es una figura, una
+  tabla o una lista de pasos.
+- **Cada término nuevo**: definición llana + un ejemplo que lo es + uno que no lo es.
+- **Cada ecuación nueva dice de dónde sale**; cada deducción acaba en «qué significa».
+- **Anclas reales**: órdenes de magnitud y ejemplos cotidianos o de taller (un neumático, un
+  compresor, una soldadura mal hecha) que hagan creíble el resultado.
 - **Orientado al examen**: cada explicación termina en «cómo se escribe en el examen».
   Lo que se puntúa es la justificación: hazla explícita en plantillas.
 - **Razonamiento visible**: deducciones paso a paso, con el «por qué» de cada paso
@@ -14,26 +22,10 @@
   materiales usen convenios distintos.
 - Idioma del usuario, tono cercano y directo, sin relleno.
 
-## Contenido en asignaturas aplicadas
-- **Procedimiento antes que teoría**: en cada problema-tipo, primero «qué te piden y cómo se
-  reconoce», luego el `procedimiento` con los pasos que puntúan y, después, solo la teoría que
-  justifica cada paso.
-- **Unidades siempre**: datos y resultados con unidad (SI salvo que el profesor use otras);
-  señala las conversiones peligrosas (rpm → rad/s, °C → K, bar → kPa, mm → m) como `trampa`.
-- **Dibuja como en el examen**: DSL con todas las fuerzas y pares (también los que se anulan),
-  ejes y convenio de signos visibles; lazos vectoriales con el sentido de cada $\vec r_i$ y
-  el ángulo medido desde el eje que usa el profesor.
-- **Modelos con su validez**: cada `modelo` dice cuándo deja de valer la hipótesis.
-- **Orden de magnitud**: cierra cada ejemplo resuelto con una línea de sentido físico
-  («$\eta=0{,}38$: razonable para un ciclo Rankine simple»).
-
 ## Diseño (versión color)
 - Paleta: navy `1B2A49` (títulos), teal `0F8B8D` (acento), coral `E4572E` (errores),
   amber `E8A317` (trucos/destacados), verde `2E9E5B` (plantillas/soluciones),
-  morado `6C4AB6` (demostraciones), azul `2D6CDF` (teoremas y `procedimiento`), fondo `F4F6FA`.
-  Módulos de ingeniería: `procedimiento` azul con barra sólida, `modelo` teal con barra sólida,
-  `dsl` marco navy claro, `abaco` borde amber, `mapa` navy. En los diagramas: fuerzas coral,
-  vectores del lazo azul, cuerpos en `fondo`, apoyos rayados en gris.
+  morado `6C4AB6` (demostraciones), azul `2D6CDF` (teoremas), fondo `F4F6FA`.
 - Tipografía: cuerpo Latin Modern (aspecto LaTeX clásico), títulos Poppins, matemáticas
   Latin Modern Math. Símbolos ✔ ✘ ⚠ ★ ◆ ☐ con DejaVu Sans.
 - Secciones con número en círculo y regla teal; portadillas de parte a página completa;
@@ -41,25 +33,11 @@
 - Visuales con propósito: gráfico de puntos por tema, diagramas de decisión TikZ,
   tablas con cabecera de color, pastillas de frecuencia (`\pill`), ecuación clave en `\destaca`.
 
-## Diseño (versión impresión B/N)
+## Diseño de las hojas diarias (B/N)
 - Sin páginas ni bloques oscuros: portada y portadillas blancas; cabeceras y títulos de caja en
   gris ≤ 12 %; texto negro; barras de gráficos en grises y tramas.
 - Comprueba con `scripts/preview.py pdf --ink-limit 0.12`: ninguna página por encima.
-
-## Nada partido entre páginas (regla del alumno, obligatoria)
-- **Ninguna caja, tabla, figura ni fórmula se divide entre dos páginas.** Las cajas son
-  `unbreakable` por defecto en los dos preámbulos (estilo `base`); no añadas `breakable`.
-- Si una caja no cabe en una página (p. ej. «así cayó» con la imagen del enunciado y la
-  resolución), **divídela en dos cajas lógicas** (enunciado / resolución), nunca la cortes.
-- **Nunca cajas dentro de `multicols`** (las columnas no pueden equilibrar cajas rígidas y
-  la caja acaba partida o desbordada). Dos cajas lado a lado van en dos
-  `minipage[t]{0.485\linewidth}` seguidas (`\hfill` entre ellas): forman una unidad que no se
-  parte. `multicols` solo para texto, listas y preguntas de test.
-- Las listas largas (test) pueden continuar en la página siguiente, pero **solo entre
-  preguntas completas** (cada `\tq` es una unidad).
-- Ningún título al pie: `\section` y `\subsection` reservan espacio con `\Needspace`.
-- Compruébalo con `python3 scripts/check_breaks.py main.pdf` («CORTES: OK») además de la
-  revisión visual.
+- No se genera dossier en B/N; estas reglas son para las hojas (las figuras deben leerse en gris).
 
 ## Reglas de maquetación aprendidas (aplícalas al escribir, no al corregir)
 - Ecuaciones importantes de las cajas `demo` en línea propia (`$$…$$`); `\destaca` solo para

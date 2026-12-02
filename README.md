@@ -32,3 +32,24 @@ Requisitos: XeLaTeX (MiKTeX o TeX Live), Python 3 con `sympy`, `pint` y `PyMuPDF
 | `v3` | Correcciones de la v2 |
 | `v4` | «Alumno estratégico»: exámenes primero, síntesis y Mapa Mental, núcleo modular por arquetipo, recap final, verificación con unidades |
 | `v4.1` | Nada partido entre páginas: cajas `unbreakable`, títulos protegidos y `check_breaks.py` |
+
+## Rama `Artemiy-las-mejoras-aplicadas`
+
+Versión de la skill tal como la usa Artemiy (dic 2026). **No es una fusión con `v4.1`**: parte de
+una copia local anterior a la v4, así que no incluye el recap, la síntesis ni `check_breaks.py`.
+Lo que añade:
+
+- Salidas: solo dossier a color + hojas diarias en B/N con respuestas al final de cada hoja.
+- `references/criterios_pedagogicos.md`: contenido completo desde cero (C0) y criterios C1–C5
+  (método propio de la asignatura, comprobar fácil, visual, teoría con acciones, plan honesto).
+- `references/workflow_bloques.md` + `scripts/qa_bloque.py`: construcción por bloques con
+  contrato previo y definición de «terminado» comprobable (D1–D11), revisión con lista cerrada,
+  topes de tokens y barra de progreso objetiva.
+- `references/control_calidad.md` + `scripts/qa_checks.py`: puerta de calidad con revisores
+  independientes.
+- Reparto de trabajo: un agente cada vez; el modelo principal planifica y controla, lo
+  repetitivo se delega.
+- Plantillas: `ahoratu`, `\pistas`, `\respuestas`, `\termino`, `\ejid`, `pasos`/`solucion`.
+- `references/graficas.md`, `scripts/extract_figs.py`, `scripts/calib_grid.py`, `examples/`.
+
+Sin probar todavía en un bloque real: `qa_bloque.py` y las macros `pasos`/`solucion`.
