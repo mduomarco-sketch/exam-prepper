@@ -9,10 +9,6 @@
 | Celdas de tabla `p{}` con el texto bajado una línea | `\color` al inicio de una celda de párrafo | Usa `\leavevmode\color{…}` en **todas** las celdas de cabecera (también la 2.ª, 3.ª…) |
 | Muchos `Overfull \hbox` en español | Faltan patrones de guionización | `apt-get install texlive-lang-spanish` (lo intenta `check_env.sh`); MiKTeX los instala solo |
 | `\parte{…}` con «File ended while scanning» | `%` sin escapar en un argumento | Escribe `\%` |
-| `\portada` con decenas de «Extra }, or forgotten $» y «Undefined control sequence \node» | `\\[2pt]` dentro del título (nodo TikZ) | Usa `\\` simple (o `\par`) en los argumentos de `\portada` y `\parte` |
-| La compilación **no termina nunca** (xelatex colgado minutos) | Camino TikZ `-|` o `|-` con un `node[pos=…]` en el codo (p. ej. en el `mapa`) | Usa `to[out=…,in=…]` o dos tramos rectos; compila siempre con `timeout 300 bash build.sh` |
-| Mapa (`mapa`) desborda 150–200 pt | Nodos colocados con `below left=… of` en cascada | Coloca los nodos con coordenadas fijas `at (±4.3, y)`; 2 columnas + centro caben en el ancho |
-| Diagrama $Q$–$q$ que «parece» bien pero no está en régimen | Valores dibujados a ojo | Calcula áreas y cortes antes de dibujar (área de $Q_m$ = $Q_r\cdot$periodo) |
 | Tabla larga salta entera a la página siguiente y deja hueco | `tabularx` no se parte | `\clearpage` antes de la sección, reducir `\arraystretch`/`\small`, o partir la tabla |
 | Huecos grandes entre palabras en columnas `X` | Justificación en columnas estrechas | El preámbulo redefine `\tabularxcolumn` con `\raggedright` |
 | Diagramas TikZ con palabras partidas y `=` estirados | Nodos estrechos con justificación | `text width` mayor y `execute at begin node={\thickmuskip=5mu\medmuskip=4mu\hyphenpenalty=10000}`; fórmulas del pie del diagrama en `\mbox{}` |
@@ -52,8 +48,19 @@
 | `sympy.solve` se cuelga (timeout) con exponenciales | Despeja en forma cerrada con `math` y **comprueba sustituyendo** con sympy (`verify` en `estilo.md`) |
 | Sustituciones con `\` (LaTeX) destrozadas: `\t` → tabulador, `\e`, `\s`… | **Nunca** metas código LaTeX en `python - <<EOF`, `sed` o cadenas sin `r""`. Escribe el script con la herramienta de archivos (Write) usando `r"..."` y ejecútalo |
 | `sed -i` con barras invertidas no aplica el cambio | Igual que arriba: Python con cadenas `r""` y `assert old in s` antes de reemplazar |
-| Git Bash (Windows): `\\` dentro de un heredoc llega como `\` aunque sea `<<'EOF'` (`unicode error`, asserts que fallan) | Scripts **siempre** en archivo con la herramienta Write; nunca `python - <<EOF` con LaTeX o `\n` |
-| Rutas largas en `\texttt{…}` dan overfull | `\nolinkurl{ruta_con_guiones_bajos}` (hyperref ya lo carga; sin escapar `_`) |
+| Compilación «colgada» o que no termina; luego `Text line contains an invalid character ^^@` | Un xelatex/dvipdfmx de una compilación anterior sigue vivo (al cortar un comando, Windows no lo mata) y deja `.aux`/`.toc` corruptos o bloqueados (`Device or resource busy`). Mata los procesos (`Stop-Process` sobre xelatex y miktex-dvipdfmx), borra `main.aux/.toc/.out/.log` y recompila |
+| Compilación con muchas imágenes PNG lenta | Normal (≈1–2 min por pasada con 50 figuras). Lanza `build.sh` con timeout amplio (600 s) y no lances otra compilación en paralelo |
+
+## Figuras y gráficas
+
+| Síntoma | Solución |
+|---|---|
+| Flechas de `\anotada` que no caen en la curva o en el valor | Calibra los ejes con `calib_grid.py` y calcula las coordenadas con un script (lineal o log); el origen de `\anotada` es abajo-izquierda: `y = 1 - py/H` |
+| Estilo tikz `lect` y macro `\lect` | Pueden convivir (uno es estilo tikz y el otro comando), pero no definas `\lect` dentro de un `tikzpicture` |
+| Tarjetas `ejer` con figura que desbordan la página (`Overfull \vbox … while \output is active`) | Son `unbreakable`: baja el alto de la figura (≈6 cm en hojas) o pon `\newpage` antes del bloque de lecturas |
+| Figura de diagrama complejo (CCT) ilegible | ≥ 70 % del ancho de página; recorta escalas sobrantes (días, horas) antes de incluirla |
+| Pie de figura pegado al texto de una minipage vecina | Añade `\vspace{6pt}` tras la minipage, o pon el pie en su propia línea a ancho completo |
+| Diagrama tikz auxiliar (intervalos, ventanas) descolocado junto a una figura | Ponlo **debajo** de la figura (`\\[6pt]`) y no al lado con `\hfill` |
 
 Compila siempre con `bash scripts/build.sh archivo.tex` (tres pasadas) y deja
 **0 errores, 0 overfull y 0 «Missing character»** antes de entregar.

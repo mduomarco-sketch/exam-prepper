@@ -1,0 +1,370 @@
+% ============================================================
+\parte{IV}{Atlas de gráficas}{En 23/24, 9 de los 10 puntos de problemas pasaban por leer una gráfica. Aquí aprendes a leer cada tipo, a entender por qué tiene esa forma y a practicarlo con regla.}
+% ============================================================
+\section{Caja de herramientas para leer gráficas}\label{sec:herramientas}
+
+En esta asignatura la gráfica \emph{es} el dato: el enunciado casi nunca da $\eta$, la dureza, la velocidad de enfriamiento
+o la temperatura de recristalización, sino una figura de la que hay que sacarlas. Y los criterios de corrección lo dejan claro:
+\ojo{«la lectura incorrecta en una gráfica» puede costar todos los puntos del apartado}. Esta sección es el método; las secciones
+siguientes aplican el método a cada tipo de gráfica del examen.
+
+\begin{plantilla}{Las 6 preguntas antes de leer cualquier gráfica}
+\begin{enumerate}
+\item \textbf{¿Qué hay en cada eje y en qué unidades?} Mira también el eje de la derecha y el de arriba: muchas gráficas tienen dos
+(°C/s arriba y distancia Jominy abajo; MPa a la izquierda y \% a la derecha).
+\item \textbf{¿Escala lineal o logarítmica?} Si las marcas van 1, 10, 100… o las líneas se aprietan hacia la derecha de cada tramo, es log.
+\item \textbf{¿Qué distingue a las curvas?} Una curva por material, por temperatura, por velocidad de deformación, por posición en la barra…
+Esa es la «tercera variable». Busca la leyenda o el número escrito junto a cada curva.
+\item \textbf{¿Con qué dato entro y qué dato saco?} Escríbelo antes de tocar la regla: «entro con $\dot\gamma$ en el eje X, subo hasta la curva de 210\,°C, leo $\eta$ en el eje Y».
+\item \textbf{Traza con regla} sobre la gráfica del enunciado (se entrega con el examen): línea de entrada, punto de corte y línea de salida.
+\item \textbf{Escribe la lectura con «$\approx$»} y una frase: «De la gráfica de \ldots, para $\ldots$ se lee $\ldots\approx\ldots$». Comprueba que el orden de magnitud
+tiene sentido (¿una viscosidad de inyección de 10\,000 Pa·s? ¿un acero templado con 20 HRC?).
+\end{enumerate}
+\end{plantilla}
+
+\subsection{Leer una escala logarítmica sin equivocarse}
+En un eje log, la distancia es proporcional al \emph{logaritmo} del valor. Cada tramo de 1 a 10 (una \textbf{década}) mide lo mismo, y dentro
+de la década los números \textbf{no están repartidos por igual}: el 2 está ya a casi un tercio y el 5 pasada la mitad.
+
+\begin{center}
+\begin{tikzpicture}[x=1.45cm]
+\draw[thick,navy] (0,0) -- (10,0);
+\foreach \k in {1,...,10}{\pgfmathsetmacro\p{10*log10(\k)}
+  \draw[thick,navy] (\p,0) -- (\p,0.32); \node[above,font=\sffamily\small] at (\p,0.32) {\k};}
+\foreach \f in {0,1,...,10}{\draw[gris] (\f,0) -- (\f,-0.15); \node[below,font=\sffamily\scriptsize,text=gris] at (\f,-0.15) {\pgfmathparse{int(\f*10)}\pgfmathresult\%};}
+\node[anchor=east,font=\sffamily\scriptsize,text=navy] at (-0.1,0.5) {valor};
+\node[anchor=east,font=\sffamily\scriptsize,text=gris] at (-0.1,-0.4) {fracción};
+\draw[red!75!black,line width=1.2pt,-{Stealth}] (5,-0.85) node[below,font=\sffamily\scriptsize,align=center]{la mitad de la década\\es $10^{0,5}\approx3{,}16$, no 5} -- (5,-0.2);
+\end{tikzpicture}
+\end{center}
+
+\begin{teo}{Fórmulas para un eje logarítmico}
+Mide con la regla la longitud de una década, $L$, y la distancia $x$ desde la marca $10^n$ hasta tu punto. Entonces
+$$\text{valor}=10^{\,n+x/L}\qquad\qquad\text{y al revés:}\qquad x=L\,\big(\log_{10}\text{valor}-n\big)$$
+\textbf{Ejemplo.} Punto al 60\,\% de la década entre $10^2$ y $10^3$: valor $=10^{2{,}6}\approx398$, \emph{no} 640.\\
+\textbf{Interpolar en log:} entre dos marcas $a$ y $b$, el punto a una fracción $f$ vale $a\,(b/a)^{f}$.
+\end{teo}
+
+\subsection{Interpolar entre curvas, leer al revés y otras situaciones}
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}p{3.6cm} X@{}}
+\rowcolor{navy}\leavevmode\color{white}\bfseries Situación & \leavevmode\color{white}\bfseries Qué hacer\\
+Tu valor cae \textbf{entre dos curvas} de la familia & Interpola en proporción a la distancia entre ellas. Si la familia es de potencias de 10 ($\dot\varepsilon=10^{-1},10^0,10^1$\ldots), interpola en \emph{log}: $\dot\varepsilon=1{,}28$ está muy pegada a la curva de $10^0$ ($\log 1{,}28=0{,}11$).\\
+\rowcolor{fondo}Te dan el \textbf{resultado} y piden la entrada & Lee «al revés»: horizontal desde el eje Y hasta la curva y vertical hacia el eje X (temperatura de revenido para una dureza, acritud para un $\sigma_Y$).\\
+Varias curvas con \textbf{ejes Y distintos} & Cada curva se lee en su eje: $\sigma_R$ y $\sigma_Y$ a la izquierda (MPa), alargamiento a la derecha (\%). Equivocar el eje es el error más caro.\\
+\rowcolor{fondo}\textbf{Bandas} (Jominy, Lamont rayado) & Dan un intervalo. «Garantizar» usa el extremo desfavorable; «puede llegar a» usa el favorable. Da siempre los dos valores si piden un rango.\\
+Requisitos con \textbf{$\geq$ y $\leq$} sobre varias curvas & Cada requisito da un intervalo en el eje X. La solución es la \textbf{intersección}; si es vacía, «imposible» (método de la ventana, G10).\\
+\rowcolor{fondo}Lectura \textbf{fuera de la curva} & No extrapoles a ojo más allá del final de la curva: dilo («la curva termina en 52\,\%; tomo $\approx495$\,°C»).\\
+\end{tabularx}}
+
+\subsection{Las cadenas de gráficas del examen}
+Lo que hace difícil el examen no es una gráfica, sino \textbf{encadenar varias}: la salida de una es la entrada de la siguiente.
+Estas son las cadenas que aparecen en el examen 23/24 y en los boletines (\gr{gráfica}\ = paso que se lee en una figura):
+
+{\small\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{\linewidth}{@{}p{2.7cm} X@{}}
+\rowcolor{navy}\leavevmode\color{white}\bfseries Problema & \leavevmode\color{white}\bfseries Cadena\\
+Inyección (P1) & $V,t\to Q\to\dot\gamma=\frac{4Q}{\pi R^3}\to$ \gr{$\eta$–$\dot\gamma$} $\to$ Poiseuille $\to P$\\
+\rowcolor{fondo}Temple (P3) & \gr{Lamont SAE} $v_{700}\to$ Newton $\to\bar v_{800\to500}\to$ \gr{CCT} $\to$ fases + HV\\
+Garantizar dureza (P4) & $D$ barra $\to$ \gr{Lamont posiciones} $d_J\to$ \gr{Banda Jominy} $\to$ HRC mín./máx.\\
+\rowcolor{fondo}Diámetro crítico & \gr{CCT} HRC del 50\,\% M $\to$ \gr{Jominy} $d_J\to$ \gr{Lamont agua} $D_c\to$ \gr{Grossmann} $D_I\to$ \gr{Grossmann} otro medio\\
+Revenido (P2) & \gr{Isotermas o curva 1 h} $T_1\to$ Hollomon-Jaffe $\to t_2$\\
+\rowcolor{fondo}Laminado (P5) & Requisitos $\to$ \gr{Propiedades–CW} ventana $\to$ hacia atrás $e_1\to$ \gr{$T_{\text{recris}}$–CW} $\to$ plan\\
+Grano (P6) & \gr{Grano recrist.–CW} $d_0\to d^2-d_0^2=Kte^{-Q/RT}\to$ Hall-Petch $\sigma_Y$\\
+\rowcolor{fondo}Forja (P7) & $V$ cte $\to\varepsilon,\dot\varepsilon$ y $\sigma=F/S_f\to$ \gr{$\sigma$–$T$–$\dot\varepsilon$} $\to T$\\
+\end{tabularx}}
+
+\begin{trampa}[Errores de lectura que más puntos cuestan]
+\begin{itemize}[leftmargin=1.2em]
+\item Leer una escala log como si fuera lineal (ver la regla de arriba).
+\item Entrar en el CCT con la velocidad a 700\,°C en vez de la media de 800 a 500\,°C.
+\item Mezclar unidades del eje: kg/mm\textsuperscript{2} (×9,81 = MPa), dieciseisavos de pulgada (×1,5875 = mm), pulgadas$^{-1}$ en $H$.
+\item Leer la curva vecina (en familias apretadas, sigue la curva con el dedo desde su etiqueta).
+\item No escribir lo leído: si el valor está escrito con el procedimiento, un error de lectura pequeño cuesta poco; si no está, el apartado vale 0.
+\end{itemize}
+\end{trampa}
+
+% ------------------------------------------------------------
+\section{Gráficas de polímeros}\label{sec:graf-pol}
+
+\begin{ficha}{G1}{Viscosidad aparente frente a velocidad de corte ($\eta$–$\dot\gamma$)}
+\textbf{Ejes:} los dos en \textbf{escala logarítmica}. X: velocidad de corte $\dot\gamma$ (s$^{-1}$). Y: viscosidad aparente $\eta$ (Pa·s $=$ N·s/m\textsuperscript{2}).
+\textbf{Curvas:} una por material o por temperatura. \textbf{Entrada:} $\dot\gamma=4Q/\pi R^3$. \textbf{Salida:} $\eta$, que va a Poiseuille.
+\end{ficha}
+
+\begin{center}
+\anotada{0.62\linewidth}{figs/ex_viscosidad}{
+  \draw[lectl] (0.678,0.202) -- (0.678,0.720); \draw[lect] (0.678,0.720) -- (0.147,0.720);
+  \draw[lectl,dashed] (0.721,0.202) -- (0.721,0.676); \draw[lect,dashed] (0.721,0.676) -- (0.147,0.676);
+  \node[etq,anchor=north] at (0.66,0.19) {375};
+  \node[etq,anchor=north] at (0.77,0.19) {732};
+  \node[etq,anchor=east] at (0.145,0.735) {120};
+  \node[etq,anchor=east] at (0.145,0.66) {80};}
+\\[2pt]{\footnotesize Gráfica del examen 2P 23/24 (P1, PP a 210\,°C) con las dos lecturas: $\dot\gamma=375$ s$^{-1}\to\eta\approx120$ Pa·s (canal de 20 mm) y
+$\dot\gamma=732$ s$^{-1}\to\eta\approx80$ Pa·s (canal de 16 mm).}
+\end{center}
+
+\textbf{Intuición: por qué tiene esta forma.}
+\begin{center}
+\begin{tikzpicture}
+\begin{loglogaxis}[width=0.78\linewidth,height=6.2cm,xmin=0.1,xmax=1e5,ymin=1,ymax=1e4,
+  xlabel={$\dot\gamma$ (s$^{-1}$)},ylabel={$\eta$ (Pa·s)},grid=major,grid style={gris!20},
+  tick label style={font=\scriptsize},label style={font=\small},legend style={font=\scriptsize,at={(0.02,0.03)},anchor=south west}]
+\fill[amber,opacity=0.18] (axis cs:1000,1) rectangle (axis cs:1e5,1e4);
+\node[font=\sffamily\scriptsize,text=amber!70!black,align=center] at (axis cs:9000,3000) {rango de\\inyección\\$>10^3$ s$^{-1}$};
+\addplot[navy,very thick,domain=-1:5,samples=90] ({10^x},{3000*(1+(0.9*10^x)^2)^(-0.33)});
+\addplot[teal,very thick,domain=-1:5,samples=90] ({10^x},{1000*(1+(0.3*10^x)^2)^(-0.33)});
+\addplot[coral,very thick,domain=-1:5,samples=90] ({10^x},{350*(1+(0.1*10^x)^2)^(-0.33)});
+\legend{$T$ baja,$T$ media,$T$ alta}
+\node[font=\sffamily\scriptsize,align=center,text=navy] at (axis cs:0.6,6000) {meseta newtoniana:\\$\eta$ no depende de $\dot\gamma$};
+\draw[-{Stealth},thick,gris] (axis cs:0.3,2600) -- (axis cs:0.3,420) node[midway,right,font=\sffamily\scriptsize,align=left]{al subir $T$\\baja $\eta$};
+\node[font=\sffamily\scriptsize,align=left,text=teal!70!black] at (axis cs:300,1500) {pseudoplástico:\\las cadenas se alinean\\y fluyen mejor};
+\end{loglogaxis}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+\item \textbf{Meseta a la izquierda:} a poca velocidad las cadenas, enredadas, se mueven como un fluido normal: $\eta$ constante.
+\item \textbf{Bajada a la derecha} (comportamiento \emph{no newtoniano}, pseudoplástico): al cizallar rápido las cadenas se \emph{desenredan y alinean}
+con el flujo, así que el polímero fluye con más facilidad. Por eso al duplicar el caudal la presión \textbf{no} se duplica (E1: 1,49 $\to$ 1,89 MPa).
+\item \textbf{Subir $T$ desplaza la curva hacia abajo} ($\eta=\eta_0e^{Q/RT}$). Es la respuesta del P1c: «subir la temperatura para no subir la presión».
+\item Más \textbf{aditivo} (CNT) o más \textbf{grado de polimerización} sube la curva: más presión para el mismo caudal (boletín 2.3 P3: $\times3{,}16$).
+\end{itemize}
+
+\dosfig{figs/b_visc_leida}{Boletín 2.3 P2: PP a $10^3$ y $10^4$ s$^{-1}$ $\to\eta\approx110$ y $\approx19$ Pa·s.}%
+       {figs/b_cnt_leida}{Boletín 2.3 P3: a $10^4$ s$^{-1}$, PP puro $\approx9{,}5$ y con 8\,\% CNT $\approx30$ Pa·s.}
+
+\begin{trampa}[Trampas de G1]
+\begin{itemize}[leftmargin=1.2em]
+\item Las dos escalas son log: lo que parece «a medio camino entre 100 y 1000» es $\approx316$.
+\item $\eta$ sale en Pa·s; para Poiseuille en cm pásala a N·s/cm\textsuperscript{2} ($\times10^{-4}$).
+\item Si te dan varias curvas de materiales, comprueba que sigues la del tuyo hasta el punto de corte (PP y PMMA se cruzan).
+\end{itemize}
+\end{trampa}
+
+\begin{ficha}{G2}{La misma gráfica con una curva por temperatura: la incógnita es $T$}
+Con $Q$, $P$, $R$ y $L$ de un ensayo calculas $\eta$ (Poiseuille) y $\dot\gamma$. El punto $(\dot\gamma,\eta)$ cae \emph{sobre} una curva:
+su etiqueta es la temperatura del ensayo. Si cae entre dos curvas, interpola. Con dos puntos de la misma $\dot\gamma$ y distinta $T$ sacas
+$Q$ y $\eta_0$ de $\eta=\eta_0e^{Q/RT}$ (método M5, boletín 2.3 P5).
+\end{ficha}
+\dosfig{figs/b_viscT}{Familia de temperaturas (boletín 2.3 P4–P5), sin anotar: practica aquí.}%
+       {figs/b_viscT_leida}{Lectura oficial: $(\dot\gamma=13{,}8$ s$^{-1}$, $\eta=1360$ Pa·s$)\to T\approx210$\,°C.}
+
+\begin{ficha}{G3}{Módulo de un compuesto frente a fracción de fibra (para entender, no sale como figura)}
+La regla de mezclas dibujada: en paralelo $E_\parallel$ es una \textbf{recta} entre $E_m$ y $E_f$; en perpendicular $E_\perp$ es una curva que
+\textbf{se queda pegada a la matriz} hasta fracciones muy altas.
+\end{ficha}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.72\linewidth,height=5.6cm,xmin=0,xmax=1,ymin=0,ymax=80,xlabel={fracción de fibra $f_f$},ylabel={$E_c$ (GPa)},
+  grid=major,grid style={gris!20},tick label style={font=\scriptsize},label style={font=\small},
+  legend style={font=\scriptsize,at={(0.03,0.97)},anchor=north west}]
+\addplot[teal,very thick,domain=0:1] {78*x+3.5*(1-x)};
+\addplot[coral,very thick,domain=0:1,samples=80] {78*3.5/(78*(1-x)+3.5*x)};
+\legend{$E_\parallel$ (isodeformación),$E_\perp$ (isotensión)}
+\addplot[only marks,mark=*,navy] coordinates {(0.8,63.1) (0.8,14.8)};
+\node[font=\sffamily\scriptsize,anchor=west] at (axis cs:0.81,63.1) {63,1};
+\node[font=\sffamily\scriptsize,anchor=west] at (axis cs:0.81,14.8) {14,8};
+\end{axis}
+\end{tikzpicture}\\[1pt]
+{\footnotesize Vidrio/resina del boletín 2.3 P6 ($E_f=78$, $E_m=3{,}5$ GPa). Con un 80\,\% de fibra, a 90° el compuesto conserva menos de la cuarta parte de su rigidez.}
+\end{center}
+
+% ------------------------------------------------------------
+\section{Gráficas de tratamientos térmicos}\label{sec:graf-tt}
+
+\begin{ficha}{G4}{Diagrama CCT (enfriamiento continuo)}
+\textbf{Ejes:} X tiempo en \textbf{escala log} (s; a veces con escalas extra en min, h y días). Y temperatura (°C).
+\textbf{Curvas finas:} enfriamientos a velocidad constante, etiquetadas con $\bar v$ (media de 800 a 500\,°C).
+\textbf{Zonas:} A (austenita), F (ferrita), P (perlita), B (bainita), M (martensita, bajo $M_S$).
+\textbf{Números en los cortes:} \% de austenita transformada en esa zona (\emph{no acumulado}). \textbf{Círculos al final:} dureza (HV o HRC).
+\end{ficha}
+
+\begin{center}
+\anotada{0.86\linewidth}{figs/ex_cct}{
+  \fill[amber,fill opacity=0.18] (0.124,0.542) rectangle (0.955,0.728);
+  \node[nmk] at (0.554,0.165) {1};
+  \node[nmk] at (0.905,0.488) {2};
+  \node[nmk] at (0.335,0.645) {3};
+  \node[nmk] at (0.84,0.275) {4};
+  \node[nmk] at (0.93,0.70) {5};
+  \node[nmk] at (0.14,0.47) {6};
+  \node[nmk] at (0.97,0.635) {7};}
+\\[2pt]{\footnotesize CCT del examen 2P 23/24 (P3) con su anatomía.}
+\end{center}
+{\small
+\nm{1} Tiempo en escala log: cada marca es una década (0,1 · 1 · 10 · 100 s…).
+\nm{2} Fila de $\bar v$: la velocidad media (°C/s) de cada curva de enfriamiento (375, 200, 75, 30, 12, 5, 1,36, 0,33, 0,021).
+\nm{3} Números de \% transformado: p.ej. «35» en la zona B = el 35\,\% de la austenita pasa a bainita \emph{en ese tramo}.
+\nm{4} Círculos de dureza (aquí HV): dureza final de esa velocidad de enfriamiento.
+\nm{5} $A_{C3}$ y $A_{C1}$: por encima, austenita estable.
+\nm{6} $M_S$: lo que queda sin transformar al cruzarla se vuelve martensita.
+\nm{7} Banda de 800 a 500\,°C (sombreada): el tramo en el que se define $\bar v$.\par}
+
+\begin{plantilla}{Leer un CCT paso a paso}
+\begin{enumerate}
+\item Calcula $\bar v=300/\Delta t_{800\to500}$ (método M3). \textbf{Busca en la fila de $\bar v$ la curva más próxima} (o las dos que la rodean).
+\item Sigue esa curva desde arriba con el dedo. Cada vez que cruza el final de una zona, anota el número: \% de F, de P, de B.
+\item Lo que falta hasta 100\,\% al llegar a $M_S$ es martensita: $M=100-F-P-B$.
+\item Lee la dureza en el círculo de esa curva. Si estás entre dos curvas, interpola la dureza y razona las fases de las dos.
+\end{enumerate}
+\end{plantilla}
+
+\begin{examen}{2P 23/24 · P3 sobre la figura}
+Superficie: $\bar v\approx75$\,°C/s, que es justo la curva «75»: cruza F (3), P (35), B (20) y el resto, 42\,\%, es martensita; círculo $\approx$\,430 HV.
+Centro: $\bar v\approx13{,}6$\,°C/s, entre las curvas «30» y «12», mucho más cerca de 12: ferrita y perlita (15 + 85), $\approx$\,280 HV.
+\end{examen}
+
+\textbf{Intuición: las curvas del CCT son la ley de Newton vista en escala log.}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[name=a,width=0.5\linewidth,height=5.4cm,xmin=0,xmax=60,ymin=0,ymax=900,xlabel={$t$ (s), escala lineal},ylabel={$T$ (°C)},
+  grid=major,grid style={gris!20},tick label style={font=\scriptsize},label style={font=\small},title={\footnotesize Escala lineal}]
+\fill[amber,opacity=0.2] (axis cs:0,500) rectangle (axis cs:60,800);
+\addplot[coral,very thick,domain=0:60,samples=120] {25+825*exp(-0.122*x)};
+\addplot[navy,very thick,domain=0:60,samples=120] {25+825*exp(-0.0222*x)};
+\node[font=\sffamily\scriptsize,text=coral] at (axis cs:14,150) {superficie};
+\node[font=\sffamily\scriptsize,text=navy] at (axis cs:44,350) {centro};
+\end{axis}
+\begin{semilogxaxis}[at={(a.east)},anchor=west,xshift=1.1cm,width=0.5\linewidth,height=5.4cm,xmin=0.1,xmax=1000,ymin=0,ymax=900,
+  xlabel={$t$ (s), escala log},grid=major,grid style={gris!20},tick label style={font=\scriptsize},label style={font=\small},title={\footnotesize Escala log (como el CCT)}]
+\fill[amber,opacity=0.2] (axis cs:0.1,500) rectangle (axis cs:1000,800);
+\addplot[coral,very thick,domain=-1:3,samples=120] ({10^x},{25+825*exp(-0.122*10^x)});
+\addplot[navy,very thick,domain=-1:3,samples=120] ({10^x},{25+825*exp(-0.0222*10^x)});
+\end{semilogxaxis}
+\end{tikzpicture}\\[1pt]
+{\footnotesize Las dos curvas del P3 ($T_0=25$\,°C, $K=-0{,}122$ y $-0{,}0222$ s$^{-1}$). La banda de 800 a 500\,°C dura 4,0 s en la superficie y 22,0 s en el centro.
+En escala log la caída exponencial se convierte en la curva en «S» que ves dibujada en el CCT; cada curva del CCT es una $K$ distinta.}
+\end{center}
+\begin{itemize}
+\item \textbf{Las zonas de transformación necesitan tiempo} (difusión del carbono). Una curva que pasa deprisa por la «nariz» no da tiempo a formar
+perlita y la austenita llega a $M_S$ intacta: martensita, máxima dureza.
+\item \textbf{Más aleantes = zonas más a la derecha:} hay más tiempo disponible, así que se templa con enfriamientos más lentos (más templabilidad).
+\end{itemize}
+
+\begin{ficha}{G5}{Curvas de Lamont tipo SAE: velocidad a 700\,°C según diámetro y posición}
+\textbf{Ejes:} izquierda, diámetro de barra (mm; a la derecha en pulgadas). Abajo, distancia Jominy equivalente (dieciseisavos de pulgada).
+Arriba, \textbf{velocidad de enfriamiento a 700\,°C} (°C/s y °F/s) que corresponde a cada distancia Jominy.
+\textbf{Curvas:} superficie, ¾ del radio, mitad del radio, centro, para un medio concreto («Quenched in oil at 60 m/min»).
+\end{ficha}
+\begin{center}
+\anotada{0.8\linewidth}{figs/ex_lamont_sae}{
+  \draw[lectl] (0.205,0.392) -- (0.533,0.392);
+  \draw[lect] (0.336,0.392) -- (0.336,0.89);
+  \draw[lect] (0.533,0.392) -- (0.533,0.89);
+  \node[etq,anchor=east] at (0.20,0.392) {45 mm};
+  \node[etq] at (0.25,0.70) {sup.: 82,6\,°C/s\\(dato)};
+  \node[etq] at (0.64,0.70) {centro:\\$\approx$\,15\,°C/s};}
+\\[2pt]{\footnotesize Examen 2P 23/24 (P3). Se lee \emph{al revés}: con 82,6\,°C/s en la superficie se busca el diámetro ($\approx45$ mm); con ese diámetro, la curva del centro da $\approx15$\,°C/s.}
+\end{center}
+\textbf{Cómo leerla.} Entra con el diámetro (horizontal), corta la curva de la posición que te piden y \textbf{sube hasta la fila de °C/s}.
+Si la velocidad cae entre dos etiquetas (110 y 70), interpola. \textbf{Intuición:} cuanto más gruesa la barra y más hacia el centro, más lejos del
+medio de temple está el punto y más despacio se enfría; por eso las curvas van hacia la derecha (más lento) al subir el diámetro.
+
+\dosfig{figs/b_lamont_sae}{Sin anotar (boletín 3.1 P9): eje de 50 mm en aceite.}%
+       {figs/b_lamont_sae_leida}{Lectura oficial: superficie $\approx56$\,°C/s, centro $\approx12{,}4$\,°C/s.}
+
+\begin{ficha}{G6}{Banda Jominy + curvas de Lamont por posición}
+\textbf{Jominy:} X distancia al extremo templado (mm), Y dureza (HRC). Cuatro curvas: \pill{1} superior, \pill{2} superior +HL,
+\pill{3} inferior +HH, \pill{4} inferior. \textbf{Lamont por posición:} X la misma distancia Jominy, Y diámetro de barra (mm), una
+\emph{banda rayada} por posición (1 superficie, 2 ¾ del radio, 3 centro) para un medio de temple.
+\end{ficha}
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\scriptsize]
+% probeta Jominy
+\shade[bottom color=navy!85,top color=navy!8] (0,0) rectangle (1.1,4.2);
+\draw[thick] (0,0) rectangle (1.1,4.2);
+\foreach \y in {0.4,0.8,...,3.8}{\fill[white] (1.1,\y) circle (0.05);}
+\draw[-{Stealth},teal,very thick] (0.55,-1.1) -- (0.55,-0.05);
+\node[teal,align=center] at (0.55,-1.4) {chorro de agua};
+\draw[{Stealth}-{Stealth}] (1.45,0) -- (1.45,2.2) node[midway,right,align=left]{$d_J$};
+\draw[dashed] (1.1,2.2) -- (1.6,2.2);
+\node[align=center] at (0.55,4.6) {probeta Jominy\\(dura abajo, blanda arriba)};
+% barra
+\begin{scope}[xshift=6.2cm,yshift=2.1cm]
+\shade[inner color=navy!10,outer color=navy!80] (0,0) circle (1.6);
+\draw[thick] (0,0) circle (1.6);
+\fill[coral] (1.6,0) circle (0.08) node[right=2pt,text=coral]{superficie};
+\fill[amber!80!black] (1.2,0) circle (0.08);
+\node[amber!80!black,anchor=south] at (1.15,0.12) {¾ R};
+\fill[teal] (0,0) circle (0.08) node[below=3pt,text=teal]{centro};
+\node[align=center] at (0,-2.1) {sección de la barra templada};
+\end{scope}
+\draw[-{Stealth},thick,gris] (6.2,2.1) to[out=180,in=0] node[midway,above,align=center,text=black]{se enfría como el punto\\de la probeta a $d_J$} (1.6,2.2);
+\end{tikzpicture}
+\end{center}
+\textbf{La idea clave:} cada punto de una barra se enfría igual que \emph{algún} punto de la probeta Jominy. Lamont te dice cuál ($d_J$);
+la curva Jominy te dice qué dureza sale allí. Como el acero tiene una composición dentro de un rango, la dureza es una \textbf{banda}, y como el
+diámetro equivalente también tiene dispersión, Lamont da otra \textbf{banda} (la zona rayada).
+
+\begin{center}
+\anotada{0.49\linewidth}{figs/ex_lamont_aceite}{
+  \draw[lectl] (0.112,0.674) -- (0.788,0.674);
+  \draw[lect] (0.679,0.674) -- (0.679,0.184);
+  \draw[lect] (0.788,0.674) -- (0.788,0.184);
+  \node[etq] at (0.73,0.11) {26,8–32 mm};}\hfill
+\anotada{0.49\linewidth}{figs/ex_jominy}{
+  \fill[amber,fill opacity=0.3] (0.439,0.096) rectangle (0.498,0.929);
+  \draw[lectl] (0.134,0.466) -- (0.441,0.466);
+  \draw[lect] (0.441,0.466) -- (0.441,0.096);
+  \node[etq] at (0.30,0.53) {40 HRC en la\\curva 4: 27 mm};}
+\\[2pt]{\footnotesize Examen 2P 23/24 (P4), barra de 80 mm de 36CrNiMo4+HL en aceite. Izquierda: el centro equivale a 26,8–32 mm Jominy. Derecha: la curva 4
+(mínimo del tipo +HL) solo garantiza 40 HRC hasta 27 mm; la banda sombreada (26,8–32 mm) se sale por la derecha $\Rightarrow$ \textbf{no se garantiza}.}
+\end{center}
+
+\begin{plantilla}{Leer la pareja Jominy + Lamont}
+\begin{enumerate}
+\item En Lamont: entra con el diámetro (horizontal), corta la banda de la posición pedida y baja: obtienes \emph{un intervalo} de $d_J$.
+\item En Jominy: con ese intervalo, lee la curva que corresponda: \textbf{mínimo} (4 para +H y +HL, 3 para +HH) para garantizar, \textbf{máximo} (1 o 2) para «podría llegar a».
+\item Para el peor caso usa el extremo de $d_J$ más alejado del extremo templado (más blando).
+\end{enumerate}
+\end{plantilla}
+\dosfig{figs/b_jominy42_leida}{Boletín 3.1 P7: superficie de una barra de 80 mm de 42Mn6+HH, de 55 a 61,4 HRC.}%
+       {figs/b_jominy42_leida2}{Centro de la misma barra: de 27,2 a 38,7 HRC.}
+
+\begin{ficha}{G7}{Diagrama de Grossmann: diámetro crítico real frente a ideal}
+\textbf{Ejes:} X diámetro crítico \textbf{ideal} $D_I$ (temple con $H=\infty$). Y diámetro crítico \textbf{real} en un medio de severidad $H$.
+\textbf{Rectas:} una por valor de $H$ (in$^{-1}$); la de $H=\infty$ es la diagonal ($D_c=D_I$). \textbf{$H$ se saca de la tabla} de medios y agitación.
+\end{ficha}
+\dosfig{figs/b_tabla_H}{Tabla de severidad $H$ (boletín 3.1 P4). Agua con agitación moderada: 1,2–1,3; aceite moderado: 0,35–0,40.}%
+       {figs/b_grossmann_leida}{$D_I=10$ mm: sube la vertical y corta cada recta de $H$; la altura del corte es $D_c$ (9,0 · 9,1 · 9,8 · 6,7 · 7,6 mm\ldots).}
+\textbf{Intuición:} un medio peor (menos $H$) saca menos calor, así que la barra que se templa «a medias» es más delgada: las rectas de $H$
+pequeña quedan más abajo. \textbf{Ida y vuelta:} con un $D_c$ medido en un medio subes por la recta de su $H$ hasta $D_I$ (propiedad del acero),
+y con $D_I$ bajas a la recta de otro medio para saber su $D_c$ (boletín 3.1 P11: 70 mm en agua suave $\to D_I=102$ mm $\to$ 54 mm en aceite).
+
+\begin{ficha}{G8}{Curvas de revenido: isotermas (dureza–tiempo) y curva de 1 hora (dureza–temperatura)}
+\textbf{Isotermas} (examen P2): X tiempo en escala log (s), Y dureza HRC, una curva por temperatura de revenido.
+\textbf{Curva de revenido} (boletín): X temperatura de revenido (°C), Y dureza, \textbf{siempre para 1 h}.
+\end{ficha}
+\begin{center}
+\anotada{0.5\linewidth}{figs/ex_revenido}{
+  \draw[lectl] (0.21,0.443) -- (0.475,0.443);
+  \draw[lect] (0.475,0.443) -- (0.475,0.137);
+  \draw[lectl,dashed,teal] (0.714,0.947) -- (0.714,0.137);
+  \node[etq] at (0.40,0.30) {540\,°C:\\45 HRC en\\$\approx$100 s};
+  \node[etq,draw=teal,text=teal] at (0.80,0.86) {1 h};}\hfill
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{axis}[width=0.48\linewidth,height=5.6cm,xmin=150,xmax=600,ymin=30,ymax=70,xlabel={$T$ de revenido (°C)},ylabel={HRC tras 1 h},
+  grid=major,grid style={gris!20},tick label style={font=\scriptsize},label style={font=\small}]
+\fill[coral,opacity=0.12] (axis cs:200,30) rectangle (axis cs:400,70);
+\node[font=\sffamily\tiny,text=coral,align=center] at (axis cs:300,34) {fragilidad\\de revenido};
+\addplot[navy,very thick,smooth,mark=*] coordinates {(205,61) (315,56.5) (425,47.7) (540,38.8)};
+\end{axis}
+\end{tikzpicture}
+\\[2pt]{\footnotesize Izquierda: examen P2. Una isoterma da directamente el tiempo para una dureza a esa $T$; la vertical de 3600 s (1 h) corta las cuatro isotermas.
+Derecha: con esos cuatro cortes ($\approx$61, 56,5, 47,7 y 38,8 HRC, leídos sobre el escaneo) se construye la curva de revenido de 1 h que pide el apartado.}
+\end{center}
+\begin{itemize}
+\item \textbf{Ojo con el eje de tiempo del examen:} las marcas (10, 60, 600, 1800, 3600, 7200, 10\,000, 90\,000 s) no están en una escala log
+perfecta. Lee contra las marcas rotuladas y los puntos experimentales (círculos), no contra una regla logarítmica.
+\item \textbf{Intuición:} más temperatura o más tiempo, más se deshace la martensita y más baja la dureza. La temperatura manda mucho más que
+el tiempo (Hollomon-Jaffe): por eso las isotermas de 425 y 540\,°C están muy separadas aunque solo difieran 115\,°C.
+\end{itemize}
+\dosfig{figs/b_revenido_curva_leida}{Boletín 3.1 P6: 50 HRC tras 1 h $\to$ revenir a $\approx395$\,°C.}%
+       {figs/b_revenido_prop_leida2}{Boletín 3.1 P5: ventana $A\geq9\,\%$ y $\sigma_R\geq1400$ MPa $\to$ revenido entre 445 y 520\,°C.}
+
+\begin{ficha}{G9}{Diagrama de revenido con varias propiedades (varios ejes Y)}
+Un solo eje X (temperatura de revenido, 1 h) y \textbf{tres ejes Y}: $\sigma_R$ y $\sigma_Y$ en MPa, dureza en HRC y alargamiento en \%.
+Cada requisito («$A\geq9\,\%$», «$\sigma_R\geq1400$ MPa») da un intervalo de temperaturas; la respuesta es su \textbf{intersección}
+(igual que la ventana de acritud, G10). Si te piden la dureza correspondiente, baja a la curva HRC y léela en \emph{su} eje.
+\end{ficha}

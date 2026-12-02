@@ -38,7 +38,6 @@
 \usepackage{booktabs,tabularx,array,colortbl}
 \usepackage{multicol}
 \usepackage{needspace}
-\usepackage{longtable,graphicx}% plan de varias páginas; figuras de los exámenes
 \renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage{cancel}
 \usepackage{microtype}
@@ -83,7 +82,7 @@
   {0.6em}{}[\vspace{-4pt}{\color{teal}\rule{\linewidth}{1.4pt}}]
 \titlespacing*{\section}{0pt}{6pt}{12pt}
 \titleformat{\subsection}
-  {\Needspace{10\baselineskip}\sffamily\bfseries\Large\color{teal}}{\thesubsection}{0.6em}{}
+  {\sffamily\bfseries\Large\color{teal}}{\thesubsection}{0.6em}{}
 \titlespacing*{\subsection}{0pt}{14pt}{6pt}
 \titleformat{\subsubsection}
   {\sffamily\bfseries\large\color{navy}}{}{0em}{\color{amber}\symb ■\ }
@@ -101,7 +100,7 @@
 
 % ---------------- Cajas ----------------
 \tcbset{
-  base/.style={enhanced,unbreakable,arc=3pt,boxrule=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,
+  base/.style={enhanced,breakable,arc=3pt,boxrule=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,
     fonttitle=\sffamily\bfseries\small,before skip=8pt,after skip=8pt},
 }
 \newtcolorbox{defi}[1]{base,colback=teal!6,borderline west={3.5pt}{0pt}{teal},
@@ -114,6 +113,11 @@
   title={\color{coral}\symb ⚠ \sffamily #1},colbacktitle=coral!6,coltitle=coral}
 \newtcolorbox{truco}[1][Truco de examen]{base,colback=amber!8,borderline west={3.5pt}{0pt}{amber},
   title={\color{amber!80!black}\symb ✦ \sffamily #1},colbacktitle=amber!8,coltitle=amber!80!black}
+% «Ahora tú»: ejercicio corto al final de cada bloque de teoría (criterio C4).
+\newtcolorbox{ahoratu}[1][Ahora tú]{base,colback=teal!6,colframe=teal,boxrule=0.9pt,
+  title={\sffamily\bfseries #1},coltitle=white,colbacktitle=teal}
+% Pistas en tres niveles: \pistas{qué modelo}{qué ecuación}{primer valor}
+\newcommand{\pistas}[3]{\par\smallskip{\footnotesize\textbf{Pista 1:} #1\quad\textbf{Pista 2:} #2\quad\textbf{Pista 3:} #3}}
 \newtcolorbox{examen}[1]{base,colback=navy!4,colframe=navy,boxrule=0.8pt,
   title={\symb ◉\ \sffamily ASÍ CAYÓ EN EL EXAMEN\hfill #1},colbacktitle=navy,coltitle=white}
 \newtcolorbox{plantilla}[1]{base,colback=verde!6,colframe=verde,boxrule=0.8pt,
@@ -126,6 +130,30 @@
   title={\sffamily Solución\enspace·\enspace #1},colbacktitle=verde!12,coltitle=navy}
 \newtcolorbox{resumen}[2][]{base,colback=white,colframe=navy,boxrule=1.2pt,arc=6pt,
   title={\sffamily\large #2},colbacktitle=navy,coltitle=white,halign title=center,#1}
+
+% ---------------- Atlas de gráficas ----------------
+% Ficha de un tipo de gráfica: \begin{ficha}{G1}{Viscosidad frente a velocidad de corte} ... \end{ficha}
+\newtcolorbox{ficha}[2]{base,colback=azul!3,colframe=azul,boxrule=0.8pt,
+  title={\symb ◆\ \sffamily GRÁFICA #1\enspace·\enspace #2},colbacktitle=azul,coltitle=white}
+% Imagen con anotaciones encima en coordenadas relativas (0..1 en x e y, origen abajo-izquierda):
+% \anotada{ancho}{archivo}{\draw[lect] (0.2,0.3) -- (0.5,0.3); \node[nmk] at (0.1,0.9) {1};}
+\newcommand{\anotada}[3]{\begin{tikzpicture}\node[anchor=south west,inner sep=0](img){\includegraphics[width=#1]{#2}};%
+  \begin{scope}[x={(img.south east)},y={(img.north west)}]#3\end{scope}\end{tikzpicture}}
+\tikzset{lect/.style={draw=red!75!black,line width=1.2pt,-{Stealth[length=2.4mm]}},
+  lectl/.style={draw=red!75!black,line width=1.2pt},
+  nmk/.style={circle,fill=coral,text=white,font=\sffamily\bfseries\scriptsize,inner sep=1.2pt},
+  etq/.style={fill=white,draw=red!75!black,rounded corners=2pt,font=\sffamily\scriptsize\bfseries,
+    text=red!75!black,inner sep=2pt,align=center},
+  zona/.style={fill=amber,fill opacity=0.28,draw=amber!80!black}}
+% Número de anotación dentro del texto: \nm{1}
+\newcommand{\nm}[1]{\tikz[baseline=(c.base)]\node[circle,fill=coral,text=white,font=\sffamily\bfseries\tiny,inner sep=1pt](c){#1};}
+% Dos figuras lado a lado con pie: \dosfig{a}{pie a}{b}{pie b}
+\newcommand{\dosfig}[4]{\begin{center}\begin{minipage}[t]{0.485\linewidth}\centering
+  \includegraphics[width=\linewidth,height=6.2cm,keepaspectratio]{#1}\\[1pt]{\footnotesize #2}\end{minipage}\hfill
+  \begin{minipage}[t]{0.485\linewidth}\centering
+  \includegraphics[width=\linewidth,height=6.2cm,keepaspectratio]{#3}\\[1pt]{\footnotesize #4}\end{minipage}\end{center}}
+% Gráfica intermedia de una cadena: \gr{Lamont}
+\newcommand{\gr}[1]{\pill[azul]{#1}}
 
 % Ecuación destacada
 \newcommand{\destaca}[1]{\tcbox[enhanced,colback=amber!10,colframe=amber,boxrule=0.8pt,arc=4pt,on line,left=6pt,right=6pt,top=3pt,bottom=3pt]{$\displaystyle #1$}}
@@ -183,52 +211,9 @@
 % Error típico dentro de itemize[leftmargin=1.6em]: \err{lo que se hace mal}{lo correcto}
 \newcommand{\err}[2]{\item[\no] #1\newline\hspace*{-1.4em}{\ok}\ \ #2}
 
-% ---------------- Test ----------------
-% Pregunta de test de 4 opciones, UNA por línea (make_hojas.py copia las líneas \tq{...} tal cual):
-%   \tq{enunciado}{a}{b}{c}{d}
-% Úsala dentro de enumerate + multicols{2} con \raggedcolumns. El \parbox impide que la
-% pregunta se separe de sus opciones entre columnas o páginas.
-\newcommand{\tq}[5]{\item \parbox[t]{\linewidth}{#1\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,a)~#2\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,b)~#3\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,c)~#4\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,d)~#5}}
-% Clave de los ejercicios extra (hojas diarias): \clavextra{X1 & Día 1 & $x=3$ \\ \hline ...}
-\newcommand{\clavextra}[1]{\begin{center}\renewcommand{\arraystretch}{1.5}\small
-\begin{tabularx}{\linewidth}{|p{1.6cm}|p{1.6cm}|X|}\hline
-\leavevmode\sffamily\bfseries Extra & \leavevmode\sffamily\bfseries Día & \leavevmode\sffamily\bfseries Resultado (compara solo al terminar)\\ \hline
-#1\end{tabularx}\end{center}}
-
-% ================= MÓDULOS DE INGENIERÍA (ver references/estructura_dossier.md) =================
-% procedimiento : algoritmo de examen numerado, con comprobaciones  \begin{procedimiento}{Análisis de velocidades}{P1 · 3/3 años}
-%                 dentro: enumerate con \item pasos y \comprueba{...} para los controles que puntúan
-% modelo        : modelado físico  \begin{modelo}{Tobera adiabática} \mparte{Sistema} ... \mparte{Hipótesis} ... \end{modelo}
-% dsl           : diagrama de sólido libre / lazo vectorial en TikZ  \begin{dsl}{Biela 3}  \begin{tikzpicture}...\end{dsl}
-%                 estilos TikZ: cuerpo, apoyo, fuerza, vec (vector del lazo), cota, eje ; macro \ejes{(x,y)}
-% abaco         : cómo se lee un diagrama/catálogo/tabla  \begin{abaco}{Diagrama CCT del 4140} ... \leido{HRC 52}{fig. 3.12}
-% mapa          : Mapa de la asignatura (página tras la Radiografía)  \begin{mapa}{Título} \node[raiz]... \end{mapa}
-%                 estilos: raiz, bloque, idea, enlace (flecha con etiqueta «se apoya en»)
-\newtcolorbox{procedimiento}[2]{base,unbreakable,colback=azul!4,colframe=azul,boxrule=0.9pt,
-  title={\symb ⚙\ \sffamily PROCEDIMIENTO\enspace·\enspace #1\hfill\normalfont\scriptsize #2},colbacktitle=azul,coltitle=white}
-\newcommand{\comprueba}[1]{\item[{\color{verde}\symb ✔}] {\sffamily\small\bfseries\color{verde}Comprueba:} #1}
-\newtcolorbox{modelo}[1]{base,colback=teal!5,colframe=teal,boxrule=0.9pt,
-  title={\symb ◈\ \sffamily MODELO FÍSICO\enspace·\enspace #1},colbacktitle=teal,coltitle=white}
-\newcommand{\mparte}[1]{\par\smallskip{\sffamily\bfseries\small\color{teal}#1.}\enspace}
-\newtcolorbox{dsl}[1]{base,unbreakable,colback=white,colframe=navy!60,boxrule=0.8pt,halign=center,
-  title={\symb ✥\ \sffamily DIAGRAMA\enspace·\enspace #1},colbacktitle=navy!10,coltitle=navy}
-\newtcolorbox{abaco}[1]{base,colback=amber!6,borderline west={3.5pt}{0pt}{amber},
-  title={\color{amber!80!black}\symb ◎ \sffamily CÓMO SE LEE\enspace\normalfont\sffamily\color{navy}#1},colbacktitle=amber!6,coltitle=amber!80!black}
-\newcommand{\leido}[2]{\pill[amber]{valor leído: #1}\ {\scriptsize\color{gris}(#2)}}
-\newtcolorbox{mapa}[1]{base,unbreakable,colback=white,colframe=navy,boxrule=1.2pt,arc=6pt,halign=center,
-  title={\sffamily\large MAPA DE LA ASIGNATURA\enspace·\enspace #1},colbacktitle=navy,coltitle=white,
-  before upper={\begin{tikzpicture}[node distance=8mm and 10mm]},after upper={\end{tikzpicture}}}
-\tikzset{
-  cuerpo/.style={draw=navy,thick,fill=fondo},
-  apoyo/.style={draw=gris,pattern=north east lines,pattern color=gris},
-  fuerza/.style={-{Stealth[length=3mm]},very thick,coral},
-  vec/.style={-{Stealth[length=2.6mm]},thick,azul},
-  cota/.style={<->,thin,gris,font=\scriptsize},
-  eje/.style={->,thin,black!60},
-  raiz/.style={rounded corners=6pt,fill=navy,text=white,font=\sffamily\bfseries,inner sep=6pt,align=center},
-  bloque/.style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},rounded corners=5pt,draw=teal,line width=1pt,fill=teal!8,text=navy,font=\sffamily\bfseries\small,inner sep=5pt,align=center,text width=3.2cm},
-  idea/.style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},rounded corners=3pt,draw=gris!60,fill=white,font=\sffamily\scriptsize,inner sep=3pt,align=center,text width=3.2cm},
-  enlace/.style={-{Stealth},thick,gris,font=\sffamily\tiny,auto},
-}
-\usetikzlibrary{patterns}
-\newcommand{\ejes}[1]{\draw[eje] #1 -- ++(0.8,0) node[right,font=\scriptsize]{$x$};\draw[eje] #1 -- ++(0,0.8) node[above,font=\scriptsize]{$y$};}
+% --- Workflow por bloques (qa_bloque.py) ---
+\providecommand{\termino}[1]{\textbf{#1}}          % primera definicion de un termino
+\providecommand{\ejid}[1]{}                        % identificador de ejercicio (invisible)
+\newenvironment{solucion}{\par\smallskip\noindent\textbf{Solución.}\par}{\par\smallskip}
+\newenvironment{pasos}{\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=3pt]}{\end{enumerate}}
+\providecommand{\paso}{\item}

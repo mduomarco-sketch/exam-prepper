@@ -2,17 +2,17 @@
 """
 Genera hojas.tex a partir de hojas_src.tex copiando los enunciados del dossier.
 
-Uso: python3 make_hojas.py <tex_banco>[,<otro.tex>...] [hojas_src.tex] [hojas.tex]
-  <tex_banco>: el .tex (o varios, separados por comas, en orden) del dossier que contiene
-               el banco: cajas \\begin{ejer}{E1 · ...}, preguntas \\tq{...} (una por línea)
-               y la lista de prácticas con label PQ\\arabic*.
+Uso: python3 make_hojas.py <tex_banco> [hojas_src.tex] [hojas.tex] [más .tex...]
+  <tex_banco>: el .tex del dossier que contiene el banco de ejercicios
+               (cajas \\begin{ejer}{E1 · ...}, preguntas \\tq{...} y la lista PQ).
 En hojas_src.tex, estas líneas se sustituyen:
   %%E 1 2 3      -> cajas E1, E2, E3 copiadas literalmente
   %%T 1-8        -> preguntas de test T1–T8 en 2 columnas (numeración conservada)
   %%PQ 1-4       -> preguntas de prácticas PQ1–PQ4 con línea para responder
+  %%L 3 4        -> tarjetas de lectura de gráficas \\lect{L3 · ...} (pasa su .tex como argumento extra)
 Además añade \\Needspace antes de cada \\subsection* para que ningún título de
 apartado («D · Test del día») quede huérfano al pie de página.
-Si una referencia no existe en el banco, se detiene con un mensaje claro (código 1).
+Así el plan, el dossier y las hojas mantienen la misma numeración sin copiar a mano.
 """
 import sys as _s
 try:
@@ -22,81 +22,36 @@ except Exception:
 
 import re, sys
 
-def die(msg):
-    print("ERROR:", msg)
-    sys.exit(1)
-
-def rango(tok, linea):
-    """'1-8' -> (1, 8); '5' -> (5, 5)."""
-    m = re.fullmatch(r"(\d+)(?:-(\d+))?", tok)
-    if not m:
-        die(f"rango mal escrito «{tok}» en la línea: {linea}")
-    a = int(m.group(1)); b = int(m.group(2) or a)
-    if b < a:
-        die(f"rango al revés «{tok}» en la línea: {linea}")
-    return a, b
-
-def balanced(s):
-    """True si las llaves no escapadas están equilibradas."""
-    d = 0
-    for i, c in enumerate(s):
-        if c in "{}" and (i == 0 or s[i - 1] != "\\"):
-            d += 1 if c == "{" else -1
-    return d == 0
-
-if len(sys.argv) < 2:
-    die(__doc__)
-bancos = sys.argv[1].split(",")
+banco = sys.argv[1]
 src = sys.argv[2] if len(sys.argv) > 2 else "hojas_src.tex"
 dst = sys.argv[3] if len(sys.argv) > 3 else "hojas.tex"
+extra = sys.argv[4:]  # más .tex del dossier donde buscar (p.ej. el de lecturas de gráficas)
 
-try:
-    p5 = "\n".join(open(b, encoding="utf-8").read() for b in bancos)
-    src_lines = open(src, encoding="utf-8").read().splitlines()
-except FileNotFoundError as e:
-    die(f"no encuentro {e.filename}")
-
-ejer = {}
-for m in re.finditer(r"\\begin\{ejer\}\{\s*E(\d+)\b.*?\\end\{ejer\}", p5, re.S):
-    n = int(m.group(1))
-    if n in ejer:
-        die(f"E{n} aparece dos veces en el banco")
-    ejer[n] = m.group(0)
-
-tests = [l.strip() for l in re.findall(r"^[ \t]*\\tq\{.*$", p5, re.M)]
-for i, t in enumerate(tests, 1):
-    if not balanced(t):
-        die(f"T{i} no cierra sus llaves en la misma línea; escribe cada \\tq{{…}}{{a}}{{b}}{{c}}{{d}} en UNA línea:\n  {t[:90]}…")
-
-m = re.search(r"PQ\\arabic\*\.?\}.*?\n(.*?)\\end\{enumerate\}", p5, re.S)
-pqs = re.findall(r"^[ \t]*\\item .*$", m.group(1), re.M) if m else []
-print(f"Encontrados: {len(ejer)} ejercicios, {len(tests)} test, {len(pqs)} PQ")
+p5 = "\n".join(open(f, encoding="utf-8").read() for f in [banco] + extra)
+# Lecturas de gráficas: líneas \lect{L3 · ...}{G7}{figs/...}{pregunta}  ->  %%L 3 4
+lects = {int(m.group(1)): m.group(0) for m in re.finditer(r"^\\lect\{L(\d+) .*$", p5, re.M)}
+ejer = {int(m.group(1)): m.group(0)
+        for m in re.finditer(r"\\begin\{ejer\}\{E(\d+) .*?\\end\{ejer\}", p5, re.S)}
+tests = re.findall(r"^\\tq\{.*$", p5, re.M)
+m = re.search(r"PQ\\arabic\*\.\}.*?\n(.*?)\\end\{enumerate\}", p5, re.S)
+pqs = re.findall(r"^\\item .*$", m.group(1), re.M) if m else []
+print(f"Encontrados: {len(ejer)} ejercicios, {len(tests)} test, {len(pqs)} PQ, {len(lects)} lecturas")
 
 out = []
-for ln, line in enumerate(src_lines, 1):
-    where = f"{src}:{ln}"
+for line in open(src, encoding="utf-8").read().splitlines():
     if line.startswith("%%E "):
-        nums = line.split()[1:]
-        for tok in nums:
-            a, b = rango(tok, where)
-            for n in range(a, b + 1):
-                if n not in ejer:
-                    die(f"{where} pide E{n}, pero el banco solo tiene E{sorted(ejer)}")
-                out.append(ejer[n])
+        out += [ejer[int(n)] for n in line.split()[1:]]
     elif line.startswith("%%T "):
-        a, b = rango(line.split()[1], where)
-        if b > len(tests):
-            die(f"{where} pide T{a}-T{b}, pero el banco solo tiene {len(tests)} preguntas \\tq")
+        a, b = map(int, line.split()[1].split("-"))
         out.append(r"\begin{multicols}{2}\raggedcolumns\small\begin{enumerate}[label={\sffamily\bfseries T\arabic*.},start=%d,leftmargin=2.4em,itemsep=4pt]" % a)
         out += tests[a - 1:b]
         out.append(r"\end{enumerate}\end{multicols}")
+    elif line.startswith("%%L "):
+        out += [lects[int(n)] for n in line.split()[1:]]
     elif line.startswith("%%PQ "):
-        a, b = rango(line.split()[1], where)
-        if b > len(pqs):
-            die(f"{where} pide PQ{a}-PQ{b}, pero el banco solo tiene {len(pqs)} PQ "
-                r"(¿falta la lista enumerate con label PQ\arabic*.?)")
+        a, b = map(int, line.split()[1].split("-"))
         out.append(r"\begin{enumerate}[label={\sffamily\bfseries PQ\arabic*.},start=%d,leftmargin=2.8em,itemsep=6pt]\small" % a)
-        out += [q.strip() + r"\par\vspace{2pt}\rule{\linewidth}{0.3pt}" for q in pqs[a - 1:b]]
+        out += [q + r"\par\vspace{2pt}\rule{\linewidth}{0.3pt}" for q in pqs[a - 1:b]]
         out.append(r"\end{enumerate}")
     else:
         out.append(line)

@@ -17,48 +17,49 @@
 {\sffamily\large #3}\hfill\pill{#4}\\[4pt]
 \small\textbf{Objetivo:} #5
 \end{tcolorbox}}
+% Respuestas del día (criterio C2): SIEMPRE al final de cada hoja, en página aparte.
+% Resultado final + valores intermedios clave + «si te sale X, es que…».
+\newcommand{\respuestas}[2]{\newpage\begin{tcolorbox}[base,colback=white,colframe=black!60,boxrule=0.8pt]
+{\sffamily\bfseries\large Respuestas de la hoja del día #1}\hfill{\small corrige solo al terminar}\end{tcolorbox}
+{\small #2}}
 % Lista de cosas para escribir de memoria: \memoria{\cb D1 ... \cb D2 ...}
 \newcommand{\memoria}[1]{\begin{tcolorbox}[base,colback=white,colframe=black!50,boxrule=0.6pt]
 \textbf{Sin mirar el dossier}, escribe en un folio:\begin{itemize}#1\end{itemize}
 Después compáralo con el dossier y marca la casilla solo si te ha salido entero.\end{tcolorbox}}
 \newcommand{\cb}{\item[{\symb ☐}]}
+% Tarjeta de lectura de gráfica (misma macro que en el atlas del dossier; make_hojas.py copia
+% las líneas \lect{L#...} con %%L). Figura ≤ 6 cm de alto para que quepan 2 por página.
+\newcommand{\lect}[4]{\begin{ejer}{#1 \hfill \pill{#2}}\begin{minipage}[c]{0.66\linewidth}\centering\includegraphics[width=\linewidth,height=5.9cm,keepaspectratio]{#3}\end{minipage}\hfill\begin{minipage}[c]{0.31\linewidth}\small #4\par\vspace{6pt}{\footnotesize Entro con: \rule{2.2cm}{0.3pt}\\[4pt]Salgo con: \rule{2.2cm}{0.3pt}\\[4pt]Lectura: \rule{2.4cm}{0.3pt}}\end{minipage}\end{ejer}}
 % Tabla de autoevaluación: \autoeval{Ejercicio A & & & \\ \hline Ejercicio B & & & \\ \hline}
 \newcommand{\autoeval}[1]{\subsection*{Autoevaluación del día}
 \begin{center}\renewcommand{\arraystretch}{1.9}\small
 \begin{tabularx}{\linewidth}{|p{3.6cm}|p{1.4cm}|p{2.6cm}|X|}\hline
 \sffamily\bfseries Ejercicio & \sffamily\bfseries Tiempo & \sffamily\bfseries Bien / Regular / Mal & \sffamily\bfseries Error cometido\\ \hline
 #1\end{tabularx}\end{center}}
-% \tq (test de 4 opciones) y \clavextra (clave de los extra) vienen del preámbulo:
-% NO los redefinas aquí.
+% Pregunta de test de 4 opciones (MISMA macro que en el banco del dossier, para que
+% make_hojas.py copie las líneas \tq{...} tal cual). El \parbox impide que la pregunta
+% se parta entre columnas o páginas.
+\newcommand{\tq}[5]{\item \parbox[t]{\linewidth}{#1\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,a)~#2\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,b)~#3\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,c)~#4\par\hangindent=1.2em\hangafter=0 {\symb ☐}\,d)~#5}}
 
 \begin{document}
 \pagestyle{fancy}
 % Portadilla: título + caja «Cómo usar estas hojas» + tabla resumen de días
 \hojadia{1}{\rule{2.5cm}{0.4pt}}{[tema del día]}{$\approx$ 5 h}{[objetivo concreto]}
-\subsection*{A · De memoria (mañana)}
-\memoria{\cb [Procedimiento PR1 completo / DSL de la barra 3 / demostración D2]}
-\subsection*{B · Exámenes reales (tarde)}
+\subsection*{A · De memoria \hfill\pill{$\star$ mínimo · 30 min}}
+\memoria{\cb [Demostración / método M1]}
+\subsection*{B · Exámenes reales \hfill\pill{$\star$ mínimo}}
 \begin{ejer}{[Examen fecha] · Problema 1 \hfill \pill{3 pt · 25 min}}
 Enunciado literal del examen.
 \end{ejer}
+\newpage\subsection*{B2 · Lectura de gráficas (con regla)}
+%%L 1 2
 \subsection*{C · Ejercicios del dossier}
 %%E 1 2
 \subsection*{D · Test del día}
 %%T 1-8
 %%PQ 1-4
 \subsection*{E · Extra si te sobra tiempo}
-% Numera los extra de forma correlativa en todas las hojas (X1, X2, ...) para la clave final.
-\begin{ejer}{X1 · [tema] \hfill \pill{extra · 15 min}}
-Enunciado nuevo (verificado en verify.py).
-\end{ejer}
+\subsection*{R · Repaso corto de otra asignatura (drill de test, 20--30 min)}
 \autoeval{[Ejercicio] & & & \\ \hline}
-
-% ---- Última página: clave de los extra (resultado final, sin desarrollo) ----
-% Obligatoria: sin ella el alumno no puede comprobar los extra. Cada resultado, con su chk() en verify.py.
-\newpage
-\subsection*{Clave de los ejercicios extra}
-\textbf{No mires esta página hasta haber terminado el ejercicio.} Si tu resultado no coincide,
-revisa el planteamiento antes de buscar el error de cálculo; la resolución completa de los
-ejercicios del dossier está en su sección de Soluciones.
-\clavextra{X1 & Día 1 & [resultado] \\ \hline}
+\respuestas{1}{[E1: resultado · intermedios · «si te sale X, es que…»]}
 \end{document}
